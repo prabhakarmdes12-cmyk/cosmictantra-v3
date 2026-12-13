@@ -408,9 +408,9 @@ export function V2AppShell({ children }: { children: React.ReactNode }) {
           borderBottom: '1px solid var(--color-border-subtle)',
         }}
       >
-        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-3">
+        <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-3 lg:gap-6">
           {/* Left: Hamburger + Official Logo Lockup */}
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               aria-label="Open workspace navigation"
@@ -447,7 +447,7 @@ export function V2AppShell({ children }: { children: React.ReactNode }) {
                   CosmicTantra
                 </div>
                 <div
-                  className="hidden sm:block text-[10px]"
+                  className="hidden sm:block text-[10px] whitespace-nowrap"
                   style={{ color: 'var(--color-text-secondary)' }}
                 >
                   Vedic Astrology for Life&apos;s Journey
