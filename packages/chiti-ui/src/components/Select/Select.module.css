@@ -1,0 +1,227 @@
+/* ============================================================
+   Chiti Technologies Unified Design System v3
+   ChitiSelect — Token-driven Accessible Combobox / Select
+   ============================================================ */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 6px;
+  width: 100%;
+  font-family: var(--font-body, 'Inter', sans-serif);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.label {
+  font-weight: 500;
+  color: var(--color-text-primary, #FFFFFF);
+  user-select: none;
+}
+
+.requiredIndicator {
+  color: var(--color-status-error, #EF4444);
+  font-weight: 600;
+}
+
+/* ── Trigger Button ── */
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background-color: var(--color-surface-1, #0F172A);
+  color: var(--color-text-primary, #FFFFFF);
+  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: var(--primitive-borderRadius-sm, 6px);
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  transition: all var(--primitive-motion-duration-fast, 150ms) cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+}
+
+.trigger:hover:not(:disabled) {
+  border-color: var(--color-border-strong, rgba(255, 255, 255, 0.2));
+  background-color: var(--color-surface-2, #1E293B);
+}
+
+.trigger:focus-visible,
+.trigger_open {
+  border-color: var(--color-brand-primary, #8B5CF6) !important;
+  box-shadow: 0 0 0 2px var(--color-focus-ring, #8B5CF6);
+}
+
+.trigger_error {
+  border-color: var(--color-status-error, #EF4444) !important;
+}
+
+.trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background-color: var(--color-surface-2, #1E293B);
+}
+
+/* ── Sizes ── */
+.size_sm {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 0.8125rem;
+}
+
+.size_md {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+}
+
+.size_lg {
+  height: 48px;
+  padding: 0 16px;
+  font-size: 1rem;
+}
+
+/* Label sizes matching trigger size */
+.label_sm {
+  font-size: 0.75rem;
+}
+
+.label_md {
+  font-size: 0.8125rem;
+}
+
+.label_lg {
+  font-size: 0.875rem;
+}
+
+.valueContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--color-text-secondary, #64748B);
+}
+
+.chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary, #94A3B8);
+  transition: transform var(--primitive-motion-duration-fast, 150ms) ease;
+  flex-shrink: 0;
+}
+
+.chevron_rotated {
+  transform: rotate(180deg);
+  color: var(--color-brand-primary, #8B5CF6);
+}
+
+/* ── Dropdown / Listbox ── */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  background-color: var(--color-surface-2, #1E293B);
+  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.12));
+  border-radius: var(--primitive-borderRadius-md, 8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+  padding: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 100;
+  list-style: none;
+  outline: none;
+  margin-bottom: 0;
+  padding-inline-start: 4px;
+  animation: dropdownEnter 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Custom scrollbar for dropdown */
+.dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown::-webkit-scrollbar-thumb {
+  background: var(--color-surface-3, #283548);
+  border-radius: 3px;
+}
+
+/* ── Option Item ── */
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--primitive-borderRadius-sm, 6px);
+  color: var(--color-text-primary, #FFFFFF);
+  cursor: pointer;
+  transition: all var(--primitive-motion-duration-fast, 100ms) ease;
+  user-select: none;
+  font-size: 0.875rem;
+}
+
+.option:hover:not(.option_disabled),
+.option_focused:not(.option_disabled) {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.option_selected {
+  background-color: rgba(139, 92, 246, 0.15) !important;
+  color: var(--color-brand-primary, #A78BFA) !important;
+  font-weight: 600;
+}
+
+.option_disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.optionContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkIcon {
+  color: var(--color-brand-primary, #A78BFA);
+  flex-shrink: 0;
+}
+
+/* ── Helper / Error Text ── */
+.helperText {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary, #94A3B8);
+  margin: 0;
+}
+
+.errorMessage {
+  font-size: 0.75rem;
+  color: var(--color-status-error, #EF4444);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}

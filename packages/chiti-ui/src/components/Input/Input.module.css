@@ -1,0 +1,192 @@
+/* ============================================================
+   Chiti Technologies Unified Design System v3
+   ChitiInput — Token-driven CSS Module
+   ============================================================ */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-family: var(--input-fontFamily, var(--font-body, 'Inter', sans-serif));
+  text-align: left;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  color: var(--color-text-primary, #FFFFFF);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+.requiredIndicator {
+  color: var(--color-status-error, #EF4444);
+  font-weight: 600;
+}
+
+.controlWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  background-color: var(--color-surface-1, hsl(220, 10%, 8%));
+  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: var(--input-borderRadius, 6px);
+  color: var(--color-text-primary, #FFFFFF);
+  outline: none;
+  transition:
+    border-color var(--duration-fast, 150ms) cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow var(--duration-fast, 150ms) cubic-bezier(0.16, 1, 0.3, 1),
+    background-color var(--duration-fast, 150ms) ease;
+}
+
+/* ── Sizes ── */
+.size_sm {
+  height: var(--input-height-sm, 32px);
+  padding: 0 var(--input-paddingX-sm, 10px);
+  font-size: var(--input-fontSize-sm, 0.75rem);
+}
+
+.size_md {
+  height: var(--input-height-md, 40px);
+  padding: 0 var(--input-paddingX-md, 16px);
+  font-size: var(--input-fontSize-md, 0.875rem);
+}
+
+.size_lg {
+  height: var(--input-height-lg, 48px);
+  padding: 0 var(--input-paddingX-lg, 16px);
+  font-size: var(--input-fontSize-lg, 1rem);
+}
+
+/* ── Icon Padding Adjustments ── */
+.size_sm.withLeftIcon {
+  padding-left: 32px;
+}
+.size_md.withLeftIcon {
+  padding-left: 38px;
+}
+.size_lg.withLeftIcon {
+  padding-left: 44px;
+}
+
+.size_sm.withRightIcon {
+  padding-right: 32px;
+}
+.size_md.withRightIcon {
+  padding-right: 38px;
+}
+.size_lg.withRightIcon {
+  padding-right: 44px;
+}
+
+/* ── Placeholder ── */
+.input::placeholder {
+  color: var(--color-text-secondary, hsl(220, 10%, 55%));
+  opacity: 0.65;
+}
+
+/* ── Hover ── */
+.input:hover:not(:disabled):not(.input_error) {
+  border-color: var(--color-border-strong, rgba(255, 255, 255, 0.2));
+}
+
+/* ── Focus ── */
+.input:focus {
+  border-color: var(--color-brand-primary, #7C3AED);
+  box-shadow: 0 0 0 var(--input-focusRingWidth, 2px) var(--color-focus-ring, rgba(124, 58, 237, 0.6));
+}
+
+/* ── Error State ── */
+.input_error {
+  border-color: var(--color-status-error, #EF4444) !important;
+}
+
+.input_error:focus {
+  box-shadow: 0 0 0 var(--input-focusRingWidth, 2px) rgba(239, 68, 68, 0.4) !important;
+}
+
+/* ── Disabled State ── */
+.input:disabled,
+.input_disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background-color: var(--color-surface-2, hsl(220, 10%, 12%));
+  border-color: var(--color-border-subtle, rgba(255, 255, 255, 0.05));
+}
+
+/* ── Icon Elements ── */
+.iconSlot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary, hsl(220, 10%, 55%));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.iconSlot_left {
+  left: 10px;
+}
+.size_lg .iconSlot_left {
+  left: 14px;
+}
+
+.iconSlot_right {
+  right: 10px;
+}
+.size_lg .iconSlot_right {
+  right: 14px;
+}
+
+.iconSlot_interactive {
+  pointer-events: auto;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color var(--duration-fast, 150ms) ease;
+}
+
+.iconSlot_interactive:hover {
+  color: var(--color-text-primary, #FFFFFF);
+}
+
+/* ── Helper & Error Text ── */
+.helperText {
+  font-size: 0.75rem; /* 12px */
+  color: var(--color-text-secondary, hsl(220, 10%, 55%));
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.errorMessage {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem; /* 12px */
+  font-weight: 500;
+  color: var(--color-status-error, #EF4444);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none !important;
+  }
+}

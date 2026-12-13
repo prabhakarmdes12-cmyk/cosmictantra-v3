@@ -1,0 +1,107 @@
+/* ============================================================
+   Chiti Technologies Unified Design System v3
+   ChitiBadge — Token-driven CSS Module
+   ============================================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--badge-fontFamily, var(--font-mono, 'JetBrains Mono', monospace));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: all var(--primitive-motion-duration-fast, 150ms) ease;
+}
+
+/* ── Sizes ── */
+.size_sm {
+  font-size: 0.6875rem; /* 11px */
+  padding: 2px 8px;
+  height: 20px;
+  border-radius: var(--badge-borderRadius, var(--primitive-borderRadius-pill, 9999px));
+}
+
+.size_md {
+  font-size: 0.75rem; /* 12px */
+  padding: 4px 10px;
+  height: 24px;
+  border-radius: var(--badge-borderRadius, var(--primitive-borderRadius-pill, 9999px));
+}
+
+/* ── Variants ── */
+.variant_default {
+  background: var(--color-surface-2, #F4EFE6);
+  color: var(--color-text-primary, #1C1917);
+  border: 1px solid var(--color-border-subtle, #E9DFED);
+}
+
+.variant_success {
+  background: color-mix(in srgb, var(--color-status-success, #10B981) 12%, transparent);
+  color: var(--color-status-success, #065F46);
+  border: 1px solid color-mix(in srgb, var(--color-status-success, #10B981) 30%, transparent);
+}
+
+.variant_warning {
+  background: color-mix(in srgb, var(--color-status-warning, #F59E0B) 14%, transparent);
+  color: var(--color-status-warning, #B45309);
+  border: 1px solid color-mix(in srgb, var(--color-status-warning, #F59E0B) 32%, transparent);
+}
+
+.variant_error {
+  background: color-mix(in srgb, var(--color-status-error, #EF4444) 12%, transparent);
+  color: var(--color-status-error, #991B1B);
+  border: 1px solid color-mix(in srgb, var(--color-status-error, #EF4444) 30%, transparent);
+}
+
+.variant_info {
+  background: color-mix(in srgb, var(--color-brand-primary, #4B126D) 10%, transparent);
+  color: var(--color-brand-primary, #4B126D);
+  border: 1px solid color-mix(in srgb, var(--color-brand-primary, #4B126D) 24%, transparent);
+}
+
+.variant_brand {
+  background: color-mix(in srgb, var(--color-brand-primary, #8B5CF6) 14%, transparent);
+  color: var(--color-brand-primary, #8B5CF6);
+  border: 1px solid color-mix(in srgb, var(--color-brand-primary, #8B5CF6) 32%, transparent);
+}
+
+/* ── Dot Indicator ── */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot_default { background: var(--color-text-secondary, #94A3B8); }
+.dot_success { background: var(--color-status-success, #10B981); }
+.dot_warning { background: var(--color-status-warning, #F59E0B); }
+.dot_error { background: var(--color-status-error, #EF4444); }
+.dot_info { background: var(--color-status-info, #06B6D4); }
+.dot_brand { background: var(--color-brand-primary, #8B5CF6); }
+
+/* ── Live Pulse Animation ── */
+.pulse {
+  animation: badge-dot-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes badge-dot-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none !important;
+  }
+}

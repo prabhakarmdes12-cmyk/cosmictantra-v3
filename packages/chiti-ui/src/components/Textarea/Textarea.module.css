@@ -1,0 +1,91 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  text-align: left;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-primary, #FFFFFF);
+  user-select: none;
+}
+
+.requiredIndicator {
+  color: var(--color-status-error, #EF4444);
+  font-weight: 600;
+}
+
+.counter {
+  font-size: 0.75rem;
+  font-family: var(--font-mono, monospace);
+  color: var(--color-text-secondary, #94A3B8);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  background-color: var(--color-surface-1, hsl(220, 10%, 8%));
+  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: var(--input-borderRadius, 6px);
+  color: var(--color-text-primary, #FFFFFF);
+  outline: none;
+  resize: vertical;
+  transition: border-color var(--primitive-motion-duration-fast, 150ms) ease,
+    box-shadow var(--primitive-motion-duration-fast, 150ms) ease;
+}
+
+.textarea::placeholder {
+  color: var(--color-text-secondary, #94A3B8);
+  opacity: 0.65;
+}
+
+.textarea:hover:not(:disabled):not(.textarea_error) {
+  border-color: var(--color-border-strong);
+}
+
+.textarea:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
+}
+
+.textarea_error {
+  border-color: var(--color-status-error) !important;
+}
+
+.textarea:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background-color: var(--color-surface-2);
+}
+
+.helperText {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.errorMessage {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-status-error);
+  line-height: 1.4;
+}

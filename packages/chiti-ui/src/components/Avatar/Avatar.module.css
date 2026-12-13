@@ -1,0 +1,156 @@
+/* ============================================================
+   Chiti Technologies Unified Design System v3
+   ChitiAvatar — Token-driven User Identity & Avatar Groups
+   ============================================================ */
+
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: var(--color-surface-2, #1E293B);
+  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.1));
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ── Shapes ── */
+.shape_circle {
+  border-radius: 9999px;
+}
+
+.shape_square {
+  border-radius: var(--primitive-borderRadius-md, 8px);
+}
+
+/* ── Sizes ── */
+.size_xs {
+  width: 24px;
+  height: 24px;
+  font-size: 0.625rem;
+}
+
+.size_sm {
+  width: 32px;
+  height: 32px;
+  font-size: 0.75rem;
+}
+
+.size_md {
+  width: 40px;
+  height: 40px;
+  font-size: 0.875rem;
+}
+
+.size_lg {
+  width: 48px;
+  height: 48px;
+  font-size: 1rem;
+}
+
+.size_xl {
+  width: 64px;
+  height: 64px;
+  font-size: 1.375rem;
+}
+
+/* ── Image ── */
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Fallback Initials ── */
+.initials {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Status Indicator Dot ── */
+.statusDot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-surface-1, #0F172A);
+  box-sizing: border-box;
+}
+
+.size_xs .statusDot {
+  width: 7px;
+  height: 7px;
+}
+
+.size_sm .statusDot {
+  width: 9px;
+  height: 9px;
+}
+
+.size_md .statusDot {
+  width: 11px;
+  height: 11px;
+}
+
+.size_lg .statusDot {
+  width: 13px;
+  height: 13px;
+}
+
+.size_xl .statusDot {
+  width: 16px;
+  height: 16px;
+}
+
+.status_online {
+  background-color: var(--color-status-success, #10B981);
+}
+
+.status_offline {
+  background-color: var(--color-text-secondary, #64748B);
+}
+
+.status_busy {
+  background-color: var(--color-status-error, #EF4444);
+}
+
+.status_away {
+  background-color: var(--color-status-warning, #F59E0B);
+}
+
+/* ── Avatar Group ── */
+.group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.group .avatar {
+  border: 2px solid var(--color-surface-1, #0F172A);
+}
+
+.group .avatar:not(:first-child) {
+  margin-left: -8px;
+}
+
+.size_xs.group .avatar:not(:first-child) {
+  margin-left: -5px;
+}
+
+.size_xl.group .avatar:not(:first-child) {
+  margin-left: -14px;
+}
+
+.overflowBadge {
+  color: var(--color-text-secondary, #94A3B8);
+  background-color: var(--color-surface-3, #283548) !important;
+  font-weight: 600;
+  cursor: default;
+}

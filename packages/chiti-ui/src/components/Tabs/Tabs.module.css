@@ -1,0 +1,111 @@
+/* ============================================================
+   Chiti Technologies Unified Design System v3
+   ChitiTabs — Token-driven Segmented & Underline Tabs
+   ============================================================ */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tabList {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* ── Variant: Segmented Pill ── */
+.variant_segmented {
+  background-color: var(--color-surface-2, #F4EFE6);
+  padding: 4px;
+  border-radius: var(--primitive-borderRadius-md, 10px);
+  gap: 4px;
+  flex-wrap: wrap;
+  border: 1px solid var(--color-border-subtle, #E9DFED);
+}
+
+.variant_segmented .tab {
+  flex: 1 1 auto;
+  padding: 8px 14px;
+  border-radius: var(--primitive-borderRadius-sm, 6px);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary, #57524A);
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--primitive-motion-duration-fast, 150ms) cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  user-select: none;
+}
+
+.variant_segmented .tab:hover:not(.tab_active):not(:disabled) {
+  color: var(--color-text-primary, #1C1917);
+  background-color: color-mix(in srgb, var(--color-brand-primary, #4B126D) 8%, transparent);
+}
+
+.variant_segmented .tab_active {
+  background-color: var(--color-surface-1, #FFFFFF) !important;
+  color: var(--color-brand-primary, #4B126D) !important;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(54, 18, 75, 0.12);
+}
+
+/* ── Variant: Underline ── */
+.variant_underline {
+  border-bottom: 1px solid var(--color-border-subtle, #E9DFED);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.variant_underline .tab {
+  padding: 12px 4px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary, #57524A);
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--primitive-motion-duration-fast, 150ms) ease;
+  outline: none;
+  margin-bottom: -1px;
+}
+
+.variant_underline .tab:hover:not(.tab_active):not(:disabled) {
+  color: var(--color-text-primary, #1C1917);
+}
+
+.variant_underline .tab_active {
+  color: var(--color-brand-primary, #4B126D) !important;
+  border-bottom-color: var(--color-brand-primary, #4B126D) !important;
+  font-weight: 600;
+}
+
+/* Focus Visible */
+.tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-focus-ring, #8B5CF6);
+}
+
+/* Disabled Tab */
+.tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Tab Panel ── */
+.tabPanel {
+  padding-top: 16px;
+  outline: none;
+}

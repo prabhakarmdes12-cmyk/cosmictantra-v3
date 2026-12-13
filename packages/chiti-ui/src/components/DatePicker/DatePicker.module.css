@@ -1,0 +1,215 @@
+/* ============================================================
+   Chiti Technologies Unified Design System v3
+   ChitiDatePicker — Token-driven Calendar & Date Range Picker
+   ============================================================ */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 6px;
+  width: 100%;
+  font-family: var(--font-body, 'Inter', sans-serif);
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-primary, #FFFFFF);
+  user-select: none;
+}
+
+/* ── Trigger Input ── */
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  background-color: var(--color-surface-1, #0F172A);
+  color: var(--color-text-primary, #FFFFFF);
+  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: var(--primitive-borderRadius-sm, 6px);
+  cursor: pointer;
+  outline: none;
+  font-size: 0.875rem;
+  box-sizing: border-box;
+  transition: all var(--primitive-motion-duration-fast, 150ms) cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+}
+
+.trigger:hover:not(:disabled) {
+  border-color: var(--color-border-strong, rgba(255, 255, 255, 0.2));
+  background-color: var(--color-surface-2, #1E293B);
+}
+
+.trigger:focus-visible,
+.trigger_open {
+  border-color: var(--color-brand-primary, #8B5CF6) !important;
+  box-shadow: 0 0 0 2px var(--color-focus-ring, #8B5CF6);
+}
+
+.trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.triggerContent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.calendarIcon {
+  color: var(--color-text-secondary, #94A3B8);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.placeholder {
+  color: var(--color-text-secondary, #64748B);
+}
+
+/* ── Calendar Popover Dropdown ── */
+.popover {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 6px;
+  z-index: 100;
+  width: 290px;
+  padding: 16px;
+  background-color: var(--color-surface-2, #1E293B);
+  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.12));
+  border-radius: var(--primitive-borderRadius-md, 10px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+  animation: popoverFade 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popoverFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Navigation Header ── */
+.navHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.monthLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #FFFFFF);
+}
+
+.navButton {
+  background: transparent;
+  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: 6px;
+  color: var(--color-text-secondary, #94A3B8);
+  cursor: pointer;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 120ms ease;
+}
+
+.navButton:hover {
+  color: var(--color-text-primary, #FFFFFF);
+  background-color: var(--color-surface-3, rgba(255, 255, 255, 0.08));
+}
+
+.selectJump {
+  background-color: var(--color-surface-1, #0F172A);
+  color: var(--color-text-primary, #FFFFFF);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+/* ── Weekday Headers ── */
+.weekdaysRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.weekday {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #64748B);
+}
+
+/* ── Days Grid ── */
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.dayCell {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary, #FFFFFF);
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 100ms ease;
+  outline: none;
+  margin: auto;
+}
+
+.dayCell:hover:not(.day_selected):not(:disabled) {
+  background-color: var(--color-surface-3, rgba(255, 255, 255, 0.08));
+}
+
+.day_today {
+  border: 1px solid var(--color-brand-primary, #8B5CF6);
+  font-weight: 600;
+}
+
+.day_selected {
+  background-color: var(--color-brand-primary, #8B5CF6) !important;
+  color: var(--color-text-inverted, #FFFFFF) !important;
+  font-weight: 700;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-brand-primary, #8B5CF6) 35%, transparent);
+}
+
+.day_inRange {
+  background-color: color-mix(in srgb, var(--color-brand-primary, #8B5CF6) 18%, transparent) !important;
+  border-radius: 0;
+}
+
+.day_outside {
+  color: var(--color-text-secondary, #475569);
+  opacity: 0.5;
+}
+
+.dayCell:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}

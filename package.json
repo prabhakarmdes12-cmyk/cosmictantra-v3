@@ -1,0 +1,46 @@
+{
+  "name": "cosmictantra-v2",
+  "version": "2.0.0-alpha.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate",
+    "prisma:stub": "node scripts/stub-prisma-client.mjs",
+    "vercel-build": "prisma generate && next build",
+    "preflight": "node scripts/preflight-check.mjs",
+    "test": "playwright test",
+    "test:core": "playwright test tests/astronomy-provider.spec.ts tests/varga-qualification.spec.ts tests/panchang-maas-verification.spec.ts tests/calendar-festival-navigation.spec.ts tests/pjos-ownership-guard.spec.ts tests/auth-rbac-v2.spec.ts tests/milestone2-portals.spec.ts tests/milestone3-onboarding-verification.spec.ts tests/milestone4-booking-payment.spec.ts tests/milestone5-wf12-delivery.spec.ts tests/milestone6-kashi-v4.spec.ts tests/milestone7-phase1-seeker-ux.spec.ts tests/milestone8-phase2-practitioner-ops.spec.ts tests/milestone9-phase3-landing-page.spec.ts tests/milestone10-phase4-temples-reports.spec.ts tests/milestone11-phase5-launch-ops.spec.ts"
+  },
+  "dependencies": {
+    "@chiti/ui": "file:./packages/chiti-ui",
+    "@prisma/client": "^5.22.0",
+    "astronomy-engine": "^2.1.19",
+    "clsx": "^2.1.1",
+    "fontkit": "^2.0.4",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.460.0",
+    "next": "^14.2.18",
+    "pdfjs-dist": "^4.10.38",
+    "pdfkit": "^0.20.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^20.17.6",
+    "@types/pdfkit": "^0.17.6",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "mupdf": "^1.28.0",
+    "postcss": "^8.4.49",
+    "prisma": "^5.22.0",
+    "tailwindcss": "^3.4.15",
+    "tsx": "^4.23.13",
+    "typescript": "^5.7.3"
+  }
+}

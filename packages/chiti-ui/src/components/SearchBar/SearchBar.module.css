@@ -1,0 +1,144 @@
+/* ============================================================
+   Chiti Technologies Unified Design System v3
+   ChitiSearchBar — Token-driven Enterprise & Mobile Search
+   ============================================================ */
+
+.container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  background-color: var(--color-surface-1, #0F172A);
+  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: var(--primitive-borderRadius-md, 8px);
+  transition: all var(--primitive-motion-duration-fast, 150ms) cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.container:hover {
+  border-color: var(--color-border-strong, rgba(255, 255, 255, 0.2));
+  background-color: var(--color-surface-2, #1E293B);
+}
+
+.container:focus-within {
+  border-color: var(--color-brand-primary, #8B5CF6);
+  box-shadow: 0 0 0 2px var(--color-focus-ring, #8B5CF6);
+  background-color: var(--color-surface-1, #0F172A);
+}
+
+/* ── Sizes ── */
+.size_sm {
+  height: 32px;
+  padding: 0 8px;
+}
+
+.size_md {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.size_lg {
+  height: 48px;
+  padding: 0 14px;
+}
+
+.searchIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary, #94A3B8);
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text-primary, #FFFFFF);
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  min-width: 0;
+}
+
+.size_sm .input {
+  font-size: 0.8125rem;
+}
+
+.size_lg .input {
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary, #64748B);
+}
+
+/* ── Trailing Actions ── */
+.actionsGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.clearButton {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary, #94A3B8);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 120ms ease;
+}
+
+.clearButton:hover {
+  color: var(--color-text-primary, #FFFFFF);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.voiceButton {
+  background: transparent;
+  border: none;
+  color: var(--color-brand-primary, #8B5CF6);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 120ms ease;
+}
+
+.voiceButton:hover {
+  background-color: rgba(139, 92, 246, 0.15);
+}
+
+.shortcutBadge {
+  font-family: var(--font-code, monospace);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary, #94A3B8);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 2px 6px;
+  user-select: none;
+}
+
+.loadingSpinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--color-brand-primary, #8B5CF6);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

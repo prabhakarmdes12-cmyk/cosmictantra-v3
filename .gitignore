@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.private-storage/
+test-results/
+playwright-report/
+.vercel/
+debug.log
+*.tsbuildinfo
+.env
+.env.local
+.env*.local

@@ -1,0 +1,84 @@
+/* ============================================================
+   Chiti Technologies Unified Design System v3
+   ChitiRating — Token-driven 5-Star Rating & Review Component
+   ============================================================ */
+
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+}
+
+.starsGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.starButton {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: transform var(--primitive-motion-duration-fast, 120ms) ease;
+  outline: none;
+  line-height: 1;
+}
+
+.starButton:not(:disabled):hover {
+  transform: scale(1.15);
+}
+
+.starButton:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus-ring, #8B5CF6);
+}
+
+.starButton:disabled {
+  cursor: default;
+}
+
+.starIcon {
+  transition: all var(--primitive-motion-duration-fast, 120ms) ease;
+}
+
+.starFilled {
+  color: var(--color-status-warning, #F59E0B);
+  fill: var(--color-status-warning, #F59E0B);
+}
+
+.starEmpty {
+  color: var(--color-text-secondary, #475569);
+  fill: transparent;
+}
+
+/* ── Sizes ── */
+.size_sm .starIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.size_md .starIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.size_lg .starIcon {
+  width: 28px;
+  height: 28px;
+}
+
+.scoreLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #FFFFFF);
+}
+
+.countLabel {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary, #94A3B8);
+}

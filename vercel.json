@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "npm run vercel-build",
+  "functions": {
+    "src/app/api/kundli/pdf/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/kundli/milan/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/v2/reports/orders/[orderId]/download/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}
