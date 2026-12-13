@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { requireSession } from '@/server/auth/rbac';
+import { requireSessionOrConsoleAdmin } from '@/server/auth/rbac';
 import { readPartnerDocumentFile } from '@/server/partners/repo';
 
 export const runtime = 'nodejs';
@@ -9,7 +9,7 @@ export async function GET(
   req: Request,
   context: { params: { docId: string } }
 ) {
-  const auth = await requireSession(req);
+  const auth = await requireSessionOrConsoleAdmin(req);
   if (!auth.ok) return auth.response;
 
   const res = await readPartnerDocumentFile({

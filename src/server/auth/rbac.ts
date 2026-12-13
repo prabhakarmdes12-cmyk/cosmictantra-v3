@@ -118,3 +118,16 @@ export async function requireRole(
 
   return auth;
 }
+
+export async function requireSessionOrConsoleAdmin(
+  req?: Request
+): Promise<
+  | { ok: true; session: SessionPrincipal }
+  | { ok: false; response: NextResponse<AuthErrorPayload> }
+> {
+  const bridgeSession = authenticateConsoleBridge(req, ['ADMIN']);
+  if (bridgeSession) {
+    return { ok: true, session: bridgeSession };
+  }
+  return requireSession(req);
+}
