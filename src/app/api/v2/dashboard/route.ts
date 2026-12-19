@@ -6,6 +6,7 @@ import { computeExecutiveLifeDimensions } from '@/lib/jyotish/executiveLifeGauge
 import { getServerSession } from '@/server/auth/rbac';
 import { getAccountProfileById, listAccountProfiles, type ProfileRecord } from '@/server/auth/pjosRepo';
 import { listApprovedAstrologersFiltered, listBookingsForSeeker } from '@/server/bookings/repo';
+import { getCivilDateParts } from '@/lib/time/civilTime';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,12 +27,14 @@ function buildProfileSummary(profile: ProfileRecord) {
   let lat = profile.birthLat ?? DEFAULT_CITY.lat;
   let lon = profile.birthLon ?? DEFAULT_CITY.lng;
   let tz = DEFAULT_CITY.tz ?? 5.5;
-  if (profile.birthLat == null || profile.birthLon == null) {
-    const hits = searchCities(profile.birthPlace || '');
-    if (hits[0]) {
+  let timezoneId: string | undefined;
+  const hits = searchCities(profile.birthPlace || '');
+  if (hits[0]) {
+    timezoneId = hits[0].timezoneId;
+    tz = hits[0].tz ?? tz;
+    if (profile.birthLat == null || profile.birthLon == null) {
       lat = hits[0].lat;
       lon = hits[0].lng;
-      tz = hits[0].tz ?? 5.5;
     }
   }
 
@@ -41,6 +44,7 @@ function buildProfileSummary(profile: ProfileRecord) {
     latitude: lat,
     longitude: lon,
     timezone: tz,
+    timezoneId,
     locationName: profile.birthPlace!,
   });
 
@@ -97,15 +101,17 @@ export async function GET(req: Request) {
   }
 
   const now = new Date();
+  const zone = city.timezoneId ?? city.tz;
+  const nowParts = getCivilDateParts(now, zone);
   const monthOverview = calculateMonthPanchang(
-    now.getFullYear(),
-    now.getMonth(),
+    nowParts.year,
+    nowParts.month - 1,
     city.lat,
     city.lng,
-    city.tz
+    zone
   );
   const todayPanchang =
-    monthOverview.days.find((d) => d.dayNumber === now.getDate()) ?? monthOverview.days[0];
+    monthOverview.days.find((d) => d.dayNumber === nowParts.day) ?? monthOverview.days[0];
 
   const featuredAstrologers = (await listApprovedAstrologersFiltered()).slice(0, 3);
 

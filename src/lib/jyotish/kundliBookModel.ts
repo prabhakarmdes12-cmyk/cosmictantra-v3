@@ -11,6 +11,7 @@ import { interpretCanonicalModel, planetKaraka } from '../kundli/interpretation'
 import { BirthProfile } from '../kundli/types';
 import { fnv1aHex } from '../kundli/lineage';
 import { KUNDLI_PIPELINE_CONFIG } from '../kundli/config';
+import { civilDateTimeToUtc, getCivilTimeZoneOffsetHours } from '../time/civilTime';
 
 /**
  * Derived, per-subject data — replaces the previous hardcoded (wrong-person)
@@ -25,10 +26,14 @@ const RASHI_EN: Record<number, string> = {
 
 function profileFromContext(personName: string, ctx: NormalizedBirthContext): BirthProfile {
   const [h, mi] = (ctx.birthTime || '12:00').split(':').map(Number);
-  const offset = Number(ctx.timezone) || 0;
   const local = `${ctx.birthDate}T${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}`;
-  const utc = new Date(`${local}:00${offset >= 0 ? '+' : '-'}${String(Math.abs(Math.floor(offset))).padStart(2, '0')}:${String(Math.round((Math.abs(offset) % 1) * 60)).padStart(2, '0')}`).toISOString();
+  const zone = ctx.timezoneId ?? ctx.timezone;
+  const utcDate = civilDateTimeToUtc(local, zone);
+  const offset = ctx.timezoneId ? getCivilTimeZoneOffsetHours(utcDate, ctx.timezoneId) : (Number(ctx.timezone) || 0);
+  const utc = utcDate.toISOString();
   const inIndia = Number(ctx.latitude) >= 6 && Number(ctx.latitude) <= 37.5 && Number(ctx.longitude) >= 68 && Number(ctx.longitude) <= 97.5;
+  const timezoneId = ctx.timezoneId ?? (inIndia ? 'Asia/Kolkata' : 'LEGACY_NUMERIC_OFFSET');
+  const offsetProvenance = ctx.timezoneId ? 'IANA_HISTORICAL' : (inIndia ? 'REGION_INFERRED' : 'USER_SUPPLIED');
   return {
     name: personName,
     birthDate: ctx.birthDate,
@@ -37,10 +42,10 @@ function profileFromContext(personName: string, ctx: NormalizedBirthContext): Bi
     coordinates: { latitude: Number(ctx.latitude), longitude: Number(ctx.longitude), provenance: 'MANUAL' },
     timezone: {
       localDateTime: local,
-      timezoneId: inIndia ? 'Asia/Kolkata' : '',
+      timezoneId,
       utcOffsetAtBirth: offset,
       utcDateTime: utc,
-      offsetProvenance: inIndia ? 'IANA_HISTORICAL' : 'USER_SUPPLIED'
+      offsetProvenance
     }
   };
 }

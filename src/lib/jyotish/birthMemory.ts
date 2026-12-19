@@ -8,6 +8,7 @@ export interface StoredBirthProfile {
   latitude: number;
   longitude: number;
   timezone: number;
+  timezoneId?: string;
 }
 
 const STORAGE_KEY = 'ct_v2_last_birth_profile';
@@ -30,6 +31,9 @@ export function readStoredBirthProfile(): StoredBirthProfile | null {
       latitude: typeof parsed.latitude === 'number' && Number.isFinite(parsed.latitude) ? parsed.latitude : 25.3176,
       longitude: typeof parsed.longitude === 'number' && Number.isFinite(parsed.longitude) ? parsed.longitude : 82.9739,
       timezone: typeof parsed.timezone === 'number' && Number.isFinite(parsed.timezone) ? parsed.timezone : 5.5,
+      timezoneId: typeof parsed.timezoneId === 'string' && parsed.timezoneId.trim()
+        ? parsed.timezoneId
+        : undefined,
     };
   } catch {
     return null;

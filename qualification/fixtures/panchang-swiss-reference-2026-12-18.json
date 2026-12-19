@@ -1,0 +1,353 @@
+{
+  "schema": "cosmictantra-panchang-swiss-reference-v2",
+  "reference_id": "PANCHANG_SWISS_LAHIRI_DHANBAD_2026-12-18",
+  "generated_by": "qualification/tools/build-panchang-reference-fixtures.py",
+  "reference_kernel": {
+    "name": "Swiss Ephemeris",
+    "binding": "pyswisseph3 / swisseph3",
+    "version_reported_by_binding": "3.02.00",
+    "flags": "SEFLG_SWIEPH; sidereal flags as recorded per value",
+    "independence": "No CosmicTantra production module is imported by this builder.",
+    "ephemeris_file_provenance": "Not asserted; record the runtime ephemeris files before certification."
+  },
+  "time_scale": {
+    "input": "UTC instant supplied to Swiss calc_ut/get_ayanamsa_ex_ut as UT",
+    "delta_t_definition": "TT - UT, in seconds",
+    "delta_t_seconds": 69.29942009126181,
+    "tt_julian_day": 2461392.7396909655,
+    "delta_t_source": "swe.deltat_ex(jd_ut, SEFLG_SWIEPH)",
+    "epoch_convention": "J2000/J1900/J1950 epoch Julian days are TT; use get_ayanamsa_ex (TT), not get_ayanamsa_ex_ut. Each epoch row also records the iteratively inverted UT equivalent.",
+    "utc_ut1_note": "The binding's UT interface is used; UTC/UT1 leap-second equivalence is not independently certified here."
+  },
+  "location": {
+    "name": "Dhanbad, Jharkhand (application coordinates)",
+    "latitude_deg": 23.7957,
+    "longitude_deg": 86.4304,
+    "position_scope": "Geocentric Sun/Moon longitudes; observer coordinates do not alter these geocentric values.",
+    "published_site_coordinate_note": "Drik/KalPanchang location tooltips can differ slightly; do not mix coordinates between fixtures."
+  },
+  "instant": {
+    "utc": "2026-12-18T05:44:00.000Z",
+    "julian_day_ut": 2461392.738888889,
+    "input_time_scale": "UT (UTC instant; UTC/UT1 equivalence not certified)",
+    "ayanamsha": {
+      "mean_without_nutation_deg": 24.23373857269462,
+      "true_with_nutation_deg": 24.236405686328876,
+      "true_minus_mean_arcsec": 9.601609083323126
+    },
+    "tt_equivalent": {
+      "julian_day_tt": 2461392.7396909655,
+      "julian_day_ut": 2461392.738888889,
+      "delta_t_seconds": 69.29942009126181,
+      "input_time_scale": "TT",
+      "ayanamsha": {
+        "mean_without_nutation_deg": 24.23373857269462,
+        "true_with_nutation_deg": 24.236405686328876,
+        "true_minus_mean_arcsec": 9.601609083323126
+      }
+    },
+    "bodies": {
+      "Sun": {
+        "tropical_apparent_deg": 266.30601206825173,
+        "tropical_mean_deg": 266.3033449546175,
+        "sidereal_direct_deg": 242.06960638192282,
+        "sidereal_mean_consistent_deg": 242.06960638192288,
+        "sidereal_mean_naive_diagnostic_deg": 242.0722734955571,
+        "direct_vs_mean_consistent_arcsec": -2.0463630789890885e-10,
+        "naive_mean_is_invalid_mixed_frame": true
+      },
+      "Moon": {
+        "tropical_apparent_deg": 8.194568507506347,
+        "tropical_mean_deg": 8.191901393872092,
+        "sidereal_direct_deg": 343.9581628211775,
+        "sidereal_mean_consistent_deg": 343.9581628211775,
+        "sidereal_mean_naive_diagnostic_deg": 343.9608299348117,
+        "direct_vs_mean_consistent_arcsec": 0.0,
+        "naive_mean_is_invalid_mixed_frame": true
+      }
+    }
+  },
+  "solar_events": {
+    "civil_date": "2026-12-18",
+    "civil_timezone": "Asia/Kolkata (UTC+05:30; no DST)",
+    "search_start_utc": "2026-12-17T18:30:00.000Z",
+    "almanac_upper_limb_with_refraction": [
+      {
+        "event": "rise",
+        "convention": "ALMANAC_UPPER_LIMB_WITH_REFRACTION",
+        "search_start_utc": "2026-12-17T18:30:00.000Z",
+        "utc": "2026-12-18T00:50:19.730Z",
+        "ist": "2026-12-18T06:20:19.730+05:30",
+        "julian_day_ut": 2461392.5349505837,
+        "swiss_return_code": 0
+      },
+      {
+        "event": "set",
+        "convention": "ALMANAC_UPPER_LIMB_WITH_REFRACTION",
+        "search_start_utc": "2026-12-17T18:30:00.000Z",
+        "utc": "2026-12-18T11:31:07.873Z",
+        "ist": "2026-12-18T17:01:07.873+05:30",
+        "julian_day_ut": 2461392.9799522352,
+        "swiss_return_code": 0
+      },
+      {
+        "event": "transit",
+        "convention": "ALMANAC_UPPER_LIMB_WITH_REFRACTION",
+        "search_start_utc": "2026-12-17T18:30:00.000Z",
+        "utc": "2026-12-18T06:10:44.608Z",
+        "ist": "2026-12-18T11:40:44.608+05:30",
+        "julian_day_ut": 2461392.757460745,
+        "swiss_return_code": 0
+      }
+    ],
+    "hindu_center_no_refraction_geocentric": [
+      {
+        "event": "rise",
+        "convention": "HINDU_CENTER_NO_REFRACTION_GEOCENTRIC",
+        "search_start_utc": "2026-12-17T18:30:00.000Z",
+        "utc": "2026-12-18T00:54:35.774Z",
+        "ist": "2026-12-18T06:24:35.774+05:30",
+        "julian_day_ut": 2461392.5379140535,
+        "swiss_return_code": 0
+      },
+      {
+        "event": "set",
+        "convention": "HINDU_CENTER_NO_REFRACTION_GEOCENTRIC",
+        "search_start_utc": "2026-12-17T18:30:00.000Z",
+        "utc": "2026-12-18T11:26:51.815Z",
+        "ist": "2026-12-18T16:56:51.815+05:30",
+        "julian_day_ut": 2461392.9769886015,
+        "swiss_return_code": 0
+      }
+    ],
+    "convention_warning": "These are different definitions, not interchangeable golden values. The application registry currently declares center/no-refraction while the fetched public almanac cross-check uses upper-limb/refraction displays."
+  },
+  "consistent_transition_roots": {
+    "method": "Forward root solve on Swiss direct sidereal positions; mean_consistent uses NONUT tropical positions minus NONUT ayanamsha.",
+    "direct": [
+      {
+        "kind": "tithi",
+        "mode": "direct",
+        "target_angle_deg": 108.0,
+        "utc": "2026-12-18T17:44:42.509Z",
+        "ist": "2026-12-18T23:14:42.509+05:30",
+        "julian_day_ut": 2461393.2393808947,
+        "residual_deg": -3.7172469546931097e-09
+      },
+      {
+        "kind": "nakshatra",
+        "mode": "direct",
+        "target_angle_deg": 346.6666666666667,
+        "utc": "2026-12-18T10:40:23.147Z",
+        "ist": "2026-12-18T16:10:23.147+05:30",
+        "julian_day_ut": 2461392.9447123515,
+        "residual_deg": -4.092669314559316e-09
+      },
+      {
+        "kind": "yoga",
+        "mode": "direct",
+        "target_angle_deg": 226.66666666666669,
+        "utc": "2026-12-18T06:49:03.884Z",
+        "ist": "2026-12-18T12:19:03.884+05:30",
+        "julian_day_ut": 2461392.7840727414,
+        "residual_deg": -6.116295026004082e-09
+      },
+      {
+        "kind": "karana",
+        "mode": "direct",
+        "target_angle_deg": 102.0,
+        "utc": "2026-12-18T05:57:15.991Z",
+        "ist": "2026-12-18T11:27:15.991+05:30",
+        "julian_day_ut": 2461392.7481017536,
+        "residual_deg": -2.913793650805019e-09
+      }
+    ],
+    "mean_consistent": [
+      {
+        "kind": "tithi",
+        "mode": "mean_consistent",
+        "target_angle_deg": 108.0,
+        "utc": "2026-12-18T17:44:42.509Z",
+        "ist": "2026-12-18T23:14:42.509+05:30",
+        "julian_day_ut": 2461393.2393808947,
+        "residual_deg": -3.71727537640254e-09
+      },
+      {
+        "kind": "nakshatra",
+        "mode": "mean_consistent",
+        "target_angle_deg": 346.6666666666667,
+        "utc": "2026-12-18T10:40:23.147Z",
+        "ist": "2026-12-18T16:10:23.147+05:30",
+        "julian_day_ut": 2461392.9447123515,
+        "residual_deg": -4.092669314559316e-09
+      },
+      {
+        "kind": "yoga",
+        "mode": "mean_consistent",
+        "target_angle_deg": 226.66666666666669,
+        "utc": "2026-12-18T06:49:03.884Z",
+        "ist": "2026-12-18T12:19:03.884+05:30",
+        "julian_day_ut": 2461392.7840727414,
+        "residual_deg": -6.116295026004082e-09
+      },
+      {
+        "kind": "karana",
+        "mode": "mean_consistent",
+        "target_angle_deg": 102.0,
+        "utc": "2026-12-18T05:57:15.991Z",
+        "ist": "2026-12-18T11:27:15.991+05:30",
+        "julian_day_ut": 2461392.7481017536,
+        "residual_deg": -2.913736807386158e-09
+      }
+    ],
+    "direct_and_mean_consistent_should_match": true
+  },
+  "invalid_mixed_frame_diagnostic": {
+    "warning": "These roots subtract mean ayanamsha from apparent nutated tropical longitudes. They are NOT a valid alternative Lahiri convention and must not be used as production golden values.",
+    "roots": [
+      {
+        "kind": "tithi",
+        "mode": "mean_naive_diagnostic",
+        "target_angle_deg": 108.0,
+        "utc": "2026-12-18T17:44:42.509Z",
+        "ist": "2026-12-18T23:14:42.509+05:30",
+        "julian_day_ut": 2461393.2393808947,
+        "residual_deg": -3.7172185329836793e-09
+      },
+      {
+        "kind": "nakshatra",
+        "mode": "mean_naive_diagnostic",
+        "target_angle_deg": 346.6666666666667,
+        "utc": "2026-12-18T10:40:05.717Z",
+        "ist": "2026-12-18T16:10:05.717+05:30",
+        "julian_day_ut": 2461392.9445106145,
+        "residual_deg": -2.0771153685927857e-09
+      },
+      {
+        "kind": "yoga",
+        "mode": "mean_naive_diagnostic",
+        "target_angle_deg": 226.66666666666669,
+        "utc": "2026-12-18T06:48:31.322Z",
+        "ist": "2026-12-18T12:18:31.322+05:30",
+        "julian_day_ut": 2461392.783695858,
+        "residual_deg": -2.4035102796915453e-09
+      },
+      {
+        "kind": "karana",
+        "mode": "mean_naive_diagnostic",
+        "target_angle_deg": 102.0,
+        "utc": "2026-12-18T05:57:15.991Z",
+        "ist": "2026-12-18T11:27:15.991+05:30",
+        "julian_day_ut": 2461392.7481017536,
+        "residual_deg": -2.913736807386158e-09
+      }
+    ]
+  },
+  "epoch_ayanamsha": [
+    {
+      "epoch": "J2000_TT_JD_2451545.0",
+      "input_time_scale": "TT",
+      "julian_day_tt": 2451545.0,
+      "julian_day_ut": 2451544.9992612395,
+      "delta_t_seconds": 63.82890343666077,
+      "mean_without_nutation_deg": 23.8570923254552,
+      "true_with_nutation_deg": 23.853222456319372,
+      "true_minus_mean_arcsec": -13.931528888974753,
+      "ut_equivalent_check": {
+        "mean_without_nutation_deg": 23.8570923254552,
+        "true_with_nutation_deg": 23.853222456319372,
+        "mean_tt_minus_ut_arcsec": 0.0,
+        "true_tt_minus_ut_arcsec": 0.0
+      }
+    },
+    {
+      "epoch": "J1900_TT_JD_2415020.0",
+      "input_time_scale": "TT",
+      "julian_day_tt": 2415020.0,
+      "julian_day_ut": 2415020.0000225236,
+      "delta_t_seconds": -1.9460365176200867,
+      "mean_without_nutation_deg": 22.460511479322697,
+      "true_with_nutation_deg": 22.46532986883289,
+      "true_minus_mean_arcsec": 17.346202236689123,
+      "ut_equivalent_check": {
+        "mean_without_nutation_deg": 22.460511479322697,
+        "true_with_nutation_deg": 22.46532986883289,
+        "mean_tt_minus_ut_arcsec": 0.0,
+        "true_tt_minus_ut_arcsec": 0.0
+      }
+    },
+    {
+      "epoch": "J1950_TT_JD_2433282.5",
+      "input_time_scale": "TT",
+      "julian_day_tt": 2433282.5,
+      "julian_day_ut": 2433282.4996651467,
+      "delta_t_seconds": 28.931325674057007,
+      "mean_without_nutation_deg": 23.158725131072494,
+      "true_with_nutation_deg": 23.157807553629883,
+      "true_minus_mean_arcsec": -3.3032787933976238,
+      "ut_equivalent_check": {
+        "mean_without_nutation_deg": 23.158725131072494,
+        "true_with_nutation_deg": 23.157807553629883,
+        "mean_tt_minus_ut_arcsec": 0.0,
+        "true_tt_minus_ut_arcsec": 0.0
+      }
+    },
+    {
+      "epoch": "2026_TT_JD_2461041.5",
+      "input_time_scale": "TT",
+      "julian_day_tt": 2461041.5,
+      "julian_day_ut": 2461041.4992001136,
+      "delta_t_seconds": 69.11018639802933,
+      "mean_without_nutation_deg": 24.22030394940998,
+      "true_with_nutation_deg": 24.221809831372582,
+      "true_minus_mean_arcsec": 5.421175065362149,
+      "ut_equivalent_check": {
+        "mean_without_nutation_deg": 24.22030394940998,
+        "true_with_nutation_deg": 24.221809831372582,
+        "mean_tt_minus_ut_arcsec": 0.0,
+        "true_tt_minus_ut_arcsec": 0.0
+      }
+    },
+    {
+      "epoch": "2050_TT_JD_2469807.5",
+      "input_time_scale": "TT",
+      "julian_day_tt": 2469807.5,
+      "julian_day_ut": 2469807.49913017,
+      "delta_t_seconds": 75.15332400798798,
+      "mean_without_nutation_deg": 24.555613069861124,
+      "true_with_nutation_deg": 24.55982740272191,
+      "true_minus_mean_arcsec": 15.171598298833544,
+      "ut_equivalent_check": {
+        "mean_without_nutation_deg": 24.555613069861124,
+        "true_with_nutation_deg": 24.55982740272191,
+        "mean_tt_minus_ut_arcsec": 0.0,
+        "true_tt_minus_ut_arcsec": 0.0
+      }
+    }
+  ],
+  "published_secondary_cross_check": {
+    "status": "SECONDARY_NOT_A_PRIMARY_GOLDEN_SOURCE",
+    "note": "Rounded public-almanac values used only as a cross-check; exact coordinates and rounding conventions must be recorded with any future fixture.",
+    "sources": [
+      {
+        "url": "https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1272979",
+        "values": "Asia/Kolkata; sunrise 06:21; sunset 17:01; Madhyahna 11:41; Margashirsha in Amanta and Purnimanta; Navami, Uttara Bhadrapada, Vyatipata, Balava at the sampled day."
+      },
+      {
+        "url": "https://www.kalpanchang.in/panchang/dhanbad/2026-12-18",
+        "values": "Dhanbad coordinates 23.7976, 86.4299; sunrise 06:21; sunset 17:01; solar noon 11:41; IST transition displays."
+      }
+    ],
+    "rounded_expectations": {
+      "sunrise_ist": "06:21",
+      "sunset_ist": "17:01",
+      "solar_noon_ist": "11:41",
+      "masa_amanta": "Margashirsha",
+      "masa_purnimanta": "Margashirsha",
+      "tithi_end_approx_ist": "23:14/23:15",
+      "nakshatra_end_approx_ist": "16:10",
+      "yoga_end_approx_ist": "12:19",
+      "karana_end_approx_ist": "11:26/11:27"
+    }
+  }
+}

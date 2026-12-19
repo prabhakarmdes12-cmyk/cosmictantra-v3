@@ -83,6 +83,7 @@ export interface DisplayBirthInput {
   latitude: number;
   longitude: number;
   timezone: number;
+  timezoneId?: string | null;
   locationName: string;
 }
 
@@ -141,6 +142,7 @@ export function rawFromDisplay(
     ...(hasNumber(display.latitude) ? { latitude: display.latitude } : {}),
     ...(hasNumber(display.longitude) ? { longitude: display.longitude } : {}),
     ...(hasNumber(display.timezone) ? { utcOffsetHours: display.timezone } : {}),
+    ...(hasText(display.timezoneId) ? { timezoneId: String(display.timezoneId).trim() } : {}),
     ...(resolvedProvenance ? { coordinateProvenance: resolvedProvenance } : {}),
   };
 }
@@ -203,7 +205,7 @@ export function missingFieldsMessage(missing: RequiredDownloadField[], lang: 'hi
  * Builds the `/report` URL that carries a birth record with it.
  *
  * Every entry point into the report (the chatbot's kundli intake, the kundli
- * workspace, a shared link) must hand over the SAME five values, or the report
+ * workspace, a shared link) must hand over the SAME birth values, or the report
  * page silently falls back to sample data and the visitor downloads somebody
  * else's chart under their own name.
  */
@@ -215,6 +217,7 @@ export function reportUrlForBirth(display: {
   latitude?: number | null;
   longitude?: number | null;
   timezone?: number | null;
+  timezoneId?: string | null;
 }): string {
   const q = new URLSearchParams();
   if (hasText(display.name)) q.set('name', String(display.name).trim());
@@ -224,6 +227,7 @@ export function reportUrlForBirth(display: {
   if (hasNumber(display.latitude)) q.set('lat', String(display.latitude));
   if (hasNumber(display.longitude)) q.set('lng', String(display.longitude));
   if (hasNumber(display.timezone)) q.set('tz', String(display.timezone));
+  if (hasText(display.timezoneId)) q.set('timezoneId', String(display.timezoneId).trim());
   const query = q.toString();
   return query ? `/report?${query}` : '/report';
 }

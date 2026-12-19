@@ -14,8 +14,15 @@
  */
 
 import { calculatePanchang, LUNAR_MASA_DATA, RITU_DATA } from './panchang.js';
+import { searchCities, type CityCoordinate } from './cities';
 import { calculateCelestialEphemeris } from './jyotish/celestialEngine';
 import { resolveFestivals } from '../engines/monthlyPanchangEngine';
+import {
+  civilDateInputToUtc,
+  formatCivilDate,
+  getCivilDateParts,
+  type CivilTimeZone,
+} from './time/civilTime';
 
 export interface LocationCoordinates {
   id?: string;
@@ -23,7 +30,9 @@ export interface LocationCoordinates {
   nameHi?: string;
   lat: number;
   lng: number;
-  tz: number; // e.g. 5.5
+  tz: number; // legacy fixed offset, e.g. 5.5
+  /** IANA zone takes precedence when present (including historical DST). */
+  timezoneId?: string;
 }
 
 export const DEFAULT_LOCATION: LocationCoordinates = {
@@ -32,7 +41,8 @@ export const DEFAULT_LOCATION: LocationCoordinates = {
   nameHi: 'धनबाद',
   lat: 23.7957,
   lng: 86.4304,
-  tz: 5.5
+  tz: 5.5,
+  timezoneId: 'Asia/Kolkata'
 };
 
 export const CITIES_REGISTRY: LocationCoordinates[] = [
@@ -48,7 +58,7 @@ export const CITIES_REGISTRY: LocationCoordinates[] = [
   { id: 'haridwar', name: 'Haridwar, UK', nameHi: 'हरिद्वार (गंगा तट)', lat: 29.9457, lng: 78.1642, tz: 5.5 },
   { id: 'prayagraj', name: 'Prayagraj, UP', nameHi: 'प्रयागराज (त्रिवेणी संगम)', lat: 25.4358, lng: 81.8463, tz: 5.5 },
   { id: 'ayodhya', name: 'Ayodhya, UP', nameHi: 'अयोध्या (राम जन्मभूमि)', lat: 26.7922, lng: 82.1998, tz: 5.5 },
-];
+].map((city): LocationCoordinates => ({ ...city, timezoneId: 'Asia/Kolkata' }));
 
 export const HINDI_DAYS = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
 export const ENGLISH_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -239,9 +249,11 @@ export interface PanchangFactBundle {
 /**
  * Format a Date object into 12-hour AM/PM string.
  */
-function formatTime12(d: Date): string {
+function formatTime12(d: Date, zone: CivilTimeZone = 5.5): string {
   if (!d || isNaN(d.getTime())) return '';
-  return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+  const local = getCivilDateParts(d, zone);
+  const hour = local.hour % 12 === 0 ? 12 : local.hour % 12;
+  return `${String(hour).padStart(2, '0')}:${String(local.minute).padStart(2, '0')} ${local.hour >= 12 ? 'PM' : 'AM'}`;
 }
 
 /**
@@ -251,14 +263,16 @@ function solveTithiTransition(
   date: Date,
   lat: number,
   lng: number,
-  baseTithiIdx: number
+  baseTithiIdx: number,
+  zone: CivilTimeZone = 5.5
 ): PanchangTransition | undefined {
   try {
     const targetElongation = ((baseTithiIdx + 1) * 12) % 360;
 
-    // Search forward from the date midnight across 36 hours in 15-minute steps
-    const startMs = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0).getTime();
-    let prevMs = startMs;
+    // The base limb was sampled at `date`; search only forward from that
+    // same instant. Starting at local midnight can pair a different limb
+    // with the base and produce a transition before the civil reference.
+    const startMs = date.getTime();
     let foundMs: number | null = null;
 
     for (let offsetMinutes = 0; offsetMinutes <= 36 * 60; offsetMinutes += 15) {
@@ -273,9 +287,12 @@ function solveTithiTransition(
       const currentIdx = Math.floor(diff / 12);
 
       if (currentIdx !== (baseTithiIdx % 30)) {
+        if (offsetMinutes === 0) return undefined;
         // Refine within the 15-minute window using minute-level search
         for (let m = -15; m <= 15; m++) {
-          const fineDate = new Date(testDate.getTime() + m * 60 * 1000);
+          const fineMs = testDate.getTime() + m * 60 * 1000;
+          if (fineMs < startMs) continue;
+          const fineDate = new Date(fineMs);
           const fineEphem = calculateCelestialEphemeris({
             dateUtc: fineDate,
             latitude: lat,
@@ -284,7 +301,7 @@ function solveTithiTransition(
           });
           const fineDiff = ((fineEphem.bodies.Moon.siderealLongitude - fineEphem.bodies.Sun.siderealLongitude + 360) % 360);
           if (Math.floor(fineDiff / 12) !== (baseTithiIdx % 30)) {
-            foundMs = fineDate.getTime();
+            foundMs = fineMs;
             break;
           }
         }
@@ -295,7 +312,7 @@ function solveTithiTransition(
     if (!foundMs) return undefined;
 
     const transitionDate = new Date(foundMs);
-    const formatted = formatTime12(transitionDate);
+    const formatted = formatTime12(transitionDate, zone);
     const nextIdx = (baseTithiIdx + 1) % 30;
     const nextTithiNum = nextIdx + 1;
     const isShukla = nextTithiNum <= 15;
@@ -335,11 +352,12 @@ function solveNakshatraTransition(
   date: Date,
   lat: number,
   lng: number,
-  baseNakIdx: number
+  baseNakIdx: number,
+  zone: CivilTimeZone = 5.5
 ): PanchangTransition | undefined {
   try {
     const nakshatraStep = 360 / 27; // 13.3333°
-    const startMs = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0).getTime();
+    const startMs = date.getTime();
     let foundMs: number | null = null;
 
     for (let offsetMinutes = 0; offsetMinutes <= 36 * 60; offsetMinutes += 15) {
@@ -353,9 +371,12 @@ function solveNakshatraTransition(
       const currentNakIdx = Math.floor(ephem.bodies.Moon.siderealLongitude / nakshatraStep) % 27;
 
       if (currentNakIdx !== (baseNakIdx % 27)) {
-        // Refine
+        if (offsetMinutes === 0) return undefined;
+        // Refine without crossing back before the reference instant.
         for (let m = -15; m <= 15; m++) {
-          const fineDate = new Date(testDate.getTime() + m * 60 * 1000);
+          const fineMs = testDate.getTime() + m * 60 * 1000;
+          if (fineMs < startMs) continue;
+          const fineDate = new Date(fineMs);
           const fineEphem = calculateCelestialEphemeris({
             dateUtc: fineDate,
             latitude: lat,
@@ -364,7 +385,7 @@ function solveNakshatraTransition(
           });
           const fineNakIdx = Math.floor(fineEphem.bodies.Moon.siderealLongitude / nakshatraStep) % 27;
           if (fineNakIdx !== (baseNakIdx % 27)) {
-            foundMs = fineDate.getTime();
+            foundMs = fineMs;
             break;
           }
         }
@@ -375,7 +396,7 @@ function solveNakshatraTransition(
     if (!foundMs) return undefined;
 
     const transitionDate = new Date(foundMs);
-    const formatted = formatTime12(transitionDate);
+    const formatted = formatTime12(transitionDate, zone);
     const NAK_LIST = [
       'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
       'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
@@ -401,31 +422,78 @@ function solveNakshatraTransition(
   }
 }
 
+export class LocationResolutionError extends Error {
+  readonly code = 'LOCATION_UNRESOLVED';
+  constructor(locationName: string) {
+    super(`Location could not be resolved: ${locationName}`);
+    this.name = 'LocationResolutionError';
+  }
+}
+
+function fromCanonicalCity(city: CityCoordinate): LocationCoordinates {
+  return {
+    id: city.id,
+    name: city.name,
+    nameHi: city.nameHi,
+    lat: city.lat,
+    lng: city.lng,
+    tz: city.tz,
+    timezoneId: city.timezoneId ?? (city.country.toLowerCase() === 'india' ? 'Asia/Kolkata' : undefined),
+  };
+}
+
 /**
  * Resolves or standardizes any city / coordinate input into standard LocationCoordinates.
+ * Unknown names fail closed rather than silently borrowing another city's coordinates.
  */
 export function resolveLocation(cityOrCoords?: any): LocationCoordinates {
   if (!cityOrCoords) return DEFAULT_LOCATION;
 
   if (typeof cityOrCoords === 'string') {
     const q = cityOrCoords.toLowerCase().trim();
-    const match = CITIES_REGISTRY.find(c => 
-      (c.id && c.id.includes(q)) || 
-      c.name.toLowerCase().includes(q) || 
+    if (!q) return DEFAULT_LOCATION;
+    const registryMatch = CITIES_REGISTRY.find(c =>
+      c.id?.toLowerCase() === q ||
+      c.name.toLowerCase() === q ||
+      q.startsWith(`${c.name.toLowerCase()},`) ||
+      q.startsWith(`${c.name.toLowerCase()} `) ||
       (c.nameHi && c.nameHi.includes(q))
     );
-    if (match) return match;
-    return { ...DEFAULT_LOCATION, name: cityOrCoords };
+    if (registryMatch) return registryMatch;
+    const cityMatch = searchCities(cityOrCoords)[0];
+    if (cityMatch) {
+      return CITIES_REGISTRY.find(c => c.id === cityMatch.id) ?? fromCanonicalCity(cityMatch);
+    }
+    throw new LocationResolutionError(cityOrCoords);
   }
 
   if (typeof cityOrCoords === 'object') {
+    if (typeof cityOrCoords.name === 'string' && cityOrCoords.name.trim() &&
+        cityOrCoords.lat == null && cityOrCoords.latitude == null &&
+        cityOrCoords.lng == null && cityOrCoords.lon == null && cityOrCoords.longitude == null) {
+      const resolved = resolveLocation(cityOrCoords.name);
+      const zone = cityOrCoords.timezoneId ?? cityOrCoords.timeZone;
+      return zone ? { ...resolved, timezoneId: zone } : resolved;
+    }
     const lat = cityOrCoords.lat ?? cityOrCoords.latitude ?? DEFAULT_LOCATION.lat;
     const lng = cityOrCoords.lng ?? cityOrCoords.lon ?? cityOrCoords.longitude ?? DEFAULT_LOCATION.lng;
-    const tz = cityOrCoords.tz ?? cityOrCoords.timezone ?? DEFAULT_LOCATION.tz;
+    const rawZone = cityOrCoords.timezoneId ?? cityOrCoords.timeZone;
+    const rawOffset = cityOrCoords.tz ?? cityOrCoords.timezone;
+    const timezoneId = typeof rawZone === 'string'
+      ? rawZone
+      : (typeof rawOffset === 'string' ? rawOffset : undefined);
+    const numericOffset = typeof rawOffset === 'number'
+      ? rawOffset
+      : (typeof rawOffset === 'string' && Number.isFinite(Number(rawOffset)) ? Number(rawOffset) : DEFAULT_LOCATION.tz);
+    const tz = numericOffset;
     const name = cityOrCoords.name ?? DEFAULT_LOCATION.name;
-    const nameHi = cityOrCoords.nameHi ?? DEFAULT_LOCATION.nameHi;
+    // Never borrow the default city's Hindi label for custom coordinates.
+    const nameHi = cityOrCoords.nameHi;
     const id = cityOrCoords.id ?? 'custom';
-    return { id, name, nameHi, lat: Number(lat), lng: Number(lng), tz: Number(tz) };
+    return {
+      id, name, nameHi, lat: Number(lat), lng: Number(lng), tz,
+      ...(timezoneId ? { timezoneId } : {}),
+    };
   }
 
   return DEFAULT_LOCATION;
@@ -439,18 +507,28 @@ export function getCanonicalPanchangBundle(
   dateInput: Date | string = new Date(),
   locationInput?: any
 ): PanchangFactBundle {
-  const date = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
   const location = resolveLocation(locationInput);
+  const zone: CivilTimeZone = location.timezoneId ?? location.tz;
+  let date: Date;
+  if (dateInput instanceof Date) {
+    date = dateInput;
+  } else {
+    date = civilDateInputToUtc(dateInput, zone);
+  }
+  if (Number.isNaN(date.getTime())) throw new Error('Invalid Panchang date input');
 
   // 1. Calculate raw Panchang from the core astronomical engine
   const p: any = calculatePanchang(date, {
     lat: location.lat,
     lng: location.lng,
     tz: location.tz,
+    timezoneId: location.timezoneId,
     name: location.name
   } as any);
 
-  const weekday = date.getDay();
+  const localDateParts = getCivilDateParts(date, zone);
+  const weekday = localDateParts.weekday;
+  const dateStr = formatCivilDate(date, zone);
   const weekdayName = ENGLISH_DAYS[weekday];
   const weekdayNameHi = HINDI_DAYS[weekday];
 
@@ -489,8 +567,8 @@ export function getCanonicalPanchangBundle(
 
   // 4. Transitions
   const nakIdx = Math.floor(siderealMoon / (360 / 27)) % 27;
-  const tithiTransition = solveTithiTransition(date, location.lat, location.lng, tithiIdx);
-  const nakTransition = solveNakshatraTransition(date, location.lat, location.lng, nakIdx);
+  const tithiTransition = solveTithiTransition(date, location.lat, location.lng, tithiIdx, zone);
+  const nakTransition = solveNakshatraTransition(date, location.lat, location.lng, nakIdx, zone);
 
   // 5. Timings & Windows
   const nowTime = date.getTime();
@@ -506,7 +584,7 @@ export function getCanonicalPanchangBundle(
   // 6. Observances for this date
   const rawFestivals = resolveFestivals(date, tithiIdx, siderealSun, (p.masa?.index ?? 0));
   const observances: ObservanceItem[] = (rawFestivals || []).map((f, i) => ({
-    id: `obs-${date.toISOString().split('T')[0]}-${i}`,
+    id: `obs-${dateStr}-${i}`,
     name: f.name,
     nameHi: f.nameHi,
     type: f.type,
@@ -519,7 +597,6 @@ export function getCanonicalPanchangBundle(
   }));
 
   // 7. Provenance & Metadata
-  const dateStr = date.toISOString().split('T')[0];
   const bundle: PanchangFactBundle = {
     date: dateStr,
     dateObj: date,
@@ -531,8 +608,8 @@ export function getCanonicalPanchangBundle(
     sun: {
       sunrise: p.sun?.sunrise || '05:42 AM',
       sunset: p.sun?.sunset || '06:14 PM',
-      sunriseDate: p.sun?.sunriseDate ? new Date(p.sun.sunriseDate) : new Date(),
-      sunsetDate: p.sun?.sunsetDate ? new Date(p.sun.sunsetDate) : new Date(),
+      sunriseDate: p.sun?.sunriseDate ? new Date(p.sun.sunriseDate) : date,
+      sunsetDate: p.sun?.sunsetDate ? new Date(p.sun.sunsetDate) : date,
       solarNoon: '11:58 AM',
       siderealLongitude: Number(siderealSun.toFixed(2)),
       sunSign,
@@ -593,8 +670,8 @@ export function getCanonicalPanchangBundle(
       rahuKalam: p.timings?.rahuKalam || '01:30 PM – 03:00 PM',
       rahuStart,
       rahuEnd,
-      rahuStartStr: formatTime12(rahuStart),
-      rahuEndStr: formatTime12(rahuEnd),
+      rahuStartStr: formatTime12(rahuStart, zone),
+      rahuEndStr: formatTime12(rahuEnd, zone),
       isRahuNow,
 
       yamaganda: p.timings?.yamaganda || '07:30 AM – 09:00 AM',
@@ -606,8 +683,8 @@ export function getCanonicalPanchangBundle(
       gulikaEndStr: '10:30 AM',
 
       abhijitMuhurat: p.timings?.abhijitMuhurat || '11:45 AM – 12:35 PM',
-      abhijitStartStr: formatTime12(abhijitStart),
-      abhijitEndStr: formatTime12(abhijitEnd),
+      abhijitStartStr: formatTime12(abhijitStart, zone),
+      abhijitEndStr: formatTime12(abhijitEnd, zone),
       isAbhijitNow,
       isAbhijitValidToday,
 

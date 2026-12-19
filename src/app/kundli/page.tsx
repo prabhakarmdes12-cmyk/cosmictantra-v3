@@ -77,6 +77,7 @@ function KundliPortalInner() {
   const [latitude, setLatitude] = useState(25.3176);
   const [longitude, setLongitude] = useState(82.9739);
   const [timezone, setTimezone] = useState(5.5);
+  const [timezoneId, setTimezoneId] = useState<string | undefined>('Asia/Kolkata');
 
   const [loading, setLoading] = useState(false);
   const [pdfLoading, setPdfLoading] = useState(false);
@@ -95,7 +96,7 @@ function KundliPortalInner() {
       try {
         const payload = overrides?.personId
           ? { personId: overrides.personId }
-          : { name, birthDate, birthTime, latitude, longitude, timezone, locationName };
+          : { name, birthDate, birthTime, latitude, longitude, timezone, timezoneId, locationName };
 
         const res = await fetch('/api/v2/jyotish/kundli', {
           method: 'POST',
@@ -116,6 +117,7 @@ function KundliPortalInner() {
           const resolvedLat = typeof json.input.latitude === 'number' ? json.input.latitude : latitude;
           const resolvedLng = typeof json.input.longitude === 'number' ? json.input.longitude : longitude;
           const resolvedTz = typeof json.input.timezone === 'number' ? json.input.timezone : timezone;
+          const resolvedTimezoneId = typeof json.input.timezoneId === 'string' ? json.input.timezoneId : timezoneId;
           setName(resolvedName);
           setBirthDate(resolvedDate);
           setBirthTime(resolvedTime);
@@ -123,6 +125,7 @@ function KundliPortalInner() {
           setLatitude(resolvedLat);
           setLongitude(resolvedLng);
           setTimezone(resolvedTz);
+          setTimezoneId(resolvedTimezoneId);
           saveStoredBirthProfile({
             name: resolvedName,
             birthDate: resolvedDate,
@@ -131,6 +134,7 @@ function KundliPortalInner() {
             latitude: resolvedLat,
             longitude: resolvedLng,
             timezone: resolvedTz,
+            timezoneId: resolvedTimezoneId,
           });
         }
         const mds = json.snapshot?.dasha?.mahadashas ?? [];
@@ -142,7 +146,7 @@ function KundliPortalInner() {
         setLoading(false);
       }
     },
-    [birthDate, birthTime, latitude, locationName, longitude, name, timezone]
+    [birthDate, birthTime, latitude, locationName, longitude, name, timezone, timezoneId]
   );
 
   // Load saved family profiles only when user has an active session (avoids guest 401 calls)
@@ -173,6 +177,7 @@ function KundliPortalInner() {
       setLatitude(stored.latitude);
       setLongitude(stored.longitude);
       setTimezone(stored.timezone);
+      setTimezoneId(stored.timezoneId);
       void (async () => {
         setLoading(true);
         try {
@@ -203,6 +208,7 @@ function KundliPortalInner() {
     setLatitude(city.lat);
     setLongitude(city.lng);
     setTimezone(city.tz ?? 5.5);
+    setTimezoneId(city.timezoneId);
   };
 
   const handleProfileChange = (val: string) => {
@@ -229,6 +235,7 @@ function KundliPortalInner() {
             latitude,
             longitude,
             utcOffsetHours: timezone,
+            timezoneId,
             locationName,
           },
         }),

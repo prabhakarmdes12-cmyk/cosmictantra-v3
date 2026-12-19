@@ -2,6 +2,8 @@ import { processKashiSahayakQuery, type KashiSahayakResponse } from '@/lib/ai/ga
 import { getChatSafetyReply } from '@/lib/ai/chatSafety';
 import { getCanonicalJyotishSnapshot } from '@/lib/jyotish/canonicalSnapshot';
 import { searchCities } from '@/lib/cities';
+import { resolveLocation } from '@/lib/panchangFactBundle';
+import type { ConversationPanchangContext } from '@/lib/ai/dateIntelligence';
 import { detectCrisis, SAFETY_GUIDANCE } from '@/lib/kashi/emotionalSupport';
 import { decideOffer } from '@/lib/kashi/offerPolicy';
 import {
@@ -30,6 +32,7 @@ export interface KashiTurnInput {
   message: string;
   history?: Array<{ role: string; content: string }>;
   city?: string;
+  panchangContext?: Partial<ConversationPanchangContext>;
   lang?: 'hi' | 'en';
   conversationMode?: 'conversation-only' | 'verse-with-meaning' | 'silent';
   offerShownInSession?: boolean;
@@ -130,16 +133,19 @@ function computeProfilePulse(profile: ProfileRecord): KashiProfilePulse {
   let lat = profile.birthLat;
   let lon = profile.birthLon;
   let tz = 5.5;
-  if (lat == null || lon == null) {
-    const cityHits = searchCities(profile.birthPlace || '');
-    if (cityHits.length > 0) {
+  let timezoneId: string | undefined;
+  const cityHits = searchCities(profile.birthPlace || '');
+  if (cityHits.length > 0) {
+    timezoneId = cityHits[0].timezoneId;
+    tz = cityHits[0].tz ?? tz;
+    if (lat == null || lon == null) {
       lat = cityHits[0].lat;
       lon = cityHits[0].lng;
-      tz = cityHits[0].tz ?? 5.5;
-    } else {
-      lat = 25.3176;
-      lon = 82.9739;
     }
+  }
+  if (lat == null || lon == null) {
+    lat = 25.3176;
+    lon = 82.9739;
   }
 
   const snap = getCanonicalJyotishSnapshot({
@@ -148,6 +154,7 @@ function computeProfilePulse(profile: ProfileRecord): KashiProfilePulse {
     latitude: lat,
     longitude: lon,
     timezone: tz,
+    timezoneId,
     locationName: profile.birthPlace!,
   });
 
@@ -247,11 +254,10 @@ export async function runKashiTurn(
     };
   }
 
-  // 3. Call untouched V3 Kashi intelligence gateway
-  const cityHits = searchCities(city);
-  const cityCoords = cityHits[0]
-    ? { name: cityHits[0].name, lat: cityHits[0].lat, lng: cityHits[0].lng, tz: cityHits[0].tz ?? 5.5 }
-    : { name: 'Varanasi', lat: 25.3176, lng: 82.9739, tz: 5.5 };
+  // 3. Call untouched V3 Kashi intelligence gateway. The explicit conversational
+  // location is more specific than the legacy city label; use it consistently
+  // for both the calculation and any scholar-handoff fallback.
+  const cityCoords = resolveLocation(input.panchangContext?.location ?? city);
 
   const gatewayResponse = await processKashiSahayakQuery(message, input.history ?? [], {
     city: cityCoords.name,
@@ -259,6 +265,7 @@ export async function runKashiTurn(
     profileName: profilePulse?.displayName,
     readingSession: input.readingSession,
     panchangContext: {
+      ...(input.panchangContext ?? {}),
       location: cityCoords,
     },
   });

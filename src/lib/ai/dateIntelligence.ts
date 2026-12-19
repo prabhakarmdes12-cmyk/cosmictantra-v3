@@ -7,6 +7,14 @@
 
 import { LocationCoordinates, DEFAULT_LOCATION, resolveLocation } from '../panchangFactBundle';
 import { findNextSpecificObservance } from '../panchang/nearbySacredDays';
+import {
+  addCivilDays,
+  civilDateAtNoon,
+  civilHourToUtc,
+  formatCivilDate,
+  getCivilDateParts,
+  type CivilTimeZone,
+} from '../time/civilTime';
 
 export interface ConversationPanchangContext {
   referenceDate: string; // YYYY-MM-DD
@@ -63,11 +71,8 @@ const WEEKDAYS_MAP: Record<string, number> = {
 /**
  * Format a Date to YYYY-MM-DD
  */
-export function formatDateISO(d: Date): string {
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+export function formatDateISO(d: Date, zone: CivilTimeZone = 'UTC'): string {
+  return formatCivilDate(d, zone);
 }
 
 /**
@@ -79,10 +84,6 @@ export function resolveConversationalDate(
 ): DateResolutionResult {
   const query = (queryRaw || '').toLowerCase().trim();
   const today = new Date();
-  const todayStr = formatDateISO(today);
-
-  const baseDateStr = context?.referenceDate || todayStr;
-  const baseDate = new Date(`${baseDateStr}T12:00:00`);
   let activeLocation = resolveLocation(context?.location || DEFAULT_LOCATION);
   let locationChanged = false;
 
@@ -116,6 +117,13 @@ export function resolveConversationalDate(
     locationChanged = true;
   }
 
+  const zone: CivilTimeZone = activeLocation.timezoneId ?? activeLocation.tz;
+  const todayStr = formatDateISO(today, zone);
+  const baseDateStr = context?.referenceDate || todayStr;
+  const baseDate = civilDateAtNoon(baseDateStr, zone);
+  const formatLocal = (value: Date): string => formatDateISO(value, zone);
+  const addDays = (value: Date, days: number): Date => addCivilDays(value, days, zone);
+
   let targetDate = new Date(baseDate);
   let dateChanged = false;
   let isComparison = false;
@@ -131,16 +139,16 @@ export function resolveConversationalDate(
   ) {
     isComparison = true;
     if (query.includes('एक दिन पहले बेहतर')) {
-      const prev = new Date(baseDate.getTime() - 86400000);
-      comparisonDate = formatDateISO(prev);
+      const prev = addDays(baseDate, -1);
+      comparisonDate = formatLocal(prev);
       targetDate = baseDate;
     } else {
-      const next = new Date(baseDate.getTime() + 86400000);
-      comparisonDate = formatDateISO(next);
+      const next = addDays(baseDate, 1);
+      comparisonDate = formatLocal(next);
       targetDate = baseDate;
     }
     return {
-      resolvedDate: formatDateISO(targetDate),
+      resolvedDate: formatLocal(targetDate),
       resolvedDateObj: targetDate,
       dateChanged: false,
       resolvedLocation: activeLocation,
@@ -158,7 +166,7 @@ export function resolveConversationalDate(
       dateChanged = true;
       observanceEntity = 'EKADASHI';
       return {
-        resolvedDate: formatDateISO(targetDate),
+        resolvedDate: formatLocal(targetDate),
         resolvedDateObj: targetDate,
         dateChanged: true,
         resolvedLocation: activeLocation,
@@ -175,7 +183,7 @@ export function resolveConversationalDate(
       dateChanged = true;
       observanceEntity = 'PURNIMA';
       return {
-        resolvedDate: formatDateISO(targetDate),
+        resolvedDate: formatLocal(targetDate),
         resolvedDateObj: targetDate,
         dateChanged: true,
         resolvedLocation: activeLocation,
@@ -192,7 +200,7 @@ export function resolveConversationalDate(
       dateChanged = true;
       observanceEntity = 'PRADOSH';
       return {
-        resolvedDate: formatDateISO(targetDate),
+        resolvedDate: formatLocal(targetDate),
         resolvedDateObj: targetDate,
         dateChanged: true,
         resolvedLocation: activeLocation,
@@ -209,7 +217,7 @@ export function resolveConversationalDate(
       dateChanged = true;
       observanceEntity = 'AMAVASYA';
       return {
-        resolvedDate: formatDateISO(targetDate),
+        resolvedDate: formatLocal(targetDate),
         resolvedDateObj: targetDate,
         dateChanged: true,
         resolvedLocation: activeLocation,
@@ -226,7 +234,7 @@ export function resolveConversationalDate(
       dateChanged = true;
       observanceEntity = 'SHIVARATRI';
       return {
-        resolvedDate: formatDateISO(targetDate),
+        resolvedDate: formatLocal(targetDate),
         resolvedDateObj: targetDate,
         dateChanged: true,
         resolvedLocation: activeLocation,
@@ -242,12 +250,12 @@ export function resolveConversationalDate(
     query === 'कल?' || query.includes('कल वाला') || query.includes('कल का') ||
     query.includes('tomorrow')
   ) {
-    targetDate = new Date(baseDate.getTime() + 86400000);
+    targetDate = addDays(baseDate, 1);
     dateChanged = true;
     // Preserve last focus intent (e.g. Rahukaal, Tithi, etc.)
     inheritedIntent = context?.conversationalFocus?.lastIntent || 'GET_RAHUKAAL';
     return {
-      resolvedDate: formatDateISO(targetDate),
+      resolvedDate: formatLocal(targetDate),
       resolvedDateObj: targetDate,
       dateChanged: true,
       resolvedLocation: activeLocation,
@@ -258,11 +266,11 @@ export function resolveConversationalDate(
 
   // 4. "परसों", "day after tomorrow"
   if (query.includes('परसों') || query.includes('day after tomorrow')) {
-    targetDate = new Date(baseDate.getTime() + 2 * 86400000);
+    targetDate = addDays(baseDate, 2);
     dateChanged = true;
     inheritedIntent = context?.conversationalFocus?.lastIntent;
     return {
-      resolvedDate: formatDateISO(targetDate),
+      resolvedDate: formatLocal(targetDate),
       resolvedDateObj: targetDate,
       dateChanged: true,
       resolvedLocation: activeLocation,
@@ -273,11 +281,11 @@ export function resolveConversationalDate(
 
   // 5. "एक दिन पहले", "one day before", "yesterday"
   if (query.includes('एक दिन पहले') || query.includes('1 day before') || query.includes('पिछले दिन') || query.includes('yesterday')) {
-    targetDate = new Date(baseDate.getTime() - 86400000);
+    targetDate = addDays(baseDate, -1);
     dateChanged = true;
     inheritedIntent = context?.conversationalFocus?.lastIntent;
     return {
-      resolvedDate: formatDateISO(targetDate),
+      resolvedDate: formatLocal(targetDate),
       resolvedDateObj: targetDate,
       dateChanged: true,
       resolvedLocation: activeLocation,
@@ -288,11 +296,11 @@ export function resolveConversationalDate(
 
   // 6. "एक दिन बाद", "1 day after", "अगले दिन"
   if (query.includes('एक दिन बाद') || query.includes('1 day after') || query.includes('अगले दिन')) {
-    targetDate = new Date(baseDate.getTime() + 86400000);
+    targetDate = addDays(baseDate, 1);
     dateChanged = true;
     inheritedIntent = context?.conversationalFocus?.lastIntent;
     return {
-      resolvedDate: formatDateISO(targetDate),
+      resolvedDate: formatLocal(targetDate),
       resolvedDateObj: targetDate,
       dateChanged: true,
       resolvedLocation: activeLocation,
@@ -303,11 +311,11 @@ export function resolveConversationalDate(
 
   // 7. "आज", "today"
   if (query.includes('आज') || query.includes('today')) {
-    targetDate = today;
+    targetDate = civilDateAtNoon(todayStr, zone);
     dateChanged = baseDateStr !== todayStr;
     return {
       resolvedDate: todayStr,
-      resolvedDateObj: today,
+      resolvedDateObj: targetDate,
       dateChanged,
       resolvedLocation: activeLocation,
       locationChanged
@@ -328,17 +336,17 @@ export function resolveConversationalDate(
   // 9. Named Weekdays (e.g. "अगले सोमवार", "इस रविवार", "शनिवार को")
   for (const [wName, wDayIdx] of Object.entries(WEEKDAYS_MAP)) {
     if (query.includes(wName)) {
-      const currentDayIdx = baseDate.getDay();
+      const currentDayIdx = getCivilDateParts(baseDate, zone).weekday;
       let diffDays = (wDayIdx - currentDayIdx + 7) % 7;
       if (diffDays === 0 && (query.includes('अगले') || query.includes('next'))) {
         diffDays = 7;
       } else if (diffDays === 0) {
         diffDays = 0;
       }
-      targetDate = new Date(baseDate.getTime() + diffDays * 86400000);
+      targetDate = addDays(baseDate, diffDays);
       dateChanged = true;
       return {
-        resolvedDate: formatDateISO(targetDate),
+        resolvedDate: formatLocal(targetDate),
         resolvedDateObj: targetDate,
         dateChanged: true,
         resolvedLocation: activeLocation,
@@ -351,7 +359,7 @@ export function resolveConversationalDate(
   // Format: YYYY-MM-DD
   const isoMatch = query.match(/\b(202[0-9])-([0-1][0-9])-([0-3][0-9])\b/);
   if (isoMatch) {
-    targetDate = new Date(`${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}T12:00:00`);
+    targetDate = civilDateAtNoon(`${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`, zone);
     return {
       resolvedDate: isoMatch[0],
       resolvedDateObj: targetDate,
@@ -369,9 +377,9 @@ export function resolveConversationalDate(
         const dNum = parseInt(dayMatch[1] || dayMatch[2], 10);
         if (dNum >= 1 && dNum <= 31) {
           const yearMatch = query.match(/\b(202[4-9])\b/);
-          const yNum = yearMatch ? parseInt(yearMatch[1], 10) : today.getFullYear();
-          targetDate = new Date(yNum, mIdx, dNum, 12, 0, 0);
-          const formatted = formatDateISO(targetDate);
+          const yNum = yearMatch ? parseInt(yearMatch[1], 10) : getCivilDateParts(today, zone).year;
+          targetDate = civilHourToUtc(yNum, mIdx, dNum, 12, zone);
+          const formatted = formatLocal(targetDate);
           return {
             resolvedDate: formatted,
             resolvedDateObj: targetDate,

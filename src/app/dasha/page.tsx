@@ -46,7 +46,7 @@ export default function DashaTimelinePage() {
   const [birthDate, setBirthDate] = useState('1994-08-30');
   const [birthTime, setBirthTime] = useState('06:45');
   const [locationName, setLocationName] = useState('Varanasi, Uttar Pradesh');
-  const [coords, setCoords] = useState({ lat: 25.3176, lng: 82.9739, tz: 5.5 });
+  const [coords, setCoords] = useState({ lat: 25.3176, lng: 82.9739, tz: 5.5, timezoneId: 'Asia/Kolkata' as string | undefined });
   const [zoom, setZoom] = useState('10_YEARS');
 
   const [loading, setLoading] = useState(true);
@@ -64,6 +64,7 @@ export default function DashaTimelinePage() {
       lat?: number;
       lng?: number;
       tz?: number;
+      timezoneId?: string;
       zoom?: string;
     }) => {
       setLoading(true);
@@ -80,6 +81,7 @@ export default function DashaTimelinePage() {
             latitude: overrides?.lat ?? coords.lat,
             longitude: overrides?.lng ?? coords.lng,
             timezone: overrides?.tz ?? coords.tz,
+            timezoneId: overrides?.timezoneId ?? coords.timezoneId,
             locationName: overrides?.locationName ?? locationName,
             zoom: overrides?.zoom ?? zoom,
           }),
@@ -99,6 +101,7 @@ export default function DashaTimelinePage() {
             latitude: overrides?.lat ?? coords.lat,
             longitude: overrides?.lng ?? coords.lng,
             timezone: overrides?.tz ?? coords.tz,
+            timezoneId: overrides?.timezoneId ?? coords.timezoneId,
           });
         }
       } catch {
@@ -132,7 +135,7 @@ export default function DashaTimelinePage() {
           setBirthDate(stored.birthDate);
           setBirthTime(stored.birthTime);
           setLocationName(stored.locationName);
-          setCoords({ lat: stored.latitude, lng: stored.longitude, tz: stored.timezone });
+          setCoords({ lat: stored.latitude, lng: stored.longitude, tz: stored.timezone, timezoneId: stored.timezoneId });
           void computeTimeline({
             name: stored.name,
             birthDate: stored.birthDate,
@@ -141,6 +144,7 @@ export default function DashaTimelinePage() {
             lat: stored.latitude,
             lng: stored.longitude,
             tz: stored.timezone,
+            timezoneId: stored.timezoneId,
           });
           return;
         }
@@ -154,7 +158,7 @@ export default function DashaTimelinePage() {
 
   const handleCitySelect = (city: CityHit) => {
     setLocationName(`${city.name}, ${city.state}`);
-    setCoords({ lat: city.lat, lng: city.lng, tz: city.tz ?? 5.5 });
+    setCoords({ lat: city.lat, lng: city.lng, tz: city.tz ?? 5.5, timezoneId: city.timezoneId });
   };
 
   const handleProfileChange = (id: string) => {

@@ -11,7 +11,8 @@
  * Resolves IANA Timezone ID and calculates historical UTC offset for the exact birth instant.
  */
 
-import { CITIES, DEFAULT_CITY, CityCoordinate } from './cities';
+import { DEFAULT_CITY, CityCoordinate, searchCities } from './cities';
+import { civilDateTimeToUtc, getCivilTimeZoneOffsetHours } from './time/civilTime';
 
 export interface AdministrativeHierarchy {
   village?: string;
@@ -90,45 +91,10 @@ export async function getCurrentGpsLocation(options?: PositionOptions): Promise<
  * Leverages native Intl.DateTimeFormat to account for historical standard/DST shifts.
  */
 export function getHistoricalUtcOffset(ianaTimezone: string, birthDateStr: string = '2000-01-01', birthTimeStr: string = '12:00'): number {
-  try {
-    const [year, month, day] = birthDateStr.split('-').map(Number);
-    const [hour, minute] = (birthTimeStr || '12:00').split(':').map(Number);
-    const date = new Date(Date.UTC(year || 2000, (month || 1) - 1, day || 1, hour || 12, minute || 0));
-
-    // Special exact mappings for common South Asian zones
-    if (ianaTimezone === 'Asia/Kolkata') return 5.5;
-    if (ianaTimezone === 'Asia/Kathmandu') return 5.75;
-    if (ianaTimezone === 'Asia/Colombo') return 5.5;
-    if (ianaTimezone === 'Asia/Dhaka') return 6.0;
-
-    // Use Intl format to compute UTC offset
-    const formatter = new Intl.DateTimeFormat('en-US', {
-      timeZone: ianaTimezone,
-      timeZoneName: 'longOffset',
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-      hour12: false
-    });
-
-    const parts = formatter.formatToParts(date);
-    const tzPart = parts.find(p => p.type === 'timeZoneName');
-    if (tzPart && tzPart.value) {
-      // e.g. "GMT+05:30" or "GMT-04:00" or "GMT"
-      const match = tzPart.value.match(/GMT([+-]\d{2}):?(\d{2})?/);
-      if (match) {
-        const sign = match[1].startsWith('-') ? -1 : 1;
-        const hours = Math.abs(parseInt(match[1], 10));
-        const mins = match[2] ? parseInt(match[2], 10) : 0;
-        return sign * (hours + mins / 60);
-      }
-    }
-  } catch (e) {
-    // Fallback: estimate from coordinates
-  }
-  return 5.5;
+  // Resolve the civil wall time in the requested zone, then read the offset
+  // at that instant.  Never substitute India time for an unknown zone.
+  const utc = civilDateTimeToUtc(`${birthDateStr}T${birthTimeStr || '12:00'}`, ianaTimezone);
+  return getCivilTimeZoneOffsetHours(utc, ianaTimezone);
 }
 
 /**
@@ -166,44 +132,19 @@ export function inferIanaTimezone(lat: number, lng: number): string {
  * Tier 1: Search Indexed Local Database (0ms offline response)
  */
 export function searchLocalIndex(query: string): PlaceSearchCandidate[] {
-  const clean = (query || '').trim().toLowerCase();
+  const clean = (query || '').trim();
   if (!clean) return [];
-
-  const matches: PlaceSearchCandidate[] = [];
-
-  for (const c of CITIES) {
-    const nameLower = c.name.toLowerCase();
-    const stateLower = (c.state || '').toLowerCase();
-    const countryLower = (c.country || 'India').toLowerCase();
-
-    if (nameLower === clean || c.id.toLowerCase() === clean) {
-      matches.unshift({
-        id: `local-${c.id}`,
-        displayName: `${c.name}, ${c.state}, ${c.country || 'India'}`,
-        cityName: c.name,
-        state: c.state,
-        country: c.country || 'India',
-        latitude: c.lat,
-        longitude: c.lng,
-        ianaTimezone: inferIanaTimezone(c.lat, c.lng),
-        source: 'INDEXED_LOCAL_DB'
-      });
-    } else if (nameLower.includes(clean) || (c.nameHi && c.nameHi.includes(query))) {
-      matches.push({
-        id: `local-${c.id}`,
-        displayName: `${c.name}, ${c.state}, ${c.country || 'India'}`,
-        cityName: c.name,
-        state: c.state,
-        country: c.country || 'India',
-        latitude: c.lat,
-        longitude: c.lng,
-        ianaTimezone: inferIanaTimezone(c.lat, c.lng),
-        source: 'INDEXED_LOCAL_DB'
-      });
-    }
-  }
-
-  return matches;
+  return searchCities(clean).map((c) => ({
+    id: `local-${c.id}`,
+    displayName: `${c.name}, ${c.state}, ${c.country || 'India'}`,
+    cityName: c.name,
+    state: c.state,
+    country: c.country || 'India',
+    latitude: c.lat,
+    longitude: c.lng,
+    ianaTimezone: c.timezoneId ?? inferIanaTimezone(c.lat, c.lng),
+    source: 'INDEXED_LOCAL_DB'
+  }));
 }
 
 /**

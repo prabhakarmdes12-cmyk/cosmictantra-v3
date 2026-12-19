@@ -17,6 +17,7 @@ import { createRateLimiter, clientKeyFor } from '@/lib/rateLimit';
 import { calculateMilan, milanInputFromSnapshot, milanContextFromSnapshot, isValidMilanInput, type MilanPersonInput, type MilanChartContext, type MilanOptions } from '@/lib/kundli/v42/milan/milanEngine';
 import { generateMilanPdf, countMilanPdfPages, MILAN_RENDERER_VERSION, type MilanPdfMode } from '@/lib/kundli/v42/milan/milanPdf';
 import { getCanonicalJyotishSnapshot } from '@/lib/jyotish/canonicalSnapshot';
+import { CivilTimeError } from '@/lib/time/civilTime';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -56,6 +57,7 @@ function chartFromBirthInput(birth: Record<string, unknown>): { person: MilanPer
     latitude: Number(birth.latitude ?? Number.NaN),
     longitude: Number(birth.longitude ?? Number.NaN),
     timezone: Number(birth.timezone ?? birth.tz ?? birth.utcOffsetHours ?? 5.5),
+    timezoneId: typeof birth.timezoneId === 'string' ? birth.timezoneId : undefined,
     locationName: String(birth.locationName ?? birth.name ?? ''),
   });
   return { person: milanInputFromSnapshot(snapshot), ctx: milanContextFromSnapshot(snapshot) };
@@ -101,7 +103,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        errorCode: 'MILAN_CALCULATION_FAILED',
+        errorCode: err instanceof CivilTimeError ? err.code : 'MILAN_CALCULATION_FAILED',
         message: 'The charts could not be calculated from the provided birth data.',
         detail: String(err instanceof Error ? err.message : err),
       },

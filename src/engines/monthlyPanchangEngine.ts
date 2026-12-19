@@ -7,6 +7,12 @@
 // Ayanamsha unified onto the canonical reconciled implementation (Sprint C, RSK_009):
 // single source of truth in src/lib/jyotish/ayanamsha.ts (lahiri-registry-aligned-2.0.0).
 import { getLahiriAyanamsha } from '../lib/jyotish/ayanamsha';
+import {
+  civilDateTimeToUtc,
+  civilHourToUtc,
+  getCivilDateParts,
+  type CivilTimeZone,
+} from '../lib/time/civilTime';
 
 export interface ChandraRasiData {
   index: number; // 0-11
@@ -408,6 +414,25 @@ function toJulianDay(d: Date): number {
   return d.getTime() / 86400000 + 2440587.5;
 }
 
+function normalizeCivilDate(year: number, month: number, day: number): { year: number; month: number; day: number } {
+  const normalized = new Date(Date.UTC(year, month, day));
+  return {
+    year: normalized.getUTCFullYear(),
+    month: normalized.getUTCMonth(),
+    day: normalized.getUTCDate(),
+  };
+}
+
+/** Noon is a stable, unambiguous reference for civil-day calculations. */
+function zonedNoon(year: number, month: number, day: number, tz: CivilTimeZone): Date {
+  const date = normalizeCivilDate(year, month, day);
+  const value = `${String(date.year).padStart(4, '0')}-${String(date.month + 1).padStart(2, '0')}-${String(date.day).padStart(2, '0')}T12:00:00`;
+  if (typeof tz === 'number') {
+    return new Date(Date.UTC(date.year, date.month, date.day, 12) - tz * 3600000);
+  }
+  return civilDateTimeToUtc(value, tz);
+}
+
 function getSunLon(t: number): number {
   const L0 = 280.46646 + 36000.76983 * t;
   const M = degToRad(normalizeAngle(357.52911 + 35999.05029 * t));
@@ -570,8 +595,8 @@ export function buildAmantaLunations(startJd: number, endJd: number): AmantaLuna
  * intercalary month and only non-month-qualified (universal) vrats fire.
  */
 /** Julian day of the civil day's local sunrise (tz-aware), given sunrise hour. */
-export function sunriseJdOf(year: number, month: number, d: number, tz: number, sunriseH: number): number {
-  const ms = Date.UTC(year, month, d) - tz * 3600000 + sunriseH * 3600000;
+export function sunriseJdOf(year: number, month: number, d: number, tz: CivilTimeZone, sunriseH: number): number {
+  const ms = civilHourToUtc(year, month, d, sunriseH, tz).getTime();
   return ms / 86400000 + 2440587.5;
 }
 
@@ -757,7 +782,7 @@ export function moonSidAt(jd: number): number {
   return normalizeAngle(getMoonLon(t) - getLahiriAyanamsha(jd));
 }
 
-export function formatPanchangTime(jd: number, tz = 5.5): {
+export function formatPanchangTime(jd: number, tz: CivilTimeZone = 5.5): {
   en: string;
   hi: string;
   prefixHi: string;
@@ -765,9 +790,9 @@ export function formatPanchangTime(jd: number, tz = 5.5): {
   minute: number;
 } {
   const ms = (jd - 2440587.5) * 86400000;
-  const d = new Date(ms + tz * 3600000);
-  const normH = d.getUTCHours();
-  const mm = d.getUTCMinutes();
+  const local = getCivilDateParts(new Date(ms), tz);
+  const normH = local.hour;
+  const mm = local.minute;
   const mmStr = String(mm).padStart(2, '0');
   const h12 = normH % 12 === 0 ? 12 : normH % 12;
   const h12Str = String(h12).padStart(2, '0');
@@ -849,7 +874,7 @@ export function findNakshatraEndJd(jdSunrise: number, nakIdx: number): number {
 export function findRasiTransit(
   jdSunrise: number, 
   rasiIdx: number, 
-  tz = 5.5
+  tz: CivilTimeZone = 5.5
 ): {
   transitTime?: string;
   transitTimeFormattedHi?: string;
@@ -980,11 +1005,11 @@ export function calculateMonthPanchang(
   month: number, // 0-indexed (0 = Jan, 7 = Aug)
   lat = 25.5941,
   lng = 85.1376,
-  tz = 5.5,
+  tz: CivilTimeZone = 5.5,
   profile?: { birthNakshatraIndex?: number | null; birthRasiIndex?: number | null } | null
 ): MonthPanchangOverview {
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const firstDayOfWeek = new Date(year, month, 1).getDay(); // 0 = Sun
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const firstDayOfWeek = new Date(Date.UTC(year, month, 1)).getUTCDay(); // 0 = Sun
   
   const days: PanchangDayData[] = [];
   let powerDaysCount = 0;
@@ -1017,7 +1042,7 @@ export function calculateMonthPanchang(
   // previous-day value used to detect the single day on which the Sun crosses
   // 270° sidereal (Makar Sankranti). Date day 0 = previous month's last day.
   let prevSunSid: number | undefined = (() => {
-    const prevDateObj = new Date(year, month, 0, 12, 0, 0);
+    const prevDateObj = zonedNoon(year, month, 0, tz);
     const prevJd = toJulianDay(prevDateObj);
     const prevT = (prevJd - 2451545.0) / 36525;
     return normalizeAngle(getSunLon(prevT) - getLahiriAyanamsha(prevJd));
@@ -1026,8 +1051,8 @@ export function calculateMonthPanchang(
   // True amanta lunations around this civil month — drives month-qualified
   // festival placement (Adhika-correct). Day masa LABELS below intentionally
   // keep the existing solar-sign convention (pinned by the maas suite).
-  const monthStartJd = toJulianDay(new Date(year, month, 1, 12, 0, 0));
-  const monthEndJd = toJulianDay(new Date(year, month, daysInMonth, 12, 0, 0));
+  const monthStartJd = toJulianDay(zonedNoon(year, month, 1, tz));
+  const monthEndJd = toJulianDay(zonedNoon(year, month, daysInMonth, tz));
   const lunations = buildAmantaLunations(monthStartJd, monthEndJd);
 
   // (lunation-start : noon-tithi-index) occurrences already sampled — the
@@ -1038,9 +1063,9 @@ export function calculateMonthPanchang(
   // across the month-based engine API.
   const noonSeen = new Set<string>();
   {
-    const prevLast = new Date(year, month, 0).getDate(); // last day of prev civil month
+    const prevLast = new Date(Date.UTC(year, month, 0)).getUTCDate(); // last day of prev civil month
     for (let dd = prevLast - 1; dd <= prevLast; dd++) {
-      const pjd = toJulianDay(new Date(year, month - 1, dd, 12, 0, 0));
+      const pjd = toJulianDay(zonedNoon(year, month - 1, dd, tz));
       const pIdx = Math.floor(elongationAt(pjd) / 12) % 30;
       const pLun = lunations[owningLunationIndex(pjd, lunations)];
       noonSeen.add(`${pLun.startJd}:${pIdx}`);
@@ -1049,8 +1074,8 @@ export function calculateMonthPanchang(
 
   for (let d = 1; d <= daysInMonth; d++) {
     // Exact noon reference point for stable day evaluation
-    const dateObj = new Date(year, month, d, 12, 0, 0);
-    const dayOfWeek = dateObj.getDay();
+    const dateObj = zonedNoon(year, month, d, tz);
+    const dayOfWeek = getCivilDateParts(dateObj, tz).weekday;
     const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     
     const jd = toJulianDay(dateObj);
@@ -1381,11 +1406,11 @@ export function calculateMonthPanchang(
   }
   
   // Month Meta
-  const startJd = toJulianDay(new Date(year, month, 1));
+  const startJd = toJulianDay(zonedNoon(year, month, 1, tz));
   const startSunSid = normalizeAngle(getSunLon((startJd - 2451545.0) / 36525) - getLahiriAyanamsha(startJd));
   const startMasa = LUNAR_MONTHS[(Math.floor(startSunSid / 30) + 1) % 12];
 
-  const endJd = toJulianDay(new Date(year, month, daysInMonth));
+  const endJd = toJulianDay(zonedNoon(year, month, daysInMonth, tz));
   const endSunSid = normalizeAngle(getSunLon((endJd - 2451545.0) / 36525) - getLahiriAyanamsha(endJd));
   const endMasa = LUNAR_MONTHS[(Math.floor(endSunSid / 30) + 1) % 12];
 

@@ -84,8 +84,8 @@ export function calculateVimshottariDasha(moonLongitude, birthDateStr, targetDat
           lordHi: pdLord.nameHi,
           startDate: pdStartDate.toISOString().split('T')[0],
           endDate: pdEndDate.toISOString().split('T')[0],
-          startFormatted: pdStartDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-          endFormatted: pdEndDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          startFormatted: pdStartDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
+          endFormatted: pdEndDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
         });
         
         pdCurrentDate = new Date(pdEndDate);
@@ -96,8 +96,8 @@ export function calculateVimshottariDasha(moonLongitude, birthDateStr, targetDat
         lordHi: adLord.nameHi,
         startDate: adStartDate.toISOString().split('T')[0],
         endDate: adEndDate.toISOString().split('T')[0],
-        startFormatted: adStartDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
-        endFormatted: adEndDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+        startFormatted: adStartDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
+        endFormatted: adEndDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
         isCurrent: targetDate >= adStartDate && targetDate <= adEndDate,
         pratyantardashas
       });
@@ -114,8 +114,8 @@ export function calculateVimshottariDasha(moonLongitude, birthDateStr, targetDat
       actualDurationYears: Number(durationYears.toFixed(2)),
       startDate: startDate.toISOString().split('T')[0],
       endDate: endDate.toISOString().split('T')[0],
-      startFormatted: startDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
-      endFormatted: endDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+      startFormatted: startDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
+      endFormatted: endDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
       color: lord.color,
       isCurrent: isCurrentMD,
       antardashas

@@ -1,5 +1,6 @@
 import { calculateCelestialEphemeris } from './jyotish/celestialEngine';
 import { getLahiriAyanamsha } from './jyotish/ayanamsha';
+import { civilDateTimeToUtc, formatCivilDate } from './time/civilTime';
 /**
  * PROTECTED CANONICAL DOMAIN LOGIC: Kundali / Vedic Sidereal Chart Engine
  * Generates Lagna (Ascendant), 12 House Cusps (Bhavas), 9 Vedic Grahas,
@@ -246,7 +247,7 @@ export function calculateLagna(jd, latitudeDeg, longitudeDeg) {
  * 2. Positional arguments: calculateKundali(birthDate, birthTime, latitude, longitude, timezone, locationName)
  */
 export function calculateKundali(arg1, arg2, arg3, arg4, arg5, arg6) {
-  let birthDate, birthTime, latitude, longitude, timezone, locationName;
+  let birthDate, birthTime, latitude, longitude, timezone, timezoneId, locationName;
 
   if (typeof arg1 === 'object' && arg1 !== null) {
     birthDate = arg1.birthDate;
@@ -254,6 +255,7 @@ export function calculateKundali(arg1, arg2, arg3, arg4, arg5, arg6) {
     latitude = Number(arg1.latitude ?? arg1.birthLat ?? 25.5941);
     longitude = Number(arg1.longitude ?? arg1.birthLon ?? 85.1376);
     timezone = Number(arg1.timezone ?? 5.5);
+    timezoneId = arg1.timezoneId ?? arg1.timeZone;
     locationName = arg1.locationName || arg1.birthCity || 'Custom Location';
   } else {
     birthDate = arg1;
@@ -272,18 +274,15 @@ export function calculateKundali(arg1, arg2, arg3, arg4, arg5, arg6) {
     month = parts[1];
     day = parts[2];
   } else if (birthDate instanceof Date) {
-    year = birthDate.getFullYear();
-    month = birthDate.getMonth() + 1;
-    day = birthDate.getDate();
-    birthDate = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    // A Date is an absolute instant; read its civil date in the declared
+    // location zone rather than in the server's zone.
+    birthDate = formatCivilDate(birthDate, timezoneId ?? timezone);
   }
 
-  const timeParts = (birthTime || '12:00').split(':').map(Number);
-  hour = timeParts[0] || 0;
-  minute = timeParts[1] || 0;
-
-  const utcHours = hour + minute / 60 - timezone;
-  const birthDateTime = new Date(Date.UTC(year, month - 1, day, Math.floor(utcHours), Math.floor(((utcHours % 1 + 1) % 1) * 60)));
+  const birthDateTime = civilDateTimeToUtc(
+    `${birthDate}T${birthTime || '12:00'}`,
+    timezoneId ?? timezone,
+  );
 
   // High-Precision Celestial Ephemeris Adapter Subsystem
   const ephemeris = calculateCelestialEphemeris({

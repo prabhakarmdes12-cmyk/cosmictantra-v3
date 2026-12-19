@@ -1,0 +1,252 @@
+{
+  "host": {
+    "tz": "UTC",
+    "now": "2026-12-18T13:16:44.319Z"
+  },
+  "monthDay": {
+    "date": "2026-12-18",
+    "tithi": {
+      "index": 9,
+      "name": "Navami",
+      "nameHi": "नवमी",
+      "paksha": "Shukla Paksha",
+      "meaning": "Completion & Righteousness (Rama)",
+      "isPurnima": false,
+      "isAmavasya": false,
+      "endTime": "10:00 PM",
+      "endFormattedHi": "रा. १०:०० तक"
+    },
+    "nakshatra": {
+      "index": 26,
+      "name": "Revati",
+      "nameHi": "रेवती",
+      "pada": 1,
+      "lord": "Mercury",
+      "deity": "Pushan",
+      "symbol": "Pair of Fish",
+      "endTime": "02:31 PM",
+      "endFormattedHi": "दि. ०२:३१ तक"
+    },
+    "yoga": {
+      "index": 17,
+      "name": "Variyana",
+      "nameHi": "वरीयान्",
+      "quality": "Auspicious",
+      "qualityHi": "शुभ"
+    },
+    "karana": {
+      "name": "Kaulava",
+      "nameHi": "कौलव",
+      "type": "Movable",
+      "typeHi": "चर"
+    },
+    "lunarMonth": "Pausha",
+    "timings": {
+      "sunrise": "05:47 AM",
+      "sunset": "06:12 PM",
+      "moonrise": "06:11 PM",
+      "moonset": "06:36 AM",
+      "rahuKaal": {
+        "start": "08:53 AM",
+        "end": "10:26 AM"
+      },
+      "yamaganda": {
+        "start": "01:33 PM",
+        "end": "03:06 PM"
+      },
+      "gulikaKaal": {
+        "start": "07:20 AM",
+        "end": "08:53 AM"
+      },
+      "abhijitMuhurat": {
+        "start": "11:36 AM",
+        "end": "12:23 PM"
+      },
+      "brahmaMuhurat": {
+        "start": "04:11 AM",
+        "end": "04:59 AM"
+      },
+      "amritKaal": {
+        "start": "08:17 AM",
+        "end": "09:53 AM"
+      },
+      "vijayMuhurat": {
+        "start": "01:12 PM",
+        "end": "02:00 PM"
+      }
+    }
+  },
+  "instant": {
+    "utc": "2026-12-18T05:44:00.000Z",
+    "p": {
+      "date": "2026-12-18",
+      "city": "Dhanbad",
+      "tithi": {
+        "number": 9,
+        "name": "Navami",
+        "paksha": "Shukla Paksha",
+        "fullName": "Shukla Paksha Navami",
+        "progressPercent": 49
+      },
+      "nakshatra": {
+        "name": "Uttara Bhadrapada",
+        "lord": "Saturn",
+        "deity": "Ahirbudhnya",
+        "symbol": "Two Back Legs of Bed",
+        "pada": 4,
+        "progressPercent": 80
+      },
+      "yoga": {
+        "name": "Vyatipata",
+        "number": 17
+      },
+      "karana": {
+        "name": "Balava"
+      },
+      "sun": {
+        "siderealLongitude": "242.08",
+        "sunrise": "06:21 AM",
+        "sunset": "05:01 PM",
+        "sunriseDate": "2026-12-18T06:21:00.000Z",
+        "sunsetDate": "2026-12-18T17:01:00.000Z"
+      },
+      "moon": {
+        "siderealLongitude": "343.97",
+        "phase": "Waxing Gibbous",
+        "illumination": 57
+      },
+      "timings": {
+        "rahuKalam": "10:21 AM – 11:41 AM",
+        "rahuStart": "2026-12-18T10:21:00.000Z",
+        "rahuEnd": "2026-12-18T11:41:00.000Z",
+        "yamaganda": "02:21 PM – 03:41 PM",
+        "gulikaKalam": "07:41 AM – 09:01 AM",
+        "abhijitMuhurat": "11:19 AM – 12:02 PM",
+        "abhijitStart": "2026-12-18T11:19:40.000Z",
+        "abhijitEnd": "2026-12-18T12:02:20.000Z",
+        "brahmaMuhurat": "04:45 AM – 05:33 AM"
+      },
+      "currentPeriod": "Usha Kala (Pre-Dawn)",
+      "isAuspicious": true,
+      "solarArcProgress": 0,
+      "ayanamsha": "24.2297",
+      "masa": {
+        "name": "Pausha",
+        "nameHi": "पौष",
+        "nameSk": "पौष",
+        "index": 9,
+        "purnimanta": "पौष",
+        "amanta": "पौष"
+      },
+      "ritu": {
+        "name": "Hemanta (Pre-Winter)",
+        "nameHi": "हेमन्त ऋतु",
+        "nameSk": "हेमन्त ऋतौ",
+        "index": 4
+      },
+      "ayana": {
+        "name": "Dakshinayana (Southward Sun)",
+        "nameHi": "दक्षिणायन",
+        "nameSk": "दक्षिणायने",
+        "isUttarayana": false
+      },
+      "samvat": {
+        "vikram": 2083,
+        "shaka": 1948
+      }
+    }
+  },
+  "canonical": {
+    "date": "2026-12-18",
+    "weekday": 5,
+    "tithi": {
+      "number": 9,
+      "name": "Navami",
+      "nameHi": "नवमी",
+      "paksha": "Shukla Paksha",
+      "pakshaHi": "शुक्ल पक्ष",
+      "fullName": "Shukla Paksha Navami",
+      "fullNameHi": "शुक्ल पक्ष नवमी",
+      "progressPercent": 49,
+      "meaning": "Auspicious Lunar Day",
+      "isPurnima": false,
+      "isAmavasya": false,
+      "transition": {
+        "currentName": "Navami",
+        "currentNameHi": "नवमी",
+        "endsAtDate": "2026-12-18T17:45:00.000Z",
+        "endsAtFormatted": "05:45 PM",
+        "nextName": "Dashami",
+        "nextNameHi": "शुक्ल दशमी",
+        "summaryHi": "सूर्योदय के समय नवमी है। यह लगभग 05:45 PM तक रहेगी, उसके बाद शुक्ल दशमी आरम्भ होगी।",
+        "summaryEn": "Navami is active until approx 05:45 PM, followed by Shukla Dashami."
+      }
+    },
+    "nakshatra": {
+      "name": "Uttara Bhadrapada",
+      "nameHi": "उत्तराभाद्रपद",
+      "pada": 4,
+      "lord": "Saturn",
+      "lordHi": "शनि",
+      "deity": "Ahirbudhnya",
+      "symbol": "Two Back Legs of Bed",
+      "progressPercent": 80,
+      "transition": {
+        "currentName": "Uttara Bhadrapada",
+        "currentNameHi": "उत्तराभाद्रपद",
+        "endsAtDate": "2026-12-18T10:40:00.000Z",
+        "endsAtFormatted": "10:40 AM",
+        "nextName": "Revati",
+        "nextNameHi": "रेवती",
+        "summaryHi": "नक्षत्र उत्तराभाद्रपद लगभग 10:40 AM तक रहेगा, तत्पश्चात रेवती नक्षत्र प्रारम्भ होगा।",
+        "summaryEn": "Nakshatra Uttara Bhadrapada remains until 10:40 AM, followed by Revati."
+      }
+    },
+    "yoga": {
+      "name": "Vyatipata",
+      "nameHi": "Vyatipata",
+      "number": 17,
+      "quality": "Auspicious",
+      "qualityHi": "शुभ"
+    },
+    "sun": {
+      "sunrise": "06:21 AM",
+      "sunset": "05:01 PM",
+      "sunriseDate": "2026-12-18T06:21:00.000Z",
+      "sunsetDate": "2026-12-18T17:01:00.000Z",
+      "solarNoon": "11:58 AM",
+      "siderealLongitude": 242.08,
+      "sunSign": "Sagittarius",
+      "sunSignHi": "धनु"
+    },
+    "timings": {
+      "rahuKalam": "10:21 AM – 11:41 AM",
+      "rahuStart": "2026-12-18T10:21:00.000Z",
+      "rahuEnd": "2026-12-18T11:41:00.000Z",
+      "rahuStartStr": "10:21 AM",
+      "rahuEndStr": "11:41 AM",
+      "isRahuNow": false,
+      "yamaganda": "02:21 PM – 03:41 PM",
+      "yamagandaStartStr": "07:30 AM",
+      "yamagandaEndStr": "09:00 AM",
+      "gulikaKalam": "07:41 AM – 09:01 AM",
+      "gulikaStartStr": "09:00 AM",
+      "gulikaEndStr": "10:30 AM",
+      "abhijitMuhurat": "11:19 AM – 12:02 PM",
+      "abhijitStartStr": "11:19 AM",
+      "abhijitEndStr": "12:02 PM",
+      "isAbhijitNow": false,
+      "isAbhijitValidToday": true,
+      "brahmaMuhurat": "04:45 AM – 05:33 AM",
+      "brahmaStartStr": "04:06 AM",
+      "brahmaEndStr": "04:54 AM"
+    },
+    "masa": {
+      "name": "Pausha",
+      "nameHi": "पौष",
+      "purnimanta": "पौष",
+      "amanta": "पौष",
+      "index": 9
+    }
+  }
+}

@@ -103,6 +103,7 @@ export async function POST(request: Request) {
       if (!Number.isFinite(birth.utcOffsetHours)) {
         birth.utcOffsetHours = hits[0].tz ?? 5.5;
       }
+      if (!birth.timezoneId) birth.timezoneId = hits[0].timezoneId;
       birth.locationName = `${hits[0].name}, ${hits[0].state}`;
       birth.coordinateProvenance = 'MANUAL';
     } else {

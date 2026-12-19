@@ -1,0 +1,161 @@
+{
+  "probe": "ayanamsha-time-scale-and-adapter-audit",
+  "hostTZ": "(unset)",
+  "instant": {
+    "utc": "2026-12-18T05:44:00.000Z",
+    "julianDayUT": 2461392.738888889,
+    "astronomyEngine": {
+      "utDaysFromJ2000": 9847.738888888889,
+      "ttDaysFromJ2000": 9847.739764415634,
+      "julianDayTT": 2461392.7397644157,
+      "deltaTFunctionSeconds": 75.64551065219563,
+      "deltaTFromAstroTimeSeconds": 75.64551072428003
+    },
+    "swissDeltaTSeconds": 69.29942009126181,
+    "swissTtEquivalent": {
+      "julian_day_tt": 2461392.7396909655,
+      "julian_day_ut": 2461392.738888889,
+      "delta_t_seconds": 69.29942009126181,
+      "input_time_scale": "TT",
+      "ayanamsha": {
+        "mean_without_nutation_deg": 24.23373857269462,
+        "true_with_nutation_deg": 24.236405686328876,
+        "true_minus_mean_arcsec": 9.601609083323126
+      }
+    },
+    "adapter": {
+      "reportedDeltaTSeconds": 6535772.120349702,
+      "reportedJulianDayTT": 2461392.7397644157,
+      "ayanamshaDeg": 24.22970195122753,
+      "sunTropicalDeg": 266.3060028413573,
+      "sunSiderealDeg": 242.0763008901298,
+      "moonTropicalDeg": 8.195625946565656,
+      "moonSiderealDeg": 343.96592399533813,
+      "solarTimings": {
+        "sunriseUtc": "2026-12-19T00:51:06.562Z",
+        "sunsetUtc": "2026-12-18T11:30:53.756Z",
+        "solarNoonUtc": "2026-12-18T05:44:00.000Z"
+      }
+    },
+    "formulasAtUT": {
+      "currentProductionFormula": 24.229701917741274,
+      "reconstructedV1Quadratic": 24.233752010070024,
+      "swissMean": 24.23373857269462,
+      "swissTrue": 24.236405686328876
+    },
+    "formulasAtAdapterTT": {
+      "currentProductionFormula": 24.22970195122753,
+      "reconstructedV1Quadratic": 24.233752043560255,
+      "swissMeanAtSwissTtEquivalent": 24.23373857269462,
+      "swissTrueAtSwissTtEquivalent": 24.236405686328876,
+      "note": "Astronomy Engine TT and Swiss TT differ by the recorded Delta-T model difference; compare frames before drawing a final tolerance conclusion."
+    }
+  },
+  "epochs": [
+    {
+      "epoch": "J2000_TT_JD_2451545.0",
+      "inputTimeScale": "TT",
+      "julianDayTT": 2451545,
+      "julianDayUT": 2451544.9992612395,
+      "deltaTSeconds": 63.82890343666077,
+      "swissMeanAtTT": 23.8570923254552,
+      "swissTrueAtTT": 23.853222456319372,
+      "currentProductionFormulaAtSameTT": 23.853055555555557,
+      "currentMinusSwissMeanArcsec": -14.532371638711084,
+      "currentMinusSwissTrueArcsec": -0.60084274973633,
+      "reconstructedV1QuadraticAtSameTT": 23.857083333333332,
+      "v1MinusSwissMeanArcsec": -0.03237163872000792,
+      "v1MinusSwissTrueArcsec": 13.899157250254746,
+      "utEquivalentCheck": {
+        "mean_without_nutation_deg": 23.8570923254552,
+        "true_with_nutation_deg": 23.853222456319372,
+        "mean_tt_minus_ut_arcsec": 0,
+        "true_tt_minus_ut_arcsec": 0
+      }
+    },
+    {
+      "epoch": "J1900_TT_JD_2415020.0",
+      "inputTimeScale": "TT",
+      "julianDayTT": 2415020,
+      "julianDayUT": 2415020.0000225236,
+      "deltaTSeconds": -1.9460365176200867,
+      "swissMeanAtTT": 22.460511479322697,
+      "swissTrueAtTT": 22.46532986883289,
+      "currentProductionFormulaAtSameTT": 22.45608427777778,
+      "currentMinusSwissMeanArcsec": -15.93792556170257,
+      "currentMinusSwissTrueArcsec": -33.284127798391694,
+      "reconstructedV1QuadraticAtSameTT": 22.46042033333333,
+      "v1MinusSwissMeanArcsec": -0.3281255617167744,
+      "v1MinusSwissTrueArcsec": -17.674327798405898,
+      "utEquivalentCheck": {
+        "mean_without_nutation_deg": 22.460511479322697,
+        "true_with_nutation_deg": 22.46532986883289,
+        "mean_tt_minus_ut_arcsec": 0,
+        "true_tt_minus_ut_arcsec": 0
+      }
+    },
+    {
+      "epoch": "J1950_TT_JD_2433282.5",
+      "inputTimeScale": "TT",
+      "julianDayTT": 2433282.5,
+      "julianDayUT": 2433282.4996651467,
+      "deltaTSeconds": 28.931325674057007,
+      "swissMeanAtTT": 23.158725131072494,
+      "swissTrueAtTT": 23.157807553629883,
+      "currentProductionFormulaAtSameTT": 23.154569916666667,
+      "currentMinusSwissMeanArcsec": -14.958771860978004,
+      "currentMinusSwissTrueArcsec": -11.65549306758038,
+      "reconstructedV1QuadraticAtSameTT": 23.158674833333333,
+      "v1MinusSwissMeanArcsec": -0.181071860980353,
+      "v1MinusSwissTrueArcsec": 3.1222069324172708,
+      "utEquivalentCheck": {
+        "mean_without_nutation_deg": 23.158725131072494,
+        "true_with_nutation_deg": 23.157807553629883,
+        "mean_tt_minus_ut_arcsec": 0,
+        "true_tt_minus_ut_arcsec": 0
+      }
+    },
+    {
+      "epoch": "2026_TT_JD_2461041.5",
+      "inputTimeScale": "TT",
+      "julianDayTT": 2461041.5,
+      "julianDayUT": 2461041.4992001136,
+      "deltaTSeconds": 69.11018639802933,
+      "swissMeanAtTT": 24.22030394940998,
+      "swissTrueAtTT": 24.221809831372582,
+      "currentProductionFormulaAtSameTT": 24.216268087777777,
+      "currentMinusSwissMeanArcsec": -14.529101875933748,
+      "currentMinusSwissTrueArcsec": -19.950276941295897,
+      "reconstructedV1QuadraticAtSameTT": 24.22031661413333,
+      "v1MinusSwissMeanArcsec": 0.04559300406015154,
+      "v1MinusSwissTrueArcsec": -5.375582061301998,
+      "utEquivalentCheck": {
+        "mean_without_nutation_deg": 24.22030394940998,
+        "true_with_nutation_deg": 24.221809831372582,
+        "mean_tt_minus_ut_arcsec": 0,
+        "true_tt_minus_ut_arcsec": 0
+      }
+    },
+    {
+      "epoch": "2050_TT_JD_2469807.5",
+      "inputTimeScale": "TT",
+      "julianDayTT": 2469807.5,
+      "julianDayUT": 2469807.49913017,
+      "deltaTSeconds": 75.15332400798798,
+      "swissMeanAtTT": 24.555613069861124,
+      "swissTrueAtTT": 24.55982740272191,
+      "currentProductionFormulaAtSameTT": 24.551541194444447,
+      "currentMinusSwissMeanArcsec": -14.658751500039102,
+      "currentMinusSwissTrueArcsec": -29.830349798872646,
+      "reconstructedV1QuadraticAtSameTT": 24.555645833333333,
+      "v1MinusSwissMeanArcsec": 0.11794849995254708,
+      "v1MinusSwissTrueArcsec": -15.053649798880997,
+      "utEquivalentCheck": {
+        "mean_without_nutation_deg": 24.555613069861124,
+        "true_with_nutation_deg": 24.55982740272191,
+        "mean_tt_minus_ut_arcsec": 0,
+        "true_tt_minus_ut_arcsec": 0
+      }
+    }
+  ]
+}

@@ -11,6 +11,22 @@ export interface PanchangResult {
   personalEnergy?: any;
 }
 
+/** Location accepted by the canonical Panchang engine behind this bridge. */
+export interface PanchangLocationOptions {
+  lat?: number;
+  lng?: number;
+  lon?: number;
+  tz?: number;
+  /** IANA zone; takes precedence over the legacy numeric offset. */
+  timezoneId?: string;
+  timeZone?: string;
+  name?: string;
+}
+
+export function calculatePanchang(
+  date?: Date,
+  options?: PanchangLocationOptions
+): PanchangResult;
 export function calculatePanchang(
   date?: Date,
   latitude?: number,

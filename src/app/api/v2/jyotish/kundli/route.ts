@@ -3,6 +3,7 @@ import { getCanonicalJyotishSnapshot } from '@/lib/jyotish/canonicalSnapshot';
 import { searchCities, DEFAULT_CITY } from '@/lib/cities';
 import { requireSession } from '@/server/auth/rbac';
 import { getAccountProfileById } from '@/server/auth/pjosRepo';
+import { CivilTimeError } from '@/lib/time/civilTime';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +15,7 @@ interface KundliPostBody {
   latitude?: number;
   longitude?: number;
   timezone?: number;
+  timezoneId?: string;
   locationName?: string;
   city?: string;
 }
@@ -34,7 +36,9 @@ export async function POST(req: Request) {
   let birthTime = typeof body.birthTime === 'string' && body.birthTime.trim() ? body.birthTime.trim() : '12:00';
   let latitude = typeof body.latitude === 'number' && Number.isFinite(body.latitude) ? body.latitude : Number.NaN;
   let longitude = typeof body.longitude === 'number' && Number.isFinite(body.longitude) ? body.longitude : Number.NaN;
-  let timezone = typeof body.timezone === 'number' && Number.isFinite(body.timezone) ? body.timezone : 5.5;
+  const hasExplicitNumericTimezone = typeof body.timezone === 'number' && Number.isFinite(body.timezone);
+  let timezone = hasExplicitNumericTimezone ? body.timezone as number : 5.5;
+  let timezoneId = typeof body.timezoneId === 'string' && body.timezoneId.trim() ? body.timezoneId.trim() : undefined;
   let locationName = (body.locationName || body.city || '').trim();
 
   // If personId is requested, enforce authentication + PJOS OwnershipGuard before reading birth data
@@ -72,8 +76,17 @@ export async function POST(req: Request) {
     const matched = hits[0] ?? DEFAULT_CITY;
     latitude = matched.lat;
     longitude = matched.lng;
-    timezone = matched.tz ?? 5.5;
+    timezone = hasExplicitNumericTimezone ? timezone : matched.tz ?? 5.5;
+    timezoneId = timezoneId ?? (hasExplicitNumericTimezone ? undefined : matched.timezoneId);
     locationName = `${matched.name}, ${matched.state}`;
+  }
+
+  if (locationName && !hasExplicitNumericTimezone) {
+    const matched = searchCities(locationName)[0];
+    if (matched) {
+      timezoneId = timezoneId ?? matched.timezoneId;
+      timezone = matched.tz ?? timezone;
+    }
   }
 
   try {
@@ -83,6 +96,7 @@ export async function POST(req: Request) {
       latitude,
       longitude,
       timezone,
+      timezoneId,
       locationName: locationName || 'Varanasi, Uttar Pradesh',
     });
 
@@ -95,6 +109,7 @@ export async function POST(req: Request) {
         latitude,
         longitude,
         timezone,
+        timezoneId,
         locationName: locationName || 'Varanasi, Uttar Pradesh',
       },
       snapshot,
@@ -104,7 +119,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         ok: false,
-        errorCode: 'KUNDLI_CALCULATION_FAILED',
+        errorCode: err instanceof CivilTimeError ? err.code : 'KUNDLI_CALCULATION_FAILED',
         message: err instanceof Error ? err.message : 'Unable to compute deterministic Kundli snapshot.',
       },
       { status: 422 }

@@ -11,6 +11,7 @@ export interface CityHit {
   lat: number;
   lng: number;
   tz: number;
+  timezoneId?: string;
   nameHi?: string;
 }
 

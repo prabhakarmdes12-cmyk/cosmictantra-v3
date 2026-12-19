@@ -217,7 +217,10 @@ export function calculateCelestialEphemeris(params: {
 
   const astroTime = Astronomy.MakeTime(dateUtc);
   const jdTT = astroTime.tt + 2451545.0;
-  const deltaT = (Astronomy as any).DeltaT_EspenakMeeus ? (Astronomy as any).DeltaT_EspenakMeeus(astroTime.ut) * 86400 : 69.18; // seconds
+  // Astronomy Engine's DeltaT_EspenakMeeus expects UT in days since
+  // J2000.0 and returns seconds.  Do not multiply by 86400: that produced
+  // a multi-day deltaT value and invalidated the snapshot's time metadata.
+  const deltaT = (Astronomy as any).DeltaT_EspenakMeeus ? (Astronomy as any).DeltaT_EspenakMeeus(astroTime.ut) : 69.18;
 
   const ayan = getAyanamsha(jdTT, ayanamshaSystem);
   const ayanamshaDeg = ayan.degrees;

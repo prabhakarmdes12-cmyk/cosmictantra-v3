@@ -22,6 +22,7 @@ import type { ReadingSession } from '@/lib/granth/session';
 import { resolveDeterministicKashiIntent } from './kashiIntentEngine';
 import { sanitizeChatOutput } from './outputSanitizer';
 import type { ConversationPanchangContext } from './dateIntelligence';
+import { resolveLocation } from '../panchangFactBundle';
 
 export interface KashiSahayakResponse {
   text: string;
@@ -75,7 +76,8 @@ async function processKashiSahayakQueryInternal(
   } = {}
 ): Promise<KashiSahayakResponse> {
   const query = (userQuery || '').trim();
-  const city = userContext.city || userContext.panchangContext?.location?.name || 'Varanasi';
+  const city = userContext.panchangContext?.location?.name || userContext.city || 'Varanasi';
+  const location = resolveLocation(userContext.panchangContext?.location || city);
   const lang = (userContext.lang === 'en' ? 'en' : 'hi') as 'hi' | 'en';
   const sessionId = `sess_${Date.now()}`;
 
@@ -86,7 +88,7 @@ async function processKashiSahayakQueryInternal(
   // =========================================================================
   const deterministicPanchang = resolveDeterministicKashiIntent(query, {
     ...(userContext.panchangContext || {}),
-    location: userContext.panchangContext?.location || { name: city, lat: 25.3176, lng: 82.9739, tz: 5.5 }
+    location,
   });
 
   if (deterministicPanchang) {

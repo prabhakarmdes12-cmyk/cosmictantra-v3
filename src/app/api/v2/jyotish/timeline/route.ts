@@ -5,6 +5,7 @@ import { computeExecutiveLifeDimensions } from '@/lib/jyotish/executiveLifeGauge
 import { generatePersonalTimeline, type TimelineZoomLevel } from '@/lib/jyotish/timelineEngine';
 import { requireSession } from '@/server/auth/rbac';
 import { getAccountProfileById } from '@/server/auth/pjosRepo';
+import { CivilTimeError } from '@/lib/time/civilTime';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +18,7 @@ export async function POST(req: Request) {
     latitude?: number;
     longitude?: number;
     timezone?: number;
+    timezoneId?: string;
     locationName?: string;
     zoom?: TimelineZoomLevel;
   } | null;
@@ -33,7 +35,9 @@ export async function POST(req: Request) {
   let birthTime = typeof body.birthTime === 'string' && body.birthTime.trim() ? body.birthTime.trim() : '12:00';
   let latitude = typeof body.latitude === 'number' && Number.isFinite(body.latitude) ? body.latitude : Number.NaN;
   let longitude = typeof body.longitude === 'number' && Number.isFinite(body.longitude) ? body.longitude : Number.NaN;
-  let timezone = typeof body.timezone === 'number' && Number.isFinite(body.timezone) ? body.timezone : DEFAULT_CITY.tz;
+  const hasExplicitNumericTimezone = typeof body.timezone === 'number' && Number.isFinite(body.timezone);
+  let timezone = hasExplicitNumericTimezone ? body.timezone as number : DEFAULT_CITY.tz;
+  let timezoneId = typeof body.timezoneId === 'string' && body.timezoneId.trim() ? body.timezoneId.trim() : undefined;
   let locationName = (body.locationName || '').trim();
 
   if (typeof body.personId === 'string' && body.personId.trim()) {
@@ -69,18 +73,40 @@ export async function POST(req: Request) {
     const matched = hits[0] ?? DEFAULT_CITY;
     latitude = matched.lat;
     longitude = matched.lng;
-    timezone = matched.tz ?? 5.5;
+    timezone = hasExplicitNumericTimezone ? timezone : matched.tz ?? 5.5;
+    timezoneId = timezoneId ?? (hasExplicitNumericTimezone ? undefined : matched.timezoneId);
     locationName = `${matched.name}, ${matched.state}`;
   }
 
-  const snapshot = getCanonicalJyotishSnapshot({
-    birthDate,
-    birthTime,
-    latitude,
-    longitude,
-    timezone,
-    locationName: locationName || 'Varanasi, Uttar Pradesh',
-  });
+  if (locationName && !hasExplicitNumericTimezone) {
+    const matched = searchCities(locationName)[0];
+    if (matched) {
+      timezoneId = timezoneId ?? matched.timezoneId;
+      timezone = matched.tz ?? timezone;
+    }
+  }
+
+  let snapshot: ReturnType<typeof getCanonicalJyotishSnapshot>;
+  try {
+    snapshot = getCanonicalJyotishSnapshot({
+      birthDate,
+      birthTime,
+      latitude,
+      longitude,
+      timezone,
+      timezoneId,
+      locationName: locationName || 'Varanasi, Uttar Pradesh',
+    });
+  } catch (error) {
+    return NextResponse.json(
+      {
+        ok: false,
+        errorCode: error instanceof CivilTimeError ? error.code : 'TIMELINE_CALCULATION_FAILED',
+        message: error instanceof Error ? error.message : 'Unable to compute timeline.',
+      },
+      { status: 422 },
+    );
+  }
 
   const zoom: TimelineZoomLevel =
     body.zoom === 'LIFE' ||

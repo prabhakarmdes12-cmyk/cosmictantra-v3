@@ -107,22 +107,36 @@ export async function ensureDefaultReportCatalog(): Promise<ReportProductRecord[
   return Array.from(mem.reportProducts.values()).sort((a, b) => a.priceInr - b.priceInr);
 }
 
-function resolveBirthCoords(input: { birthPlace?: string; latitude?: number; longitude?: number; timezone?: number }) {
+function resolveBirthCoords(input: {
+  birthPlace?: string;
+  latitude?: number;
+  longitude?: number;
+  timezone?: number;
+  timezoneId?: string;
+}) {
   let lat = input.latitude;
   let lon = input.longitude;
   let tz = input.timezone;
+  let timezoneId = input.timezoneId?.trim() || undefined;
   let locationName = (input.birthPlace || '').trim();
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
-    const hit = searchCities(locationName)[0] ?? DEFAULT_CITY;
-    lat = hit.lat;
-    lon = hit.lng;
+  const hit = searchCities(locationName)[0];
+  if (hit) {
     tz = tz ?? hit.tz ?? 5.5;
-    locationName = locationName || `${hit.name}, ${hit.state}`;
+    if (!timezoneId && !Number.isFinite(input.timezone)) timezoneId = hit.timezoneId;
+  }
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    const matched = hit ?? DEFAULT_CITY;
+    lat = matched.lat;
+    lon = matched.lng;
+    tz = tz ?? matched.tz ?? 5.5;
+    timezoneId = timezoneId ?? (Number.isFinite(input.timezone) ? undefined : matched.timezoneId);
+    locationName = locationName || `${matched.name}, ${matched.state}`;
   }
   return {
     latitude: lat as number,
     longitude: lon as number,
     timezone: Number.isFinite(tz) ? (tz as number) : 5.5,
+    timezoneId,
     locationName: locationName || `${DEFAULT_CITY.name}, ${DEFAULT_CITY.state}`,
   };
 }
@@ -223,6 +237,7 @@ export async function createReportOrder(input: {
       latitude: primaryCoords.latitude,
       longitude: primaryCoords.longitude,
       utcOffsetHours: primaryCoords.timezone,
+      timezoneId: primaryCoords.timezoneId,
       locationName: primaryCoords.locationName,
     },
     partner: partnerCoords
@@ -233,6 +248,7 @@ export async function createReportOrder(input: {
           latitude: partnerCoords.latitude,
           longitude: partnerCoords.longitude,
           utcOffsetHours: partnerCoords.timezone,
+          timezoneId: partnerCoords.timezoneId,
           locationName: partnerCoords.locationName,
         }
       : null,
@@ -328,6 +344,7 @@ async function generateReportPdfForOrder(order: ReportOrderRecord, product: Repo
       latitude: number;
       longitude: number;
       utcOffsetHours: number;
+      timezoneId?: string;
       locationName: string;
     };
     partner: {
@@ -337,6 +354,7 @@ async function generateReportPdfForOrder(order: ReportOrderRecord, product: Repo
       latitude: number;
       longitude: number;
       utcOffsetHours: number;
+      timezoneId?: string;
       locationName: string;
     } | null;
   };
@@ -352,6 +370,7 @@ async function generateReportPdfForOrder(order: ReportOrderRecord, product: Repo
         latitude: payload.primary.latitude,
         longitude: payload.primary.longitude,
         timezone: payload.primary.utcOffsetHours,
+        timezoneId: payload.primary.timezoneId,
         locationName: payload.primary.locationName,
       });
       const groomSnap = getCanonicalJyotishSnapshot({
@@ -360,6 +379,7 @@ async function generateReportPdfForOrder(order: ReportOrderRecord, product: Repo
         latitude: payload.partner.latitude,
         longitude: payload.partner.longitude,
         timezone: payload.partner.utcOffsetHours,
+        timezoneId: payload.partner.timezoneId,
         locationName: payload.partner.locationName,
       });
       const calc = calculateMilan(
@@ -383,6 +403,7 @@ async function generateReportPdfForOrder(order: ReportOrderRecord, product: Repo
           latitude: payload.primary.latitude,
           longitude: payload.primary.longitude,
           utcOffsetHours: payload.primary.utcOffsetHours,
+          timezoneId: payload.primary.timezoneId,
           locationName: payload.primary.locationName,
           coordinateProvenance: 'MANUAL',
         },

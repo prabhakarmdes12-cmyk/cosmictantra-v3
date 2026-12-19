@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-12-18",
+  "base": "0.0.0.0:3006",
+  "homepage": 200,
+  "panchangIana": {
+    "status": 200,
+    "city": {
+      "id": "new-york",
+      "name": "New York",
+      "state": "NY",
+      "nameHi": "न्यूयॉर्क (यूएसए)",
+      "lat": 40.7128,
+      "lng": -74.006,
+      "tz": -5,
+      "timezoneId": "America/New_York"
+    },
+    "selectedDay": "2026-07-01"
+  },
+  "panchangNumeric": {
+    "status": 200,
+    "city": {
+      "id": "new-york",
+      "name": "New York",
+      "state": "NY",
+      "nameHi": "न्यूयॉर्क (यूएसए)",
+      "lat": 40.7128,
+      "lng": -74.006,
+      "tz": -5
+    },
+    "selectedDay": "2026-07-01"
+  },
+  "panchangInvalid": {
+    "status": 422,
+    "errorCode": "CIVIL_TIME_INVALID"
+  },
+  "kundliIana": {
+    "status": 200,
+    "input": {
+      "birthDate": "2026-07-01",
+      "birthTime": "06:30",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "timezone": -5,
+      "timezoneId": "America/New_York",
+      "locationName": "New York"
+    },
+    "moon": 271.24211675049514
+  },
+  "kundliInvalid": {
+    "status": 422,
+    "errorCode": "CIVIL_TIME_INVALID"
+  },
+  "timelineIana": {
+    "status": 200,
+    "hasDasha": true
+  },
+  "milanIana": {
+    "status": 200,
+    "ok": true,
+    "total": 34
+  },
+  "milanInvalid": {
+    "status": 422,
+    "errorCode": "CIVIL_TIME_INVALID"
+  },
+  "pdfIana": {
+    "status": 200,
+    "ok": true,
+    "rendererVersion": "kundli-pdf-renderer-v3"
+  },
+  "pdfInvalid": {
+    "status": 422,
+    "errorCode": "KUNDLI_TIMEZONE_INVALID"
+  },
+  "guru": {
+    "status": 200,
+    "intent": "GET_RAHUKAAL",
+    "zone": "America/New_York",
+    "referenceDate": "2026-03-09"
+  },
+  "kashi": {
+    "status": 200,
+    "zone": "America/New_York",
+    "referenceDate": "2026-03-09"
+  },
+  "kashiInvalid": {
+    "status": 422,
+    "errorCode": "CIVIL_TIME_INVALID"
+  },
+  "kashiHandoff": {
+    "status": 200,
+    "birthPlace": "New York"
+  },
+  "muhurat": {
+    "status": 200,
+    "ok": true,
+    "city": "New York, NY",
+    "windows": 10
+  }
+}

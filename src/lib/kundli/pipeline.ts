@@ -143,6 +143,7 @@ async function runKundliPdf(
       latitude: profile.coordinates.latitude,
       longitude: profile.coordinates.longitude,
       timezone: profile.timezone.utcOffsetAtBirth,
+      timezoneId: profile.timezone.offsetProvenance === 'IANA_HISTORICAL' ? profile.timezone.timezoneId : undefined,
       locationName: profile.locationName,
     });
     canonical = buildCanonicalModel({ profile, snapshot, config: KUNDLI_PIPELINE_CONFIG.calculation });

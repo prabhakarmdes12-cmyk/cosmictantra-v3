@@ -1,0 +1,1572 @@
+{
+  "schema": "cosmictantra-panchang-lunar-calendar-swiss-v1",
+  "reference_id": "PANCHANG_LUNAR_SWISS_2025-2027",
+  "generated_by": "qualification/tools/build-lunar-calendar-reference.py",
+  "reference_kernel": {
+    "name": "Swiss Ephemeris",
+    "binding": "pyswisseph3 / swisseph3",
+    "version_reported_by_binding": "3.02.00",
+    "flags": "SEFLG_SWIEPH | SEFLG_SIDEREAL; almanac rise uses SE_CALC_RISE",
+    "independence": "No CosmicTantra production module is imported by this builder.",
+    "ephemeris_file_provenance": "Not asserted; record runtime ephemeris files before certification."
+  },
+  "time_scale": {
+    "input": "UTC instant supplied to Swiss calc_ut/rise_trans as UT",
+    "utc_ut1_note": "UTC/UT1 leap-second equivalence is not independently certified here."
+  },
+  "location": {
+    "name": "Dhanbad, Jharkhand (application coordinates)",
+    "latitude_deg": 23.7957,
+    "longitude_deg": 86.4304,
+    "civil_timezone": "Asia/Kolkata (UTC+05:30; no DST)"
+  },
+  "conventions": {
+    "ayanamsha": "Swiss SIDM_LAHIRI direct sidereal positions; no production formula is reused.",
+    "sunrise": "ALMANAC_UPPER_LIMB_WITH_REFRACTION",
+    "amanta": "New-moon to new-moon; the lunation's containing sankranti supplies its name.",
+    "purnimanta": "Shukla uses the owning lunation; Krishna uses the following lunation.",
+    "adhika": "A lunation with no sankranti repeats the following shuddha month's name.",
+    "warning": "These are reference calculations, not a scholar certification of every regional festival rule."
+  },
+  "monthNames": [
+    "Chaitra",
+    "Vaishakha",
+    "Jyeshtha",
+    "Ashadha",
+    "Shravana",
+    "Bhadrapada",
+    "Ashwin",
+    "Kartika",
+    "Margashirsha",
+    "Pausha",
+    "Magha",
+    "Phalguna"
+  ],
+  "newMoons": [
+    {
+      "jd": 2460705.0249879193,
+      "utc": "2025-01-29T12:35:58.956Z"
+    },
+    {
+      "jd": 2460734.5311293667,
+      "utc": "2025-02-28T00:44:49.577Z"
+    },
+    {
+      "jd": 2460763.9568285234,
+      "utc": "2025-03-29T10:57:49.984Z"
+    },
+    {
+      "jd": 2460793.313302568,
+      "utc": "2025-04-27T19:31:09.341Z"
+    },
+    {
+      "jd": 2460822.626633429,
+      "utc": "2025-05-27T03:02:21.128Z"
+    },
+    {
+      "jd": 2460851.9386246176,
+      "utc": "2025-06-25T10:31:37.166Z"
+    },
+    {
+      "jd": 2460881.2994459355,
+      "utc": "2025-07-24T19:11:12.128Z"
+    },
+    {
+      "jd": 2460910.754549673,
+      "utc": "2025-08-23T06:06:33.091Z"
+    },
+    {
+      "jd": 2460940.3292585528,
+      "utc": "2025-09-21T19:54:07.938Z"
+    },
+    {
+      "jd": 2460970.0174827855,
+      "utc": "2025-10-21T12:25:10.512Z"
+    },
+    {
+      "jd": 2460999.782826064,
+      "utc": "2025-11-20T06:47:16.171Z"
+    },
+    {
+      "jd": 2461029.5717687383,
+      "utc": "2025-12-20T01:43:20.818Z"
+    },
+    {
+      "jd": 2461059.3277659956,
+      "utc": "2026-01-18T19:51:58.982Z"
+    },
+    {
+      "jd": 2461089.0007999195,
+      "utc": "2026-02-17T12:01:09.113Z"
+    },
+    {
+      "jd": 2461118.557971745,
+      "utc": "2026-03-19T01:23:28.758Z"
+    },
+    {
+      "jd": 2461147.9943084996,
+      "utc": "2026-04-17T11:51:48.254Z"
+    },
+    {
+      "jd": 2461177.3340601586,
+      "utc": "2026-05-16T20:01:02.797Z"
+    },
+    {
+      "jd": 2461206.6209502025,
+      "utc": "2026-06-15T02:54:10.097Z"
+    },
+    {
+      "jd": 2461235.905288141,
+      "utc": "2026-07-14T09:43:36.895Z"
+    },
+    {
+      "jd": 2461265.233853434,
+      "utc": "2026-08-12T17:36:44.936Z"
+    },
+    {
+      "jd": 2461294.643748371,
+      "utc": "2026-09-11T03:26:59.859Z"
+    },
+    {
+      "jd": 2461324.159779938,
+      "utc": "2026-10-10T15:50:04.986Z"
+    },
+    {
+      "jd": 2461353.7931344975,
+      "utc": "2026-11-09T07:02:06.820Z"
+    },
+    {
+      "jd": 2461383.536006906,
+      "utc": "2026-12-09T00:51:50.996Z"
+    },
+    {
+      "jd": 2461413.3502673497,
+      "utc": "2027-01-07T20:24:23.099Z"
+    },
+    {
+      "jd": 2461443.163971142,
+      "utc": "2027-02-06T15:56:07.106Z"
+    },
+    {
+      "jd": 2461472.8954724455,
+      "utc": "2027-03-08T09:29:28.819Z"
+    },
+    {
+      "jd": 2461502.4938605605,
+      "utc": "2027-04-06T23:51:09.552Z"
+    },
+    {
+      "jd": 2461531.9573829332,
+      "utc": "2027-05-06T10:58:37.885Z"
+    },
+    {
+      "jd": 2461561.3196862983,
+      "utc": "2027-06-04T19:40:20.896Z"
+    },
+    {
+      "jd": 2461590.6264473675,
+      "utc": "2027-07-04T03:02:05.052Z"
+    },
+    {
+      "jd": 2461619.9203024767,
+      "utc": "2027-08-02T10:05:14.133Z"
+    },
+    {
+      "jd": 2461649.2369327294,
+      "utc": "2027-08-31T17:41:10.987Z"
+    },
+    {
+      "jd": 2461678.6083877655,
+      "utc": "2027-09-30T02:36:04.702Z"
+    },
+    {
+      "jd": 2461708.0670586703,
+      "utc": "2027-10-29T13:36:33.869Z"
+    },
+    {
+      "jd": 2461737.6419696053,
+      "utc": "2027-11-28T03:24:26.173Z"
+    },
+    {
+      "jd": 2461767.3418921614,
+      "utc": "2027-12-27T20:12:19.482Z"
+    }
+  ],
+  "sankrantis": [
+    {
+      "signIndex": 9,
+      "monthIndex": 9,
+      "jd": 2460689.6428406304,
+      "utc": "2025-01-14T03:25:41.430Z"
+    },
+    {
+      "signIndex": 10,
+      "monthIndex": 10,
+      "jd": 2460719.1848652866,
+      "utc": "2025-02-12T16:26:12.360Z"
+    },
+    {
+      "signIndex": 11,
+      "monthIndex": 11,
+      "jd": 2460749.0560264634,
+      "utc": "2025-03-14T13:20:40.686Z"
+    },
+    {
+      "signIndex": 0,
+      "monthIndex": 0,
+      "jd": 2460779.4107119916,
+      "utc": "2025-04-13T21:51:25.516Z"
+    },
+    {
+      "signIndex": 1,
+      "monthIndex": 1,
+      "jd": 2460810.2791825626,
+      "utc": "2025-05-14T18:42:01.373Z"
+    },
+    {
+      "signIndex": 2,
+      "monthIndex": 2,
+      "jd": 2460841.551698709,
+      "utc": "2025-06-15T01:14:26.768Z"
+    },
+    {
+      "signIndex": 3,
+      "monthIndex": 3,
+      "jd": 2460873.001653658,
+      "utc": "2025-07-16T12:02:22.876Z"
+    },
+    {
+      "signIndex": 4,
+      "monthIndex": 4,
+      "jd": 2460904.349244156,
+      "utc": "2025-08-16T20:22:54.695Z"
+    },
+    {
+      "signIndex": 5,
+      "monthIndex": 5,
+      "jd": 2460935.3455739114,
+      "utc": "2025-09-16T20:17:37.585Z"
+    },
+    {
+      "signIndex": 6,
+      "monthIndex": 6,
+      "jd": 2460965.8446417814,
+      "utc": "2025-10-17T08:16:17.049Z"
+    },
+    {
+      "signIndex": 7,
+      "monthIndex": 7,
+      "jd": 2460995.8386259694,
+      "utc": "2025-11-16T08:07:37.283Z"
+    },
+    {
+      "signIndex": 8,
+      "monthIndex": 8,
+      "jd": 2461025.4514546143,
+      "utc": "2025-12-15T22:50:05.678Z"
+    },
+    {
+      "signIndex": 9,
+      "monthIndex": 9,
+      "jd": 2461054.9009263953,
+      "utc": "2026-01-14T09:37:20.040Z"
+    },
+    {
+      "signIndex": 10,
+      "monthIndex": 10,
+      "jd": 2461084.4437364396,
+      "utc": "2026-02-12T22:38:58.828Z"
+    },
+    {
+      "signIndex": 11,
+      "monthIndex": 11,
+      "jd": 2461114.314625537,
+      "utc": "2026-03-14T19:33:03.646Z"
+    },
+    {
+      "signIndex": 0,
+      "monthIndex": 0,
+      "jd": 2461144.668504295,
+      "utc": "2026-04-14T04:02:38.771Z"
+    },
+    {
+      "signIndex": 1,
+      "monthIndex": 1,
+      "jd": 2461175.536133636,
+      "utc": "2026-05-15T00:52:01.946Z"
+    },
+    {
+      "signIndex": 2,
+      "monthIndex": 2,
+      "jd": 2461206.8076423714,
+      "utc": "2026-06-15T07:23:00.300Z"
+    },
+    {
+      "signIndex": 3,
+      "monthIndex": 3,
+      "jd": 2461238.256510119,
+      "utc": "2026-07-16T18:09:22.474Z"
+    },
+    {
+      "signIndex": 4,
+      "monthIndex": 4,
+      "jd": 2461269.6033038534,
+      "utc": "2026-08-17T02:28:45.452Z"
+    },
+    {
+      "signIndex": 5,
+      "monthIndex": 5,
+      "jd": 2461300.599275385,
+      "utc": "2026-09-17T02:22:57.393Z"
+    },
+    {
+      "signIndex": 6,
+      "monthIndex": 6,
+      "jd": 2461331.0983986985,
+      "utc": "2026-10-17T14:21:41.647Z"
+    },
+    {
+      "signIndex": 7,
+      "monthIndex": 7,
+      "jd": 2461361.092504804,
+      "utc": "2026-11-16T14:13:12.415Z"
+    },
+    {
+      "signIndex": 8,
+      "monthIndex": 8,
+      "jd": 2461390.704885902,
+      "utc": "2026-12-16T04:55:02.141Z"
+    },
+    {
+      "signIndex": 9,
+      "monthIndex": 9,
+      "jd": 2461420.153068523,
+      "utc": "2027-01-14T15:40:25.120Z"
+    },
+    {
+      "signIndex": 10,
+      "monthIndex": 10,
+      "jd": 2461449.693802179,
+      "utc": "2027-02-13T04:39:04.508Z"
+    },
+    {
+      "signIndex": 11,
+      "monthIndex": 11,
+      "jd": 2461479.562562499,
+      "utc": "2027-03-15T01:30:05.399Z"
+    },
+    {
+      "signIndex": 0,
+      "monthIndex": 0,
+      "jd": 2461509.9155395413,
+      "utc": "2027-04-14T09:58:22.616Z"
+    },
+    {
+      "signIndex": 1,
+      "monthIndex": 1,
+      "jd": 2461540.784536563,
+      "utc": "2027-05-15T06:49:43.959Z"
+    },
+    {
+      "signIndex": 2,
+      "monthIndex": 2,
+      "jd": 2461572.059679806,
+      "utc": "2027-06-15T13:25:56.335Z"
+    },
+    {
+      "signIndex": 3,
+      "monthIndex": 3,
+      "jd": 2461603.5131452437,
+      "utc": "2027-07-17T00:18:55.749Z"
+    },
+    {
+      "signIndex": 4,
+      "monthIndex": 4,
+      "jd": 2461634.8637144826,
+      "utc": "2027-08-17T08:43:44.931Z"
+    },
+    {
+      "signIndex": 5,
+      "monthIndex": 5,
+      "jd": 2461665.861500607,
+      "utc": "2027-09-17T08:40:33.652Z"
+    },
+    {
+      "signIndex": 6,
+      "monthIndex": 6,
+      "jd": 2461696.3603801597,
+      "utc": "2027-10-17T20:38:56.845Z"
+    },
+    {
+      "signIndex": 7,
+      "monthIndex": 7,
+      "jd": 2461726.353184147,
+      "utc": "2027-11-16T20:28:35.110Z"
+    },
+    {
+      "signIndex": 8,
+      "monthIndex": 8,
+      "jd": 2461755.9645632254,
+      "utc": "2027-12-16T11:08:58.262Z"
+    }
+  ],
+  "lunations": [
+    {
+      "startJd": 2460705.0249879193,
+      "endJd": 2460734.5311293667,
+      "start": "2025-01-29T12:35:58.956Z",
+      "end": "2025-02-28T00:44:49.577Z",
+      "sankrantis": [
+        {
+          "signIndex": 10,
+          "monthIndex": 10,
+          "utc": "2025-02-12T16:26:12.360Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 10
+    },
+    {
+      "startJd": 2460734.5311293667,
+      "endJd": 2460763.9568285234,
+      "start": "2025-02-28T00:44:49.577Z",
+      "end": "2025-03-29T10:57:49.984Z",
+      "sankrantis": [
+        {
+          "signIndex": 11,
+          "monthIndex": 11,
+          "utc": "2025-03-14T13:20:40.686Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 11
+    },
+    {
+      "startJd": 2460763.9568285234,
+      "endJd": 2460793.313302568,
+      "start": "2025-03-29T10:57:49.984Z",
+      "end": "2025-04-27T19:31:09.341Z",
+      "sankrantis": [
+        {
+          "signIndex": 0,
+          "monthIndex": 0,
+          "utc": "2025-04-13T21:51:25.516Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 0
+    },
+    {
+      "startJd": 2460793.313302568,
+      "endJd": 2460822.626633429,
+      "start": "2025-04-27T19:31:09.341Z",
+      "end": "2025-05-27T03:02:21.128Z",
+      "sankrantis": [
+        {
+          "signIndex": 1,
+          "monthIndex": 1,
+          "utc": "2025-05-14T18:42:01.373Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 1
+    },
+    {
+      "startJd": 2460822.626633429,
+      "endJd": 2460851.9386246176,
+      "start": "2025-05-27T03:02:21.128Z",
+      "end": "2025-06-25T10:31:37.166Z",
+      "sankrantis": [
+        {
+          "signIndex": 2,
+          "monthIndex": 2,
+          "utc": "2025-06-15T01:14:26.768Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 2
+    },
+    {
+      "startJd": 2460851.9386246176,
+      "endJd": 2460881.2994459355,
+      "start": "2025-06-25T10:31:37.166Z",
+      "end": "2025-07-24T19:11:12.128Z",
+      "sankrantis": [
+        {
+          "signIndex": 3,
+          "monthIndex": 3,
+          "utc": "2025-07-16T12:02:22.876Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 3
+    },
+    {
+      "startJd": 2460881.2994459355,
+      "endJd": 2460910.754549673,
+      "start": "2025-07-24T19:11:12.128Z",
+      "end": "2025-08-23T06:06:33.091Z",
+      "sankrantis": [
+        {
+          "signIndex": 4,
+          "monthIndex": 4,
+          "utc": "2025-08-16T20:22:54.695Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 4
+    },
+    {
+      "startJd": 2460910.754549673,
+      "endJd": 2460940.3292585528,
+      "start": "2025-08-23T06:06:33.091Z",
+      "end": "2025-09-21T19:54:07.938Z",
+      "sankrantis": [
+        {
+          "signIndex": 5,
+          "monthIndex": 5,
+          "utc": "2025-09-16T20:17:37.585Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 5
+    },
+    {
+      "startJd": 2460940.3292585528,
+      "endJd": 2460970.0174827855,
+      "start": "2025-09-21T19:54:07.938Z",
+      "end": "2025-10-21T12:25:10.512Z",
+      "sankrantis": [
+        {
+          "signIndex": 6,
+          "monthIndex": 6,
+          "utc": "2025-10-17T08:16:17.049Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 6
+    },
+    {
+      "startJd": 2460970.0174827855,
+      "endJd": 2460999.782826064,
+      "start": "2025-10-21T12:25:10.512Z",
+      "end": "2025-11-20T06:47:16.171Z",
+      "sankrantis": [
+        {
+          "signIndex": 7,
+          "monthIndex": 7,
+          "utc": "2025-11-16T08:07:37.283Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 7
+    },
+    {
+      "startJd": 2460999.782826064,
+      "endJd": 2461029.5717687383,
+      "start": "2025-11-20T06:47:16.171Z",
+      "end": "2025-12-20T01:43:20.818Z",
+      "sankrantis": [
+        {
+          "signIndex": 8,
+          "monthIndex": 8,
+          "utc": "2025-12-15T22:50:05.678Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 8
+    },
+    {
+      "startJd": 2461029.5717687383,
+      "endJd": 2461059.3277659956,
+      "start": "2025-12-20T01:43:20.818Z",
+      "end": "2026-01-18T19:51:58.982Z",
+      "sankrantis": [
+        {
+          "signIndex": 9,
+          "monthIndex": 9,
+          "utc": "2026-01-14T09:37:20.040Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 9
+    },
+    {
+      "startJd": 2461059.3277659956,
+      "endJd": 2461089.0007999195,
+      "start": "2026-01-18T19:51:58.982Z",
+      "end": "2026-02-17T12:01:09.113Z",
+      "sankrantis": [
+        {
+          "signIndex": 10,
+          "monthIndex": 10,
+          "utc": "2026-02-12T22:38:58.828Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 10
+    },
+    {
+      "startJd": 2461089.0007999195,
+      "endJd": 2461118.557971745,
+      "start": "2026-02-17T12:01:09.113Z",
+      "end": "2026-03-19T01:23:28.758Z",
+      "sankrantis": [
+        {
+          "signIndex": 11,
+          "monthIndex": 11,
+          "utc": "2026-03-14T19:33:03.646Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 11
+    },
+    {
+      "startJd": 2461118.557971745,
+      "endJd": 2461147.9943084996,
+      "start": "2026-03-19T01:23:28.758Z",
+      "end": "2026-04-17T11:51:48.254Z",
+      "sankrantis": [
+        {
+          "signIndex": 0,
+          "monthIndex": 0,
+          "utc": "2026-04-14T04:02:38.771Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 0
+    },
+    {
+      "startJd": 2461147.9943084996,
+      "endJd": 2461177.3340601586,
+      "start": "2026-04-17T11:51:48.254Z",
+      "end": "2026-05-16T20:01:02.797Z",
+      "sankrantis": [
+        {
+          "signIndex": 1,
+          "monthIndex": 1,
+          "utc": "2026-05-15T00:52:01.946Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 1
+    },
+    {
+      "startJd": 2461177.3340601586,
+      "endJd": 2461206.6209502025,
+      "start": "2026-05-16T20:01:02.797Z",
+      "end": "2026-06-15T02:54:10.097Z",
+      "sankrantis": [],
+      "adhika": true,
+      "monthIndex": 2
+    },
+    {
+      "startJd": 2461206.6209502025,
+      "endJd": 2461235.905288141,
+      "start": "2026-06-15T02:54:10.097Z",
+      "end": "2026-07-14T09:43:36.895Z",
+      "sankrantis": [
+        {
+          "signIndex": 2,
+          "monthIndex": 2,
+          "utc": "2026-06-15T07:23:00.300Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 2
+    },
+    {
+      "startJd": 2461235.905288141,
+      "endJd": 2461265.233853434,
+      "start": "2026-07-14T09:43:36.895Z",
+      "end": "2026-08-12T17:36:44.936Z",
+      "sankrantis": [
+        {
+          "signIndex": 3,
+          "monthIndex": 3,
+          "utc": "2026-07-16T18:09:22.474Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 3
+    },
+    {
+      "startJd": 2461265.233853434,
+      "endJd": 2461294.643748371,
+      "start": "2026-08-12T17:36:44.936Z",
+      "end": "2026-09-11T03:26:59.859Z",
+      "sankrantis": [
+        {
+          "signIndex": 4,
+          "monthIndex": 4,
+          "utc": "2026-08-17T02:28:45.452Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 4
+    },
+    {
+      "startJd": 2461294.643748371,
+      "endJd": 2461324.159779938,
+      "start": "2026-09-11T03:26:59.859Z",
+      "end": "2026-10-10T15:50:04.986Z",
+      "sankrantis": [
+        {
+          "signIndex": 5,
+          "monthIndex": 5,
+          "utc": "2026-09-17T02:22:57.393Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 5
+    },
+    {
+      "startJd": 2461324.159779938,
+      "endJd": 2461353.7931344975,
+      "start": "2026-10-10T15:50:04.986Z",
+      "end": "2026-11-09T07:02:06.820Z",
+      "sankrantis": [
+        {
+          "signIndex": 6,
+          "monthIndex": 6,
+          "utc": "2026-10-17T14:21:41.647Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 6
+    },
+    {
+      "startJd": 2461353.7931344975,
+      "endJd": 2461383.536006906,
+      "start": "2026-11-09T07:02:06.820Z",
+      "end": "2026-12-09T00:51:50.996Z",
+      "sankrantis": [
+        {
+          "signIndex": 7,
+          "monthIndex": 7,
+          "utc": "2026-11-16T14:13:12.415Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 7
+    },
+    {
+      "startJd": 2461383.536006906,
+      "endJd": 2461413.3502673497,
+      "start": "2026-12-09T00:51:50.996Z",
+      "end": "2027-01-07T20:24:23.099Z",
+      "sankrantis": [
+        {
+          "signIndex": 8,
+          "monthIndex": 8,
+          "utc": "2026-12-16T04:55:02.141Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 8
+    },
+    {
+      "startJd": 2461413.3502673497,
+      "endJd": 2461443.163971142,
+      "start": "2027-01-07T20:24:23.099Z",
+      "end": "2027-02-06T15:56:07.106Z",
+      "sankrantis": [
+        {
+          "signIndex": 9,
+          "monthIndex": 9,
+          "utc": "2027-01-14T15:40:25.120Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 9
+    },
+    {
+      "startJd": 2461443.163971142,
+      "endJd": 2461472.8954724455,
+      "start": "2027-02-06T15:56:07.106Z",
+      "end": "2027-03-08T09:29:28.819Z",
+      "sankrantis": [
+        {
+          "signIndex": 10,
+          "monthIndex": 10,
+          "utc": "2027-02-13T04:39:04.508Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 10
+    },
+    {
+      "startJd": 2461472.8954724455,
+      "endJd": 2461502.4938605605,
+      "start": "2027-03-08T09:29:28.819Z",
+      "end": "2027-04-06T23:51:09.552Z",
+      "sankrantis": [
+        {
+          "signIndex": 11,
+          "monthIndex": 11,
+          "utc": "2027-03-15T01:30:05.399Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 11
+    },
+    {
+      "startJd": 2461502.4938605605,
+      "endJd": 2461531.9573829332,
+      "start": "2027-04-06T23:51:09.552Z",
+      "end": "2027-05-06T10:58:37.885Z",
+      "sankrantis": [
+        {
+          "signIndex": 0,
+          "monthIndex": 0,
+          "utc": "2027-04-14T09:58:22.616Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 0
+    },
+    {
+      "startJd": 2461531.9573829332,
+      "endJd": 2461561.3196862983,
+      "start": "2027-05-06T10:58:37.885Z",
+      "end": "2027-06-04T19:40:20.896Z",
+      "sankrantis": [
+        {
+          "signIndex": 1,
+          "monthIndex": 1,
+          "utc": "2027-05-15T06:49:43.959Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 1
+    },
+    {
+      "startJd": 2461561.3196862983,
+      "endJd": 2461590.6264473675,
+      "start": "2027-06-04T19:40:20.896Z",
+      "end": "2027-07-04T03:02:05.052Z",
+      "sankrantis": [
+        {
+          "signIndex": 2,
+          "monthIndex": 2,
+          "utc": "2027-06-15T13:25:56.335Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 2
+    },
+    {
+      "startJd": 2461590.6264473675,
+      "endJd": 2461619.9203024767,
+      "start": "2027-07-04T03:02:05.052Z",
+      "end": "2027-08-02T10:05:14.133Z",
+      "sankrantis": [
+        {
+          "signIndex": 3,
+          "monthIndex": 3,
+          "utc": "2027-07-17T00:18:55.749Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 3
+    },
+    {
+      "startJd": 2461619.9203024767,
+      "endJd": 2461649.2369327294,
+      "start": "2027-08-02T10:05:14.133Z",
+      "end": "2027-08-31T17:41:10.987Z",
+      "sankrantis": [
+        {
+          "signIndex": 4,
+          "monthIndex": 4,
+          "utc": "2027-08-17T08:43:44.931Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 4
+    },
+    {
+      "startJd": 2461649.2369327294,
+      "endJd": 2461678.6083877655,
+      "start": "2027-08-31T17:41:10.987Z",
+      "end": "2027-09-30T02:36:04.702Z",
+      "sankrantis": [
+        {
+          "signIndex": 5,
+          "monthIndex": 5,
+          "utc": "2027-09-17T08:40:33.652Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 5
+    },
+    {
+      "startJd": 2461678.6083877655,
+      "endJd": 2461708.0670586703,
+      "start": "2027-09-30T02:36:04.702Z",
+      "end": "2027-10-29T13:36:33.869Z",
+      "sankrantis": [
+        {
+          "signIndex": 6,
+          "monthIndex": 6,
+          "utc": "2027-10-17T20:38:56.845Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 6
+    },
+    {
+      "startJd": 2461708.0670586703,
+      "endJd": 2461737.6419696053,
+      "start": "2027-10-29T13:36:33.869Z",
+      "end": "2027-11-28T03:24:26.173Z",
+      "sankrantis": [
+        {
+          "signIndex": 7,
+          "monthIndex": 7,
+          "utc": "2027-11-16T20:28:35.110Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 7
+    },
+    {
+      "startJd": 2461737.6419696053,
+      "endJd": 2461767.3418921614,
+      "start": "2027-11-28T03:24:26.173Z",
+      "end": "2027-12-27T20:12:19.482Z",
+      "sankrantis": [
+        {
+          "signIndex": 8,
+          "monthIndex": 8,
+          "utc": "2027-12-16T11:08:58.262Z"
+        }
+      ],
+      "adhika": false,
+      "monthIndex": 8
+    }
+  ],
+  "sunriseSamples": [
+    {
+      "date": "2026-05-16",
+      "sunriseUtc": "2026-05-15T23:31:29.961Z",
+      "sunriseIst": "2026-05-16T05:01:29.961+05:30",
+      "tithiIndex": 28,
+      "tithiNumber": 29,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 30.91087013698966,
+      "moonSiderealDeg": 18.81207948777023,
+      "elongationDeg": 347.90120935078056,
+      "amanta": {
+        "lunationStart": "2026-04-17T11:51:48.254Z",
+        "monthIndex": 1,
+        "month": "Vaishakha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-05-16T20:01:02.797Z",
+        "monthIndex": 2,
+        "month": "Jyeshtha",
+        "adhika": true
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "sunriseUtc": "2026-06-14T23:26:38.884Z",
+      "sunriseIst": "2026-06-15T04:56:38.884+05:30",
+      "tithiIndex": 29,
+      "tithiNumber": 30,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 59.68386046128974,
+      "moonSiderealDeg": 57.614618515641496,
+      "elongationDeg": 357.93075805435177,
+      "amanta": {
+        "lunationStart": "2026-05-16T20:01:02.797Z",
+        "monthIndex": 2,
+        "month": "Jyeshtha",
+        "adhika": true
+      },
+      "purnimanta": {
+        "lunationStart": "2026-06-15T02:54:10.097Z",
+        "monthIndex": 2,
+        "month": "Jyeshtha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-06-29",
+      "sunriseUtc": "2026-06-28T23:29:47.126Z",
+      "sunriseIst": "2026-06-29T04:59:47.126+05:30",
+      "tithiIndex": 14,
+      "tithiNumber": 15,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 73.04685388470276,
+      "moonSiderealDeg": 241.90293656958642,
+      "elongationDeg": 168.85608268488366,
+      "amanta": {
+        "lunationStart": "2026-06-15T02:54:10.097Z",
+        "monthIndex": 2,
+        "month": "Jyeshtha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-06-15T02:54:10.097Z",
+        "monthIndex": 2,
+        "month": "Jyeshtha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-07-14",
+      "sunriseUtc": "2026-07-13T23:35:30.618Z",
+      "sunriseIst": "2026-07-14T05:05:30.618+05:30",
+      "tithiIndex": 29,
+      "tithiNumber": 30,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 87.35325851699287,
+      "moonSiderealDeg": 81.40089847679444,
+      "elongationDeg": 354.0476399598016,
+      "amanta": {
+        "lunationStart": "2026-06-15T02:54:10.097Z",
+        "monthIndex": 2,
+        "month": "Jyeshtha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-07-14T09:43:36.895Z",
+        "monthIndex": 3,
+        "month": "Ashadha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-07-29",
+      "sunriseUtc": "2026-07-28T23:42:11.964Z",
+      "sunriseIst": "2026-07-29T05:12:11.964+05:30",
+      "tithiIndex": 14,
+      "tithiNumber": 15,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 101.67847206396284,
+      "moonSiderealDeg": 274.72560526004315,
+      "elongationDeg": 173.04713319608032,
+      "amanta": {
+        "lunationStart": "2026-07-14T09:43:36.895Z",
+        "monthIndex": 3,
+        "month": "Ashadha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-07-14T09:43:36.895Z",
+        "monthIndex": 3,
+        "month": "Ashadha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-08-12",
+      "sunriseUtc": "2026-08-11T23:48:14.754Z",
+      "sunriseIst": "2026-08-12T05:18:14.754+05:30",
+      "tithiIndex": 29,
+      "tithiNumber": 30,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 115.08889114159298,
+      "moonSiderealDeg": 105.02766811261475,
+      "elongationDeg": 349.93877697102175,
+      "amanta": {
+        "lunationStart": "2026-07-14T09:43:36.895Z",
+        "monthIndex": 3,
+        "month": "Ashadha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-08-12T17:36:44.936Z",
+        "monthIndex": 4,
+        "month": "Shravana",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-08-17",
+      "sunriseUtc": "2026-08-16T23:50:15.665Z",
+      "sunriseIst": "2026-08-17T05:20:15.665+05:30",
+      "tithiIndex": 4,
+      "tithiNumber": 5,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 119.89416534258045,
+      "moonSiderealDeg": 174.13420103788476,
+      "elongationDeg": 54.240035695304314,
+      "amanta": {
+        "lunationStart": "2026-08-12T17:36:44.936Z",
+        "monthIndex": 4,
+        "month": "Shravana",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-08-12T17:36:44.936Z",
+        "monthIndex": 4,
+        "month": "Shravana",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-08-27",
+      "sunriseUtc": "2026-08-26T23:53:59.701Z",
+      "sunriseIst": "2026-08-27T05:23:59.701+05:30",
+      "tithiIndex": 13,
+      "tithiNumber": 14,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 129.5275009760882,
+      "moonSiderealDeg": 295.72105800402636,
+      "elongationDeg": 166.19355702793817,
+      "amanta": {
+        "lunationStart": "2026-08-12T17:36:44.936Z",
+        "monthIndex": 4,
+        "month": "Shravana",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-08-12T17:36:44.936Z",
+        "monthIndex": 4,
+        "month": "Shravana",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-08-28",
+      "sunriseUtc": "2026-08-27T23:54:20.898Z",
+      "sunriseIst": "2026-08-28T05:24:20.898+05:30",
+      "tithiIndex": 14,
+      "tithiNumber": 15,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 130.4927678573279,
+      "moonSiderealDeg": 308.33117117320376,
+      "elongationDeg": 177.83840331587587,
+      "amanta": {
+        "lunationStart": "2026-08-12T17:36:44.936Z",
+        "monthIndex": 4,
+        "month": "Shravana",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-08-12T17:36:44.936Z",
+        "monthIndex": 4,
+        "month": "Shravana",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "sunriseUtc": "2026-09-03T23:56:44.806Z",
+      "sunriseIst": "2026-09-04T05:26:44.806+05:30",
+      "tithiIndex": 22,
+      "tithiNumber": 23,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 137.26267226691368,
+      "moonSiderealDeg": 42.915731915350115,
+      "elongationDeg": 265.6530596484364,
+      "amanta": {
+        "lunationStart": "2026-08-12T17:36:44.936Z",
+        "monthIndex": 4,
+        "month": "Shravana",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-09-11T03:26:59.859Z",
+        "monthIndex": 5,
+        "month": "Bhadrapada",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "sunriseUtc": "2026-09-14T00:00:02.584Z",
+      "sunriseIst": "2026-09-14T05:30:02.584+05:30",
+      "tithiIndex": 2,
+      "tithiNumber": 3,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 146.97921551021312,
+      "moonSiderealDeg": 182.17654063284647,
+      "elongationDeg": 35.197325122633345,
+      "amanta": {
+        "lunationStart": "2026-09-11T03:26:59.859Z",
+        "monthIndex": 5,
+        "month": "Bhadrapada",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-09-11T03:26:59.859Z",
+        "monthIndex": 5,
+        "month": "Bhadrapada",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "sunriseUtc": "2026-10-11T00:09:35.885Z",
+      "sunriseIst": "2026-10-11T05:39:35.885+05:30",
+      "tithiIndex": 0,
+      "tithiNumber": 1,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 173.47028214592467,
+      "moonSiderealDeg": 177.6274327781737,
+      "elongationDeg": 4.157150632249028,
+      "amanta": {
+        "lunationStart": "2026-10-10T15:50:04.986Z",
+        "monthIndex": 6,
+        "month": "Ashwin",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-10-10T15:50:04.986Z",
+        "monthIndex": 6,
+        "month": "Ashwin",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "sunriseUtc": "2026-10-18T00:12:38.984Z",
+      "sunriseIst": "2026-10-18T05:42:38.984+05:30",
+      "tithiIndex": 6,
+      "tithiNumber": 7,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 180.40724943783377,
+      "moonSiderealDeg": 263.1558480058402,
+      "elongationDeg": 82.74859856800643,
+      "amanta": {
+        "lunationStart": "2026-10-10T15:50:04.986Z",
+        "monthIndex": 6,
+        "month": "Ashwin",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-10-10T15:50:04.986Z",
+        "monthIndex": 6,
+        "month": "Ashwin",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "sunriseUtc": "2026-10-19T00:13:06.767Z",
+      "sunriseIst": "2026-10-19T05:43:06.767+05:30",
+      "tithiIndex": 7,
+      "tithiNumber": 8,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 181.4002689514886,
+      "moonSiderealDeg": 275.04608972359193,
+      "elongationDeg": 93.64582077210332,
+      "amanta": {
+        "lunationStart": "2026-10-10T15:50:04.986Z",
+        "monthIndex": 6,
+        "month": "Ashwin",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-10-10T15:50:04.986Z",
+        "monthIndex": 6,
+        "month": "Ashwin",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "sunriseUtc": "2026-11-08T00:23:59.589Z",
+      "sunriseIst": "2026-11-08T05:53:59.589+05:30",
+      "tithiIndex": 28,
+      "tithiNumber": 29,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 201.37342754731017,
+      "moonSiderealDeg": 186.6785800214192,
+      "elongationDeg": 345.30515247410904,
+      "amanta": {
+        "lunationStart": "2026-10-10T15:50:04.986Z",
+        "monthIndex": 6,
+        "month": "Ashwin",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-11-09T07:02:06.820Z",
+        "monthIndex": 7,
+        "month": "Kartika",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "sunriseUtc": "2026-11-09T00:24:37.147Z",
+      "sunriseIst": "2026-11-09T05:54:37.147+05:30",
+      "tithiIndex": 29,
+      "tithiNumber": 30,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 202.3780741951738,
+      "moonSiderealDeg": 199.2249073431848,
+      "elongationDeg": 356.846833148011,
+      "amanta": {
+        "lunationStart": "2026-10-10T15:50:04.986Z",
+        "monthIndex": 6,
+        "month": "Ashwin",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-11-09T07:02:06.820Z",
+        "monthIndex": 7,
+        "month": "Kartika",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "sunriseUtc": "2026-11-24T00:34:37.890Z",
+      "sunriseIst": "2026-11-24T06:04:37.890+05:30",
+      "tithiIndex": 14,
+      "tithiNumber": 15,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 217.49833030880518,
+      "moonSiderealDeg": 29.16993899210506,
+      "elongationDeg": 171.6716086832999,
+      "amanta": {
+        "lunationStart": "2026-11-09T07:02:06.820Z",
+        "monthIndex": 7,
+        "month": "Kartika",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-11-09T07:02:06.820Z",
+        "monthIndex": 7,
+        "month": "Kartika",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "sunriseUtc": "2026-12-08T00:44:12.957Z",
+      "sunriseIst": "2026-12-08T06:14:12.957+05:30",
+      "tithiIndex": 29,
+      "tithiNumber": 30,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 231.68933586789484,
+      "moonSiderealDeg": 220.62088854216205,
+      "elongationDeg": 348.9315526742672,
+      "amanta": {
+        "lunationStart": "2026-11-09T07:02:06.820Z",
+        "monthIndex": 7,
+        "month": "Kartika",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-12-09T00:51:50.996Z",
+        "monthIndex": 8,
+        "month": "Margashirsha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "sunriseUtc": "2026-12-09T00:44:52.222Z",
+      "sunriseIst": "2026-12-09T06:14:52.222+05:30",
+      "tithiIndex": 29,
+      "tithiNumber": 30,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 232.7057078588572,
+      "moonSiderealDeg": 232.65260350619823,
+      "elongationDeg": 359.946895647341,
+      "amanta": {
+        "lunationStart": "2026-11-09T07:02:06.820Z",
+        "monthIndex": 7,
+        "month": "Kartika",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-12-09T00:51:50.996Z",
+        "monthIndex": 8,
+        "month": "Margashirsha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "sunriseUtc": "2026-12-18T00:50:19.730Z",
+      "sunriseIst": "2026-12-18T06:20:19.730+05:30",
+      "tithiIndex": 8,
+      "tithiNumber": 9,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 241.86207914798223,
+      "moonSiderealDeg": 341.29350944441524,
+      "elongationDeg": 99.431430296433,
+      "amanta": {
+        "lunationStart": "2026-12-09T00:51:50.996Z",
+        "monthIndex": 8,
+        "month": "Margashirsha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-12-09T00:51:50.996Z",
+        "monthIndex": 8,
+        "month": "Margashirsha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "sunriseUtc": "2026-12-20T00:51:24.366Z",
+      "sunriseIst": "2026-12-20T06:21:24.366+05:30",
+      "tithiIndex": 10,
+      "tithiNumber": 11,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 243.8981992379623,
+      "moonSiderealDeg": 8.299155326829366,
+      "elongationDeg": 124.40095608886708,
+      "amanta": {
+        "lunationStart": "2026-12-09T00:51:50.996Z",
+        "monthIndex": 8,
+        "month": "Margashirsha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-12-09T00:51:50.996Z",
+        "monthIndex": 8,
+        "month": "Margashirsha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "sunriseUtc": "2026-12-23T00:52:54.474Z",
+      "sunriseIst": "2026-12-23T06:22:54.474+05:30",
+      "tithiIndex": 13,
+      "tithiNumber": 14,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 246.95294945569103,
+      "moonSiderealDeg": 52.342190896655325,
+      "elongationDeg": 165.3892414409643,
+      "amanta": {
+        "lunationStart": "2026-12-09T00:51:50.996Z",
+        "monthIndex": 8,
+        "month": "Margashirsha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2026-12-09T00:51:50.996Z",
+        "monthIndex": 8,
+        "month": "Margashirsha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2027-01-14",
+      "sunriseUtc": "2027-01-14T00:58:37.983Z",
+      "sunriseIst": "2027-01-14T06:28:37.983+05:30",
+      "tithiIndex": 5,
+      "tithiNumber": 6,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 269.3761638148266,
+      "moonSiderealDeg": 337.7311926170985,
+      "elongationDeg": 68.35502880227187,
+      "amanta": {
+        "lunationStart": "2027-01-07T20:24:23.099Z",
+        "monthIndex": 9,
+        "month": "Pausha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2027-01-07T20:24:23.099Z",
+        "monthIndex": 9,
+        "month": "Pausha",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2027-03-06",
+      "sunriseUtc": "2027-03-06T00:32:07.881Z",
+      "sunriseIst": "2027-03-06T06:02:07.881+05:30",
+      "tithiIndex": 27,
+      "tithiNumber": 28,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 320.96357109649654,
+      "moonSiderealDeg": 294.1799218115828,
+      "elongationDeg": 333.21635071508626,
+      "amanta": {
+        "lunationStart": "2027-02-06T15:56:07.106Z",
+        "monthIndex": 10,
+        "month": "Magha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2027-03-08T09:29:28.819Z",
+        "monthIndex": 11,
+        "month": "Phalguna",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2027-03-08",
+      "sunriseUtc": "2027-03-08T00:30:17.223Z",
+      "sunriseIst": "2027-03-08T06:00:17.223+05:30",
+      "tithiIndex": 29,
+      "tithiNumber": 30,
+      "paksha": "Krishna",
+      "sunSiderealDeg": 322.9652913657485,
+      "moonSiderealDeg": 318.6595282616905,
+      "elongationDeg": 355.694236895942,
+      "amanta": {
+        "lunationStart": "2027-02-06T15:56:07.106Z",
+        "monthIndex": 10,
+        "month": "Magha",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2027-03-08T09:29:28.819Z",
+        "monthIndex": 11,
+        "month": "Phalguna",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2027-03-21",
+      "sunriseUtc": "2027-03-21T00:17:42.363Z",
+      "sunriseIst": "2027-03-21T05:47:42.363+05:30",
+      "tithiIndex": 13,
+      "tithiNumber": 14,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 335.92024439508225,
+      "moonSiderealDeg": 136.950290989738,
+      "elongationDeg": 161.03004659465574,
+      "amanta": {
+        "lunationStart": "2027-03-08T09:29:28.819Z",
+        "monthIndex": 11,
+        "month": "Phalguna",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2027-03-08T09:29:28.819Z",
+        "monthIndex": 11,
+        "month": "Phalguna",
+        "adhika": false
+      }
+    },
+    {
+      "date": "2027-03-22",
+      "sunriseUtc": "2027-03-22T00:16:42.719Z",
+      "sunriseIst": "2027-03-22T05:46:42.719+05:30",
+      "tithiIndex": 14,
+      "tithiNumber": 15,
+      "paksha": "Shukla",
+      "sunSiderealDeg": 336.9124817009239,
+      "moonSiderealDeg": 151.19817672363692,
+      "elongationDeg": 174.28569502271304,
+      "amanta": {
+        "lunationStart": "2027-03-08T09:29:28.819Z",
+        "monthIndex": 11,
+        "month": "Phalguna",
+        "adhika": false
+      },
+      "purnimanta": {
+        "lunationStart": "2027-03-08T09:29:28.819Z",
+        "monthIndex": 11,
+        "month": "Phalguna",
+        "adhika": false
+      }
+    }
+  ]
+}

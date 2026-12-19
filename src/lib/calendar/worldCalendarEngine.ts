@@ -23,6 +23,11 @@
 import { calculatePanchang, LUNAR_MASA_DATA } from '../panchang.js';
 import { TITHI_NAMES_HI, NAKSHATRA_NAMES_HI } from '../panchangFactBundle';
 import type { LocationCoordinates } from '../panchangFactBundle';
+import {
+  civilHourToUtc,
+  getCivilDateParts,
+  type CivilTimeZone,
+} from '../time/civilTime';
 
 export type WorldCalendarSystemId =
   | 'drik'
@@ -155,9 +160,8 @@ function fastTropicalSunLon(date: Date): number {
 }
 
 function addDays(date: Date, days: number): Date {
-  const d = new Date(date.getTime());
-  d.setDate(d.getDate() + days);
-  return d;
+  // Absolute-day scanning must not call the host's setDate/getDate methods.
+  return new Date(date.getTime() + days * 86400000);
 }
 
 const DAY_MS = 86400000;
@@ -261,8 +265,9 @@ const HIJRI_SYNODIC_MONTH = 29.530588853;
 const HIJRI_ANCHOR_UTC_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
 const HIJRI_ANCHOR_YEAR = 1421;
 
-function hijriReading(date: Date): { year: number; monthIdx: number; day: number } {
-  const noonLocal = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12).getTime();
+function hijriReading(date: Date, zone: CivilTimeZone): { year: number; monthIdx: number; day: number } {
+  const local = getCivilDateParts(date, zone);
+  const noonLocal = civilHourToUtc(local.year, local.month - 1, local.day, 12, zone).getTime();
   const days = (noonLocal - HIJRI_ANCHOR_UTC_MS) / DAY_MS;
   const totalMonths = Math.floor(days / HIJRI_SYNODIC_MONTH);
   const monthIdx = ((totalMonths % 12) + 12) % 12;
@@ -283,14 +288,16 @@ export function getWorldCalendarReading(
   const lat = location?.lat ?? 25.3176;
   const lng = location?.lng ?? 82.9739;
   const tz = location?.tz ?? 5.5;
-  const gregYear = date.getFullYear();
-  const gregMonthIdx = date.getMonth(); // 0-based
-  const gregDay = date.getDate();
+  const zone: CivilTimeZone = location?.timezoneId ?? tz;
+  const localDate = getCivilDateParts(date, zone);
+  const gregYear = localDate.year;
+  const gregMonthIdx = localDate.month - 1; // 0-based
+  const gregDay = localDate.day;
   const tropSun = fastTropicalSunLon(date);
 
   switch (systemId) {
     case 'drik': {
-      const p = calculatePanchang(date, { lat, lng, tz, name: location?.name || 'Location' }) as any;
+      const p = calculatePanchang(date, { lat, lng, tz, timezoneId: location?.timezoneId, name: location?.name || 'Location' }) as any;
       const pakshaHi = p.tithi?.paksha === 'Shukla Paksha' ? 'शुक्ल' : 'कृष्ण';
       const tithiHi = TITHI_NAMES_HI[p.tithi?.name] || p.tithi?.name || '';
       return {
@@ -303,7 +310,7 @@ export function getWorldCalendarReading(
       };
     }
     case 'surya_siddhanta': {
-      const p = calculatePanchang(date, { lat, lng, tz, name: location?.name || 'Location' }) as any;
+      const p = calculatePanchang(date, { lat, lng, tz, timezoneId: location?.timezoneId, name: location?.name || 'Location' }) as any;
       const pakshaHi = p.tithi?.paksha === 'Shukla Paksha' ? 'शुक्ल' : 'कृष्ण';
       const tithiHi = TITHI_NAMES_HI[p.tithi?.name] || p.tithi?.name || '';
       const nakHi = NAKSHATRA_NAMES_HI[p.nakshatra?.name] || p.nakshatra?.name || '';
@@ -317,7 +324,7 @@ export function getWorldCalendarReading(
       };
     }
     case 'bikram_sambat': {
-      const p = calculatePanchang(date, { lat, lng, tz, name: location?.name || 'Location' }) as any;
+      const p = calculatePanchang(date, { lat, lng, tz, timezoneId: location?.timezoneId, name: location?.name || 'Location' }) as any;
       // BS year begins near the tropical Aries entry (~mid-April).
       const ariesDays = daysSinceSunEntry(date, 0);
       const bsYear = ariesDays <= 35 ? gregYear + 57 : gregYear + 56;
@@ -393,7 +400,7 @@ export function getWorldCalendarReading(
       };
     }
     case 'hijri': {
-      const h = hijriReading(date);
+      const h = hijriReading(date, zone);
       return {
         systemId,
         eraYearLabel: `${h.year} AH`,
@@ -440,7 +447,8 @@ export function getSystemYearLabel(
   location?: LocationCoordinates
 ): string {
   try {
-    const mid = new Date(year, month, 15);
+    const zone: CivilTimeZone = location?.timezoneId ?? location?.tz ?? 5.5;
+    const mid = civilHourToUtc(year, month, 15, 12, zone);
     const r = getWorldCalendarReading(mid, systemId, location);
     return r.eraYearLabel;
   } catch {

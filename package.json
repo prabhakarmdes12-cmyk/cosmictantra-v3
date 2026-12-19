@@ -12,6 +12,8 @@
     "vercel-build": "prisma generate && next build",
     "preflight": "node scripts/preflight-check.mjs",
     "test": "playwright test",
+    "qualify:panchang-reference": "tsx qualification/panchang-reference-runner.ts",
+    "audit:panchang-production": "tsx qualification/panchang-reference-runner.ts --compare-production",
     "test:core": "playwright test tests/astronomy-provider.spec.ts tests/varga-qualification.spec.ts tests/panchang-maas-verification.spec.ts tests/calendar-festival-navigation.spec.ts tests/pjos-ownership-guard.spec.ts tests/auth-rbac-v2.spec.ts tests/milestone2-portals.spec.ts tests/milestone3-onboarding-verification.spec.ts tests/milestone4-booking-payment.spec.ts tests/milestone5-wf12-delivery.spec.ts tests/milestone6-kashi-v4.spec.ts tests/milestone7-phase1-seeker-ux.spec.ts tests/milestone8-phase2-practitioner-ops.spec.ts tests/milestone9-phase3-landing-page.spec.ts tests/milestone10-phase4-temples-reports.spec.ts tests/milestone11-phase5-launch-ops.spec.ts"
   },
   "dependencies": {

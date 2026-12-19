@@ -6,7 +6,11 @@ export interface CityCoordinate {
   lat: number;
   lng: number;
   tz: number;
+  /** IANA zone for historical/DST-correct civil-time conversion. */
+  timezoneId?: string;
   nameHi?: string;
+  /** Additional user-facing names accepted by the canonical city search. */
+  aliases?: string[];
   isPopular?: boolean;
 }
 
@@ -527,7 +531,7 @@ export const CITIES: CityCoordinate[] = [
   { id: 'shahjahanpur', name: 'Shahjahanpur', state: 'Uttar Pradesh', country: 'India', lat: 27.8805, lng: 79.9114, tz: 5.5, nameHi: 'शाहजहांपुर' },
   { id: 'sitapur', name: 'Sitapur', state: 'Uttar Pradesh', country: 'India', lat: 27.5685, lng: 80.6806, tz: 5.5, nameHi: 'सीतापुर (नैमिषारण्य)', isPopular: true },
   { id: 'sultanpur', name: 'Sultanpur', state: 'Uttar Pradesh', country: 'India', lat: 26.2648, lng: 82.0727, tz: 5.5, nameHi: 'सुलतानपुर' },
-  { id: 'varanasi', name: 'Varanasi', state: 'Uttar Pradesh', country: 'India', lat: 25.3176, lng: 82.9739, tz: 5.5, nameHi: 'काशी (वाराणसी धाम)', isPopular: true },
+  { id: 'varanasi', name: 'Varanasi', state: 'Uttar Pradesh', country: 'India', lat: 25.3176, lng: 82.9739, tz: 5.5, nameHi: 'काशी (वाराणसी धाम)', aliases: ['Kashi', 'Benares', 'Banaras'], isPopular: true },
 
   // --- UTTARAKHAND ---
   { id: 'almora', name: 'Almora', state: 'Uttarakhand', country: 'India', lat: 29.5971, lng: 79.6591, tz: 5.5, nameHi: 'अल्मोड़ा (जागेश्वर)' },
@@ -591,13 +595,13 @@ export const CITIES: CityCoordinate[] = [
   { id: 'titagarh', name: 'Titagarh', state: 'West Bengal', country: 'India', lat: 22.7381, lng: 88.3742, tz: 5.5, nameHi: 'टीटागढ़' },
 
   // --- MAJOR INTERNATIONAL DIASPORA HUBS ---
-  { id: 'dubai', name: 'Dubai', state: 'Dubai', country: 'UAE', lat: 25.2048, lng: 55.2708, tz: 4.0, nameHi: 'दुबई (यूएई)' },
-  { id: 'london', name: 'London', state: 'England', country: 'UK', lat: 51.5074, lng: -0.1278, tz: 1.0, nameHi: 'लंदन (यूके)' },
-  { id: 'new-york', name: 'New York', state: 'NY', country: 'USA', lat: 40.7128, lng: -74.0060, tz: -4.0, nameHi: 'न्यूयॉर्क (यूएसए)' },
-  { id: 'san-francisco', name: 'San Francisco', state: 'CA', country: 'USA', lat: 37.7749, lng: -122.4194, tz: -7.0, nameHi: 'सैन फ्रांसिस्को (यूएसए)' },
-  { id: 'singapore', name: 'Singapore', state: 'Singapore', country: 'Singapore', lat: 1.3521, lng: 103.8198, tz: 8.0, nameHi: 'सिंगापुर' },
-  { id: 'toronto', name: 'Toronto', state: 'Ontario', country: 'Canada', lat: 43.6532, lng: -79.3832, tz: -4.0, nameHi: 'टोरंटो (कनाडा)' },
-  { id: 'sydney', name: 'Sydney', state: 'NSW', country: 'Australia', lat: -33.8688, lng: 151.2093, tz: 10.0, nameHi: 'सिडनी (ऑस्ट्रेलिया)' }
+  { id: 'dubai', name: 'Dubai', state: 'Dubai', country: 'UAE', lat: 25.2048, lng: 55.2708, tz: 4.0, timezoneId: 'Asia/Dubai', nameHi: 'दुबई (यूएई)' },
+  { id: 'london', name: 'London', state: 'England', country: 'UK', lat: 51.5074, lng: -0.1278, tz: 1.0, timezoneId: 'Europe/London', nameHi: 'लंदन (यूके)' },
+  { id: 'new-york', name: 'New York', state: 'NY', country: 'USA', lat: 40.7128, lng: -74.0060, tz: -4.0, timezoneId: 'America/New_York', nameHi: 'न्यूयॉर्क (यूएसए)' },
+  { id: 'san-francisco', name: 'San Francisco', state: 'CA', country: 'USA', lat: 37.7749, lng: -122.4194, tz: -7.0, timezoneId: 'America/Los_Angeles', nameHi: 'सैन फ्रांसिस्को (यूएसए)' },
+  { id: 'singapore', name: 'Singapore', state: 'Singapore', country: 'Singapore', lat: 1.3521, lng: 103.8198, tz: 8.0, timezoneId: 'Asia/Singapore', nameHi: 'सिंगापुर' },
+  { id: 'toronto', name: 'Toronto', state: 'Ontario', country: 'Canada', lat: 43.6532, lng: -79.3832, tz: -4.0, timezoneId: 'America/Toronto', nameHi: 'टोरंटो (कनाडा)' },
+  { id: 'sydney', name: 'Sydney', state: 'NSW', country: 'Australia', lat: -33.8688, lng: 151.2093, tz: 10.0, timezoneId: 'Australia/Sydney', nameHi: 'सिडनी (ऑस्ट्रेलिया)' }
 ];
 
 export const DEFAULT_CITY = CITIES.find(c => c.id === 'dhanbad') || CITIES[0];
@@ -612,39 +616,58 @@ export const CITIES_BY_STATE: Record<string, CityCoordinate[]> = CITIES.reduce((
   return acc;
 }, {} as Record<string, CityCoordinate[]>);
 
+const STATE_ABBREVIATIONS: Record<string, string> = {
+  ap: 'andhra pradesh', ar: 'arunachal pradesh', as: 'assam', br: 'bihar',
+  cg: 'chhattisgarh', ga: 'goa', gj: 'gujarat', hr: 'haryana',
+  hp: 'himachal pradesh', jk: 'jammu and kashmir', jh: 'jharkhand',
+  ka: 'karnataka', kl: 'kerala', mp: 'madhya pradesh', mh: 'maharashtra',
+  ml: 'meghalaya', mz: 'mizoram', nl: 'nagaland', od: 'odisha',
+  pb: 'punjab', rj: 'rajasthan', sk: 'sikkim', tn: 'tamil nadu',
+  ts: 'telangana', tr: 'tripura', up: 'uttar pradesh', uk: 'uttarakhand',
+  wb: 'west bengal', dl: 'delhi',
+};
+
 export function searchCities(query: string): CityCoordinate[] {
   if (!query || !query.trim()) return CITIES.slice(0, 30);
   const q = query.toLowerCase().trim();
   const cleanQ = q.replace(/[^a-z0-9\u0900-\u097F\s]/g, ' ').trim();
   const tokens = cleanQ.split(/\s+/).filter((t) => t.length > 0);
+  const expandedTokens = tokens.length > 1
+    ? tokens.map((token) => STATE_ABBREVIATIONS[token] ?? token)
+    : tokens;
   return CITIES.filter((c) => {
     const nameLower = c.name.toLowerCase();
     const stateLower = c.state.toLowerCase();
     const nameHi = c.nameHi || '';
     const countryLower = c.country.toLowerCase();
+    const aliases = (c.aliases ?? []).map((alias) => alias.toLowerCase());
+    const aliasMatch = aliases.some((alias) => alias.includes(q) || q.includes(alias));
     if (
       nameLower.includes(q) ||
       stateLower.includes(q) ||
       nameHi.includes(q) ||
-      countryLower.includes(q)
+      countryLower.includes(q) ||
+      aliasMatch
     ) {
       return true;
     }
-    return tokens.every(
+    return expandedTokens.every(
       (tok) =>
         nameLower.includes(tok) ||
         stateLower.includes(tok) ||
         nameHi.includes(tok) ||
-        countryLower.includes(tok)
+        countryLower.includes(tok) ||
+        aliases.some((alias) => alias.includes(tok))
     );
   }).sort((a, b) => {
-    // Exact city-name match first (case-insensitive), then name-prefix,
-    // then broader substring matches — "Patna" must rank before
-    // "Machilipatnam"/"Visakhapatnam" (which merely contain "patna").
+    // Exact names and aliases win, followed by city-prefix and complete
+    // "city, state" matches. Incidental substrings remain lower ranked.
     const rank = (c: CityCoordinate) => {
       const name = c.name.toLowerCase();
-      if (name === q) return 0;
-      if (name.startsWith(q)) return 1;
+      const aliases = (c.aliases ?? []).map((alias) => alias.toLowerCase());
+      if (name === q || aliases.includes(q)) return 0;
+      if (name.startsWith(q) || aliases.some((alias) => alias.startsWith(q))) return 1;
+      if (q.startsWith(`${name},`) || q.startsWith(`${name} `)) return 1;
       return 2;
     };
     return rank(a) - rank(b);

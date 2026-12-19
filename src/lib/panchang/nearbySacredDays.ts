@@ -11,6 +11,7 @@
  */
 
 import { getCanonicalPanchangBundle, LocationCoordinates } from '../panchangFactBundle';
+import { addCivilDays, civilDateInputToUtc, type CivilTimeZone } from '../time/civilTime';
 
 export interface SacredDayCandidate {
   id: string;
@@ -75,17 +76,19 @@ export function findNearbySacredDays(
     ? { futureDays: optionsOrDays, intentFilter: intentFilterArg }
     : (optionsOrDays || {});
 
-  const refDate = typeof referenceDateInput === 'string' ? new Date(referenceDateInput) : referenceDateInput;
+  const zone: CivilTimeZone = location.timezoneId ?? location.tz;
+  const refDate = typeof referenceDateInput === 'string'
+    ? civilDateInputToUtc(referenceDateInput, zone)
+    : referenceDateInput;
   const pastDays = options.pastDays ?? 2;
   const futureDays = options.futureDays ?? 12;
   const limit = options.limit ?? 5;
   const query = (options.intentFilter || '').toLowerCase();
 
   const candidates: SacredDayCandidate[] = [];
-  const refTime = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate()).getTime();
 
   for (let d = -pastDays; d <= futureDays; d++) {
-    const targetDate = new Date(refTime + d * 86400000);
+    const targetDate = addCivilDays(refDate, d, zone);
     const bundle = getCanonicalPanchangBundle(targetDate, location);
     const tithiNum = bundle.tithi.number; // 1-30
     const tithiInPaksha = ((tithiNum - 1) % 15) + 1; // 1-15
@@ -336,11 +339,13 @@ export function findNextSpecificObservance(
   targetType: 'EKADASHI' | 'PURNIMA' | 'AMAVASYA' | 'PRADOSH' | 'SHIVARATRI' | 'CHATURTHI',
   location: LocationCoordinates
 ): SacredDayCandidate | null {
-  const refDate = typeof referenceDateInput === 'string' ? new Date(referenceDateInput) : referenceDateInput;
-  const refTime = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate()).getTime();
+  const zone: CivilTimeZone = location.timezoneId ?? location.tz;
+  const refDate = typeof referenceDateInput === 'string'
+    ? civilDateInputToUtc(referenceDateInput, zone)
+    : referenceDateInput;
 
   for (let d = 0; d <= 35; d++) {
-    const targetDate = new Date(refTime + d * 86400000);
+    const targetDate = addCivilDays(refDate, d, zone);
     const bundle = getCanonicalPanchangBundle(targetDate, location);
     const tithiNum = bundle.tithi.number;
     const tithiInPaksha = ((tithiNum - 1) % 15) + 1;

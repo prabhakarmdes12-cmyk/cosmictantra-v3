@@ -155,7 +155,8 @@ function executeDeterministicKashiIntent(
   const dateRes = resolveConversationalDate(query, currentContext);
   const bundle = getCanonicalPanchangBundle(dateRes.resolvedDate, dateRes.resolvedLocation);
   const locNameHi = bundle.location.nameHi || bundle.location.name;
-  const isToday = bundle.date === formatDateISO(new Date());
+  const todayInLocation = formatDateISO(new Date(), bundle.location.timezoneId ?? bundle.location.tz);
+  const isToday = bundle.date === todayInLocation;
   const dateLabelHi = isToday ? 'आज' : `${bundle.date} (${bundle.weekdayNameHi})`;
 
   const updatedContext: ConversationPanchangContext = {
@@ -183,7 +184,7 @@ function executeDeterministicKashiIntent(
   if (dateRes.isComparison && dateRes.comparisonDate) {
     const compBundle = getCanonicalPanchangBundle(dateRes.comparisonDate, dateRes.resolvedLocation);
     const day1Name = isToday ? 'आज' : bundle.date;
-    const day2Name = dateRes.comparisonDate === formatDateISO(new Date()) ? 'आज' : dateRes.comparisonDate;
+    const day2Name = dateRes.comparisonDate === todayInLocation ? 'आज' : dateRes.comparisonDate;
 
     const t1 = bundle.tithi.fullNameHi;
     const t2 = compBundle.tithi.fullNameHi;

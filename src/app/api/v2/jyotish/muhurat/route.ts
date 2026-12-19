@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { calculateMonthPanchang } from '@/engines/monthlyPanchangEngine';
 import { DEFAULT_CITY, searchCities } from '@/lib/cities';
+import { getCivilDateParts } from '@/lib/time/civilTime';
 
 export const dynamic = 'force-dynamic';
 
@@ -92,22 +93,23 @@ export async function POST(req: Request) {
     : 'business';
 
   const now = new Date();
-  const year =
-    typeof body?.year === 'number' && body.year >= 2020 && body.year <= 2050
-      ? body.year
-      : now.getFullYear();
-  const month1Based =
-    typeof body?.month === 'number' && body.month >= 1 && body.month <= 12
-      ? body.month
-      : now.getMonth() + 1;
-
   let city = DEFAULT_CITY;
   if (typeof body?.city === 'string' && body.city.trim()) {
     const hits = searchCities(body.city.trim());
     if (hits[0]) city = hits[0];
   }
+  const zone = city.timezoneId ?? city.tz;
+  const nowParts = getCivilDateParts(now, zone);
+  const year =
+    typeof body?.year === 'number' && body.year >= 2020 && body.year <= 2050
+      ? body.year
+      : nowParts.year;
+  const month1Based =
+    typeof body?.month === 'number' && body.month >= 1 && body.month <= 12
+      ? body.month
+      : nowParts.month;
 
-  const overview = calculateMonthPanchang(year, month1Based - 1, city.lat, city.lng, city.tz);
+  const overview = calculateMonthPanchang(year, month1Based - 1, city.lat, city.lng, zone);
   const preferredNakshatras = EVENT_FAVORABLE_NAKSHATRAS[eventType];
 
   const rankedDays = overview.days

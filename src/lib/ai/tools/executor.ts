@@ -39,13 +39,18 @@ const SHRINES_DB: Record<string, any> = {
   }
 };
 
-import { getCanonicalPanchangBundle } from '@/lib/panchangFactBundle';
+import { getCanonicalPanchangBundle, resolveLocation } from '@/lib/panchangFactBundle';
+import { civilDateInputToUtc } from '@/lib/time/civilTime';
 
 export async function executeVedicTool(name: string, args: Record<string, any>): Promise<any> {
   switch (name) {
     case 'get_panchang': {
-      const targetDate = args.date ? new Date(args.date) : new Date();
-      const bundle = getCanonicalPanchangBundle(targetDate, args.city || args.location);
+      const location = resolveLocation(args.city || args.location);
+      const zone = location.timezoneId ?? location.tz;
+      const targetDate = args.date
+        ? (args.date instanceof Date ? args.date : civilDateInputToUtc(String(args.date), zone))
+        : new Date();
+      const bundle = getCanonicalPanchangBundle(targetDate, location);
       return {
         dateStr: bundle.date,
         tithi: bundle.tithi.fullNameHi,

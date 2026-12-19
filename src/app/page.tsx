@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { calculateMonthPanchang } from '@/engines/monthlyPanchangEngine';
 import { DEFAULT_CITY } from '@/lib/cities';
+import { getCivilDateParts } from '@/lib/time/civilTime';
 import { getServerSession } from '@/server/auth/rbac';
 import { listAccountProfiles } from '@/server/auth/pjosRepo';
 import { listApprovedAstrologersFiltered, listBookingsForSeeker } from '@/server/bookings/repo';
@@ -180,15 +181,17 @@ export default async function HomePage() {
   ]);
 
   const now = new Date();
+  const zone = DEFAULT_CITY.timezoneId ?? DEFAULT_CITY.tz;
+  const nowParts = getCivilDateParts(now, zone);
   const monthPanchang = calculateMonthPanchang(
-    now.getFullYear(),
-    now.getMonth(),
+    nowParts.year,
+    nowParts.month - 1,
     DEFAULT_CITY.lat,
     DEFAULT_CITY.lng,
-    DEFAULT_CITY.tz
+    zone
   );
   const todayPanchang =
-    monthPanchang.days.find((d) => d.dayNumber === now.getDate()) ?? monthPanchang.days[0];
+    monthPanchang.days.find((d) => d.dayNumber === nowParts.day) ?? monthPanchang.days[0];
 
   let profileCount = 0;
   let bookingsCount = 0;

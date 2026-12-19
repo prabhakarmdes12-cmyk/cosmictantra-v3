@@ -16,9 +16,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(response);
   } catch (error: any) {
     console.error('API /api/guru/chat error:', error);
+    const code = typeof error?.code === 'string' ? error.code : undefined;
+    const isCivilTimeError = code?.startsWith('CIVIL_TIME_') || code === 'LOCATION_UNRESOLVED';
     return NextResponse.json(
-      { error: 'Internal Server Error', details: error?.message },
-      { status: 500 }
+      {
+        error: isCivilTimeError ? error.message : 'Internal Server Error',
+        errorCode: code ?? 'INTERNAL_ERROR',
+        details: isCivilTimeError ? undefined : error?.message,
+      },
+      { status: isCivilTimeError ? 422 : 500 }
     );
   }
 }

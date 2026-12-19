@@ -21,6 +21,7 @@
  */
 import { calculateMonthPanchang, PanchangDayData } from '../../engines/monthlyPanchangEngine';
 import { resolveDayArtwork, DayArtwork } from './festivalArtwork';
+import { formatCivilDate, getCivilDateParts, type CivilTimeZone } from '../time/civilTime';
 
 export interface FestivalDayEvent {
   /** YYYY-MM-DD civil date (same as the grid's day.dateString). */
@@ -67,6 +68,7 @@ export interface UpcomingScanCity {
   lat: number;
   lng: number;
   tz: number;
+  timezoneId?: string;
 }
 
 /**
@@ -81,13 +83,13 @@ export function getUpcomingFestivalDays(
   const months = options.months ?? 4;
   const max = options.max ?? 8;
   const includeUniversal = options.includeUniversal ?? false;
-  const fromKey = `${fromDate.getFullYear()}-${String(fromDate.getMonth() + 1).padStart(2, '0')}-${String(
-    fromDate.getDate()
-  ).padStart(2, '0')}`;
+  const zone: CivilTimeZone = city.timezoneId ?? city.tz;
+  const fromParts = getCivilDateParts(fromDate, zone);
+  const fromKey = formatCivilDate(fromDate, zone);
 
   const events: FestivalDayEvent[] = [];
-  const startYear = fromDate.getFullYear();
-  const startMonth0 = fromDate.getMonth();
+  const startYear = fromParts.year;
+  const startMonth0 = fromParts.month - 1;
 
   for (let offset = 0; offset < months && events.length < max; offset++) {
     let y = startYear;
@@ -96,7 +98,7 @@ export function getUpcomingFestivalDays(
       y += Math.floor(m / 12);
       m = m % 12;
     }
-    const overview = calculateMonthPanchang(y, m, city.lat, city.lng, city.tz);
+    const overview = calculateMonthPanchang(y, m, city.lat, city.lng, zone);
     for (const day of overview.days) {
       if (events.length >= max) break;
       if (day.dateString < fromKey) continue; // forward-only
@@ -112,7 +114,7 @@ export function getUpcomingFestivalDays(
         namesHi: meaningful.map((f) => f.nameHi),
         dayName: day.dayName,
         dayNameHi: day.dayNameHi,
-        daysAway: Math.round((Date.UTC(y, m, day.dayNumber) - Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate())) / 86400000),
+        daysAway: Math.round((Date.UTC(y, m, day.dayNumber) - Date.UTC(fromParts.year, fromParts.month - 1, fromParts.day)) / 86400000),
         day,
         art: resolveDayArtwork(day as any),
       });

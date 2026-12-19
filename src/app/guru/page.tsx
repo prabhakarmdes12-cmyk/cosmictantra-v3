@@ -38,7 +38,7 @@ const LANGUAGES = [
 export default function GuruPage() {
   const [lang, setLang] = useState('en');
   const [cityName, setCityName] = useState('Varanasi, Uttar Pradesh');
-  const [cityCoords, setCityCoords] = useState({ name: 'Varanasi', lat: 25.3176, lng: 82.9739, tz: 5.5 });
+  const [cityCoords, setCityCoords] = useState({ name: 'Varanasi', lat: 25.3176, lng: 82.9739, tz: 5.5, timezoneId: 'Asia/Kolkata' as string | undefined });
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -111,7 +111,7 @@ export default function GuruPage() {
 
   const handleCitySelect = (city: CityHit) => {
     setCityName(`${city.name}, ${city.state}`);
-    setCityCoords({ name: city.name, lat: city.lat, lng: city.lng, tz: city.tz ?? 5.5 });
+    setCityCoords({ name: city.name, lat: city.lat, lng: city.lng, tz: city.tz ?? 5.5, timezoneId: city.timezoneId });
   };
 
   return (

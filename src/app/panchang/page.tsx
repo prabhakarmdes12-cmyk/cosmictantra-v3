@@ -13,19 +13,22 @@ import {
 } from '@chiti/ui';
 import { CityLookupField, type CityHit } from '@/components/jyotish/CityLookupField';
 import { ChitiLinkButton } from '@/components/ChitiLinkButton';
+import { getCivilDateParts } from '@/lib/time/civilTime';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const FESTIVAL_FILTERS = ['ALL', 'Major Festival', 'Vrat', 'Jayanti', 'Panchang Event'] as const;
 
 export default function PanchangPage() {
-  const today = new Date();
-  const [year, setYear] = useState(today.getFullYear());
-  const [month, setMonth] = useState(today.getMonth() + 1); // 1-12
-  const [selectedDayNum, setSelectedDayNum] = useState<number>(today.getDate());
+  const initialToday = getCivilDateParts(new Date(), 'Asia/Kolkata');
+  const [year, setYear] = useState(initialToday.year);
+  const [month, setMonth] = useState(initialToday.month); // 1-12
+  const [selectedDayNum, setSelectedDayNum] = useState<number>(initialToday.day);
   const [cityName, setCityName] = useState('Varanasi, Uttar Pradesh');
+  const [selectedCityName, setSelectedCityName] = useState('Varanasi, Uttar Pradesh');
   const [lat, setLat] = useState(25.3176);
   const [lng, setLng] = useState(82.9739);
   const [tz, setTz] = useState(5.5);
+  const [timezoneId, setTimezoneId] = useState<string | undefined>('Asia/Kolkata');
   const [bilingual, setBilingual] = useState(true);
   const [activeTab, setActiveTab] = useState('calendar');
 
@@ -35,20 +38,23 @@ export default function PanchangPage() {
   const [festivalFilter, setFestivalFilter] = useState<(typeof FESTIVAL_FILTERS)[number]>('ALL');
 
   const fetchPanchang = useCallback(
-    async (y: number, m: number, d: number | null, coords?: { lat: number; lng: number; tz: number }) => {
+    async (y: number, m: number, d: number | null, coords?: { lat: number; lng: number; tz: number; timezoneId?: string }) => {
       setLoading(true);
       setError(null);
       try {
         const useLat = coords?.lat ?? lat;
         const useLng = coords?.lng ?? lng;
         const useTz = coords?.tz ?? tz;
+        const useTimezoneId = coords?.timezoneId ?? timezoneId;
         const params = new URLSearchParams({
+          city: selectedCityName,
           year: String(y),
           month: String(m),
           lat: String(useLat),
           lng: String(useLng),
           tz: String(useTz),
         });
+        if (useTimezoneId) params.set('timezoneId', useTimezoneId);
         if (d) params.set('day', String(d));
 
         const res = await fetch(`/api/v2/jyotish/panchang?${params.toString()}`, { cache: 'no-store' });
@@ -67,13 +73,13 @@ export default function PanchangPage() {
         setLoading(false);
       }
     },
-    [lat, lng, tz]
+    [lat, lng, tz, timezoneId, selectedCityName]
   );
 
   useEffect(() => {
     void fetchPanchang(year, month, selectedDayNum);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [year, month, lat, lng, tz]);
+  }, [year, month, lat, lng, tz, timezoneId, selectedCityName]);
 
   const handlePrevMonth = () => {
     const prev = month === 1 ? { y: year - 1, m: 12 } : { y: year, m: month - 1 };
@@ -90,11 +96,11 @@ export default function PanchangPage() {
   };
 
   const handleJumpToday = () => {
-    const now = new Date();
-    setYear(now.getFullYear());
-    setMonth(now.getMonth() + 1);
-    setSelectedDayNum(now.getDate());
-    void fetchPanchang(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    const nowParts = getCivilDateParts(new Date(), timezoneId ?? tz);
+    setYear(nowParts.year);
+    setMonth(nowParts.month);
+    setSelectedDayNum(nowParts.day);
+    void fetchPanchang(nowParts.year, nowParts.month, nowParts.day);
   };
 
   const handleStepDay = (delta: -1 | 1) => {
@@ -106,7 +112,7 @@ export default function PanchangPage() {
     }
     if (delta === -1) {
       const prev = month === 1 ? { y: year - 1, m: 12 } : { y: year, m: month - 1 };
-      const lastDayPrev = new Date(prev.y, prev.m, 0).getDate();
+      const lastDayPrev = new Date(Date.UTC(prev.y, prev.m, 0)).getUTCDate();
       setYear(prev.y);
       setMonth(prev.m);
       setSelectedDayNum(lastDayPrev);
@@ -120,9 +126,11 @@ export default function PanchangPage() {
 
   const handleCitySelect = (city: CityHit) => {
     setCityName(`${city.name}, ${city.state}`);
+    setSelectedCityName(`${city.name}, ${city.state}`);
     setLat(city.lat);
     setLng(city.lng);
     setTz(city.tz ?? 5.5);
+    setTimezoneId(city.timezoneId);
   };
 
   const days: any[] = data?.days ?? [];

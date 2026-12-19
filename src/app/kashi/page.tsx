@@ -79,7 +79,7 @@ export default function KashiSahayakV4Page() {
     'verse-with-meaning'
   );
   const [cityName, setCityName] = useState('Varanasi, Uttar Pradesh');
-  const [cityCoords, setCityCoords] = useState({ name: 'Varanasi', lat: 25.3176, lng: 82.9739, tz: 5.5 });
+  const [cityCoords, setCityCoords] = useState({ name: 'Varanasi', lat: 25.3176, lng: 82.9739, tz: 5.5, timezoneId: 'Asia/Kolkata' as string | undefined });
 
   const [composerInput, setComposerInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
@@ -301,6 +301,7 @@ export default function KashiSahayakV4Page() {
           history: nextHistory.map((m) => ({ role: m.role, content: m.content })),
           city: cityCoords.name,
           lang,
+          panchangContext: { location: cityCoords },
           conversationMode,
           offerShownInSession: offerShown,
           personId: selectedPersonId && profileConsentGranted ? selectedPersonId : null,
@@ -485,7 +486,7 @@ export default function KashiSahayakV4Page() {
 
   const handleCitySelect = (hit: CityHit) => {
     setCityName(`${hit.name}, ${hit.state}`);
-    setCityCoords({ name: hit.name, lat: hit.lat, lng: hit.lng, tz: hit.tz ?? 5.5 });
+    setCityCoords({ name: hit.name, lat: hit.lat, lng: hit.lng, tz: hit.tz ?? 5.5, timezoneId: hit.timezoneId });
   };
 
   const currentRecital = GRANTH_RECITALS.find((r) => r.id === selectedRecitalId) ?? GRANTH_RECITALS[0];

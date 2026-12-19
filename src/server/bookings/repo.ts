@@ -714,12 +714,14 @@ export async function reconcileVerifiedRazorpayPayment(input: {
   let snapshotSummary: unknown = booking.calculationSnapshot;
   if (!snapshotSummary) {
     try {
+      const bookingCity = searchCities(booking.birthCity)[0];
       const snap = getCanonicalJyotishSnapshot({
         birthDate: booking.birthDate.toISOString().slice(0, 10),
         birthTime: booking.birthTime,
         latitude: booking.birthLat,
         longitude: booking.birthLon,
-        timezone: booking.timezone,
+        timezone: bookingCity?.tz ?? booking.timezone,
+        timezoneId: bookingCity?.timezoneId,
         locationName: booking.birthCity,
       });
       snapshotSummary = {

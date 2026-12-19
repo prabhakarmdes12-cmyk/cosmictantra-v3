@@ -12,6 +12,11 @@
 
 import { getCanonicalPanchangBundle, LocationCoordinates } from '../panchangFactBundle';
 import { getLahiriAyanamsha, formatDegreesDMS } from '../jyotish/ayanamsha';
+import {
+  civilHourToUtc,
+  getCivilDateParts,
+  type CivilTimeZone,
+} from '../time/civilTime';
 
 export interface ChoghadiyaSlot {
   name: string;
@@ -89,17 +94,18 @@ const SHAASTRA_CITATIONS = [
   'दीपिका (मध्यमाहिन्या) — मुहूर्त-निषेध, अष्टम/काल-भैरव व बुधवार अभिजित-वर्जन नियम।',
 ];
 
-function atTime(date: Date, hour: number, minute: number): Date {
-  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  d.setHours(hour, minute, 0, 0);
-  return d;
+function atTime(date: Date, hour: number, minute: number, zone: CivilTimeZone = 5.5): Date {
+  const local = getCivilDateParts(date, zone);
+  return civilHourToUtc(local.year, local.month - 1, local.day, hour + minute / 60, zone);
 }
 
-function formatHourMs(ms: number): string {
-  return new Date(ms).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+function formatHourMs(ms: number, zone: CivilTimeZone = 5.5): string {
+  const local = getCivilDateParts(new Date(ms), zone);
+  const hour = local.hour % 12 === 0 ? 12 : local.hour % 12;
+  return `${String(hour).padStart(2, '0')}:${String(local.minute).padStart(2, '0')} ${local.hour >= 12 ? 'PM' : 'AM'}`;
 }
 
-export function buildChoghadiya(sunrise: Date, sunset: Date, weekday: number): ChoghadiyaSlot[] {
+export function buildChoghadiya(sunrise: Date, sunset: Date, weekday: number, zone: CivilTimeZone = 5.5): ChoghadiyaSlot[] {
   const startMs = sunrise.getTime();
   const endMs = Math.max(sunset.getTime(), startMs + 1);
   const slotMs = (endMs - startMs) / 8;
@@ -112,8 +118,8 @@ export function buildChoghadiya(sunrise: Date, sunset: Date, weekday: number): C
     slots.push({
       name: meta.en,
       nameHi: meta.hi,
-      start: formatHourMs(s),
-      end: formatHourMs(e),
+      start: formatHourMs(s, zone),
+      end: formatHourMs(e, zone),
       auspicious: meta.auspicious,
     });
   }
@@ -132,23 +138,31 @@ export function getQuickChoghadiya(args: {
   dayOfWeek: number;
   sunrise: string;
   sunset: string;
+  timezoneId?: string;
+  tz?: number;
 }): ChoghadiyaSlot[] {
+  const zone: CivilTimeZone = args.timezoneId ?? args.tz ?? 5.5;
+  const localDate = getCivilDateParts(args.date, zone);
   const parse = (t: string): number => {
     const m = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(t || '');
     if (!m) return NaN;
     let h = parseInt(m[1], 10) % 12;
     if (/pm/i.test(m[3])) h += 12;
-    const d = new Date(args.date.getFullYear(), args.date.getMonth(), args.date.getDate());
-    d.setHours(h, parseInt(m[2], 10), 0, 0);
-    return d.getTime();
+    return civilHourToUtc(
+      localDate.year,
+      localDate.month - 1,
+      localDate.day,
+      h + parseInt(m[2], 10) / 60,
+      zone,
+    ).getTime();
   };
   const s = parse(args.sunrise);
   const e = parse(args.sunset);
   if (Number.isNaN(s) || Number.isNaN(e)) return [];
-  return buildChoghadiya(new Date(s), new Date(e), args.dayOfWeek);
+  return buildChoghadiya(new Date(s), new Date(e), args.dayOfWeek, zone);
 }
 
-function buildHora(sunrise: Date, sunset: Date, weekday: number): HoraSlot[] {
+function buildHora(sunrise: Date, sunset: Date, weekday: number, zone: CivilTimeZone = 5.5): HoraSlot[] {
   const startMs = sunrise.getTime();
   const endMs = Math.max(sunset.getTime(), startMs + 1);
   const slotMs = (endMs - startMs) / 12;
@@ -158,7 +172,7 @@ function buildHora(sunrise: Date, sunset: Date, weekday: number): HoraSlot[] {
     const meta = HORA_PLANETS[(first + i) % 7];
     const s = startMs + i * slotMs;
     const e = i === 11 ? endMs : s + slotMs;
-    slots.push({ planet: meta.en, planetHi: meta.hi, start: formatHourMs(s), end: formatHourMs(e) });
+    slots.push({ planet: meta.en, planetHi: meta.hi, start: formatHourMs(s, zone), end: formatHourMs(e, zone) });
   }
   return slots;
 }
@@ -172,8 +186,9 @@ export function getScholarPanchang(
   date: Date,
   location?: LocationCoordinates
 ): ScholarPanchang {
-  const morning = getCanonicalPanchangBundle(atTime(date, 0, 5), location);
-  const noon = getCanonicalPanchangBundle(atTime(date, 12, 0), location);
+  const zone: CivilTimeZone = location?.timezoneId ?? location?.tz ?? 5.5;
+  const morning = getCanonicalPanchangBundle(atTime(date, 0, 5, zone), location);
+  const noon = getCanonicalPanchangBundle(atTime(date, 12, 0, zone), location);
 
   // ---- Tithi windows -------------------------------------------------
   const t0 = morning.tithi;
@@ -216,9 +231,9 @@ export function getScholarPanchang(
   }
 
   // ---- Choghadiya & Hora ----------------------------------------------
-  const sunrise = noon.sun.sunriseDate || atTime(date, 5, 45);
-  const sunset = noon.sun.sunsetDate || atTime(date, 18, 15);
-  const weekday = atTime(date, 12, 0).getDay();
+  const sunrise = noon.sun.sunriseDate || atTime(date, 5, 45, zone);
+  const sunset = noon.sun.sunsetDate || atTime(date, 18, 15, zone);
+  const weekday = getCivilDateParts(atTime(date, 12, 0, zone), zone).weekday;
 
   // ---- Ayanamsha (Lahiri, DMS) -----------------------------------------
   const jdTT = date.getTime() / 86400000 + 2440587.5;
@@ -228,8 +243,8 @@ export function getScholarPanchang(
     bundle: noon,
     tithiWindows,
     nakshatraWindows,
-    choghadiya: buildChoghadiya(sunrise, sunset, weekday),
-    hora: buildHora(sunrise, sunset, weekday),
+    choghadiya: buildChoghadiya(sunrise, sunset, weekday, zone),
+    hora: buildHora(sunrise, sunset, weekday, zone),
     ayanamsha: {
       value: Number(ayanamshaValue.toFixed(4)),
       dms: formatDegreesDMS(ayanamshaValue),

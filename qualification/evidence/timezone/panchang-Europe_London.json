@@ -1,0 +1,180 @@
+{
+  "host": {
+    "tz": "Europe/London",
+    "dateString": "Fri Dec 18 2026 05:44:00 GMT+0000 (Greenwich Mean Time)",
+    "iso": "2026-12-18T05:44:00.000Z",
+    "formatDateISO": "2026-12-18"
+  },
+  "instant": {
+    "p": {
+      "date": "2026-12-18",
+      "sun": {
+        "siderealLongitude": "242.08",
+        "sunrise": "06:21 AM",
+        "sunset": "05:01 PM",
+        "sunriseDate": "2026-12-18T06:21:00.000Z",
+        "sunsetDate": "2026-12-18T17:01:00.000Z"
+      },
+      "timings": {
+        "rahuKalam": "10:21 AM – 11:41 AM",
+        "rahuStart": "2026-12-18T10:21:00.000Z",
+        "rahuEnd": "2026-12-18T11:41:00.000Z",
+        "yamaganda": "02:21 PM – 03:41 PM",
+        "gulikaKalam": "07:41 AM – 09:01 AM",
+        "abhijitMuhurat": "11:19 AM – 12:02 PM",
+        "abhijitStart": "2026-12-18T11:19:40.000Z",
+        "abhijitEnd": "2026-12-18T12:02:20.000Z",
+        "brahmaMuhurat": "04:45 AM – 05:33 AM"
+      },
+      "tithi": {
+        "number": 9,
+        "name": "Navami",
+        "paksha": "Shukla Paksha",
+        "fullName": "Shukla Paksha Navami",
+        "progressPercent": 49
+      },
+      "nakshatra": {
+        "name": "Uttara Bhadrapada",
+        "lord": "Saturn",
+        "deity": "Ahirbudhnya",
+        "symbol": "Two Back Legs of Bed",
+        "pada": 4,
+        "progressPercent": 80
+      },
+      "yoga": {
+        "name": "Vyatipata",
+        "number": 17
+      },
+      "karana": {
+        "name": "Balava"
+      },
+      "masa": {
+        "name": "Pausha",
+        "nameHi": "पौष",
+        "nameSk": "पौष",
+        "index": 9,
+        "purnimanta": "पौष",
+        "amanta": "पौष"
+      }
+    },
+    "bundle": {
+      "date": "2026-12-18",
+      "weekday": 5,
+      "sun": {
+        "sunrise": "06:21 AM",
+        "sunset": "05:01 PM",
+        "sunriseDate": "2026-12-18T06:21:00.000Z",
+        "sunsetDate": "2026-12-18T17:01:00.000Z",
+        "solarNoon": "11:58 AM",
+        "siderealLongitude": 242.08,
+        "sunSign": "Sagittarius",
+        "sunSignHi": "धनु"
+      },
+      "tithi": {
+        "number": 9,
+        "name": "Navami",
+        "nameHi": "नवमी",
+        "paksha": "Shukla Paksha",
+        "pakshaHi": "शुक्ल पक्ष",
+        "fullName": "Shukla Paksha Navami",
+        "fullNameHi": "शुक्ल पक्ष नवमी",
+        "progressPercent": 49,
+        "meaning": "Auspicious Lunar Day",
+        "isPurnima": false,
+        "isAmavasya": false,
+        "transition": {
+          "currentName": "Navami",
+          "currentNameHi": "नवमी",
+          "endsAtDate": "2026-12-18T17:45:00.000Z",
+          "endsAtFormatted": "05:45 PM",
+          "nextName": "Dashami",
+          "nextNameHi": "शुक्ल दशमी",
+          "summaryHi": "सूर्योदय के समय नवमी है। यह लगभग 05:45 PM तक रहेगी, उसके बाद शुक्ल दशमी आरम्भ होगी।",
+          "summaryEn": "Navami is active until approx 05:45 PM, followed by Shukla Dashami."
+        }
+      },
+      "nakshatra": {
+        "name": "Uttara Bhadrapada",
+        "nameHi": "उत्तराभाद्रपद",
+        "pada": 4,
+        "lord": "Saturn",
+        "lordHi": "शनि",
+        "deity": "Ahirbudhnya",
+        "symbol": "Two Back Legs of Bed",
+        "progressPercent": 80,
+        "transition": {
+          "currentName": "Uttara Bhadrapada",
+          "currentNameHi": "उत्तराभाद्रपद",
+          "endsAtDate": "2026-12-18T10:40:00.000Z",
+          "endsAtFormatted": "10:40 AM",
+          "nextName": "Revati",
+          "nextNameHi": "रेवती",
+          "summaryHi": "नक्षत्र उत्तराभाद्रपद लगभग 10:40 AM तक रहेगा, तत्पश्चात रेवती नक्षत्र प्रारम्भ होगा।",
+          "summaryEn": "Nakshatra Uttara Bhadrapada remains until 10:40 AM, followed by Revati."
+        }
+      },
+      "timings": {
+        "rahuKalam": "10:21 AM – 11:41 AM",
+        "rahuStart": "2026-12-18T10:21:00.000Z",
+        "rahuEnd": "2026-12-18T11:41:00.000Z",
+        "rahuStartStr": "10:21 AM",
+        "rahuEndStr": "11:41 AM",
+        "isRahuNow": false,
+        "yamaganda": "02:21 PM – 03:41 PM",
+        "yamagandaStartStr": "07:30 AM",
+        "yamagandaEndStr": "09:00 AM",
+        "gulikaKalam": "07:41 AM – 09:01 AM",
+        "gulikaStartStr": "09:00 AM",
+        "gulikaEndStr": "10:30 AM",
+        "abhijitMuhurat": "11:19 AM – 12:02 PM",
+        "abhijitStartStr": "11:19 AM",
+        "abhijitEndStr": "12:02 PM",
+        "isAbhijitNow": false,
+        "isAbhijitValidToday": true,
+        "brahmaMuhurat": "04:45 AM – 05:33 AM",
+        "brahmaStartStr": "04:06 AM",
+        "brahmaEndStr": "04:54 AM"
+      },
+      "masa": {
+        "name": "Pausha",
+        "nameHi": "पौष",
+        "purnimanta": "पौष",
+        "amanta": "पौष",
+        "index": 9
+      }
+    },
+    "ephem": {
+      "deltaTSeconds": 6535772.120349702,
+      "julianDayTT": 2461392.7397644157,
+      "solarTimings": {
+        "sunriseUtc": "2026-12-19T00:51:06.562Z",
+        "sunsetUtc": "2026-12-18T11:30:53.756Z",
+        "solarNoonUtc": "2026-12-18T05:44:00.000Z"
+      },
+      "sunSidereal": 242.0763008901298,
+      "moonSidereal": 343.96592399533813
+    }
+  },
+  "historicalOffsets": [
+    {
+      "timezoneId": "America/New_York",
+      "localDateTime": "2026-03-08T06:30:00",
+      "offsetHours": -5
+    },
+    {
+      "timezoneId": "America/New_York",
+      "localDateTime": "2026-11-01T01:30:00",
+      "offsetHours": -4
+    },
+    {
+      "timezoneId": "Europe/London",
+      "localDateTime": "2026-03-29T01:30:00",
+      "offsetHours": 1
+    },
+    {
+      "timezoneId": "Europe/London",
+      "localDateTime": "2026-10-25T01:30:00",
+      "offsetHours": 1
+    }
+  ]
+}

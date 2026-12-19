@@ -7,8 +7,16 @@
 import { calculatePanchang as canonicalPanchang } from '../lib/panchang.js';
 import * as legacy from './panchang.legacy.js';
 
-export function calculatePanchang(date, lat, lon, tz) {
-  return canonicalPanchang(date, lat, lon, tz);
+/**
+ * @param {Date} [date]
+ * @param {{lat?: number, lng?: number, lon?: number, tz?: number, timezoneId?: string, timeZone?: string, name?: string} | number} [cityOrLat]
+ * @param {number} [maybeLng]
+ * @param {number} [maybeTz]
+ */
+export function calculatePanchang(date, cityOrLat, maybeLng, maybeTz) {
+  // The canonical engine accepts either a location object or the legacy
+  // numeric (latitude, longitude, offset) positional form.
+  return canonicalPanchang(date, cityOrLat, maybeLng, maybeTz);
 }
 
 // Retained for differential verification test suite

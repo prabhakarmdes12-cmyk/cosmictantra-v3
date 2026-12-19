@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from '@/server/auth/rbac';
-import { runKashiTurn } from '@/server/kashi/orchestrator';
+import { runKashiTurn, type KashiTurnInput } from '@/server/kashi/orchestrator';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,6 +10,7 @@ export async function POST(req: Request) {
     message?: unknown;
     history?: Array<{ role: string; content: string }>;
     city?: unknown;
+    panchangContext?: KashiTurnInput['panchangContext'];
     lang?: unknown;
     conversationMode?: unknown;
     offerShownInSession?: unknown;
@@ -31,25 +32,35 @@ export async function POST(req: Request) {
       ? modeRaw
       : 'verse-with-meaning';
 
-  const result = await runKashiTurn({
-    message: body.message,
-    history: Array.isArray(body.history) ? body.history : [],
-    city: typeof body.city === 'string' ? body.city : 'Varanasi',
-    lang: body.lang === 'en' ? 'en' : 'hi',
-    conversationMode,
-    offerShownInSession: Boolean(body.offerShownInSession),
-    personId: typeof body.personId === 'string' ? body.personId : null,
-    profileConsentGranted: Boolean(body.profileConsentGranted),
-    readingSession: body.readingSession,
-    session,
-  });
+  try {
+    const result = await runKashiTurn({
+      message: body.message,
+      history: Array.isArray(body.history) ? body.history : [],
+      city: typeof body.city === 'string' ? body.city : 'Varanasi',
+      panchangContext: body.panchangContext,
+      lang: body.lang === 'en' ? 'en' : 'hi',
+      conversationMode,
+      offerShownInSession: Boolean(body.offerShownInSession),
+      personId: typeof body.personId === 'string' ? body.personId : null,
+      profileConsentGranted: Boolean(body.profileConsentGranted),
+      readingSession: body.readingSession,
+      session,
+    });
 
-  if (!result.ok) {
+    if (!result.ok) {
+      return NextResponse.json(
+        { ok: false, code: result.code, error: result.error },
+        { status: result.status }
+      );
+    }
+
+    return NextResponse.json(result);
+  } catch (error: any) {
+    const code = typeof error?.code === 'string' ? error.code : 'KASHI_CALCULATION_FAILED';
+    const isCivilTimeError = code.startsWith('CIVIL_TIME_') || code === 'LOCATION_UNRESOLVED';
     return NextResponse.json(
-      { ok: false, code: result.code, error: result.error },
-      { status: result.status }
+      { ok: false, code, error: isCivilTimeError ? error.message : 'Unable to process Kashi query.' },
+      { status: isCivilTimeError ? 422 : 500 }
     );
   }
-
-  return NextResponse.json(result);
 }

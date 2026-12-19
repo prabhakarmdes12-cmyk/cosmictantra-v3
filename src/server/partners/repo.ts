@@ -779,12 +779,14 @@ export async function createPujaOrder(input: {
       let lat = access.profile.birthLat ?? DEFAULT_CITY.lat;
       let lon = access.profile.birthLon ?? DEFAULT_CITY.lng;
       let tz = DEFAULT_CITY.tz ?? 5.5;
-      if (access.profile.birthLat == null || access.profile.birthLon == null) {
-        const hit = searchCities(access.profile.birthPlace)[0];
-        if (hit) {
+      let timezoneId: string | undefined;
+      const hit = searchCities(access.profile.birthPlace)[0];
+      if (hit) {
+        timezoneId = hit.timezoneId;
+        tz = hit.tz ?? tz;
+        if (access.profile.birthLat == null || access.profile.birthLon == null) {
           lat = hit.lat;
           lon = hit.lng;
-          tz = hit.tz ?? 5.5;
         }
       }
       const snap = getCanonicalJyotishSnapshot({
@@ -793,6 +795,7 @@ export async function createPujaOrder(input: {
         latitude: lat,
         longitude: lon,
         timezone: tz,
+        timezoneId,
         locationName: access.profile.birthPlace,
       });
       const moon = (snap.planetsArray ?? []).find((p: { name?: string }) => p.name === 'Moon');

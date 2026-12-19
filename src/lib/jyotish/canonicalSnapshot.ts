@@ -40,6 +40,7 @@ import { calculateVarshaphala, VarshaphalaResult } from './varshaphalaEngine';
 import { calculateAvakhada, AvakhadaResult } from './avakhadaEngine';
 import { buildConventionSnapshotMetadata, DEFAULT_PRESET, type ResolvedConventionSelection } from './conventionCenter';
 import { resolveAstronomyProvider } from '../astronomy/astronomyProvider';
+import { civilDateTimeToUtc } from '../time/civilTime';
 
 export interface NormalizedBirthContext {
   birthDate: string; // YYYY-MM-DD
@@ -47,6 +48,8 @@ export interface NormalizedBirthContext {
   latitude: number;
   longitude: number;
   timezone: number;
+  /** Optional IANA zone; when present it takes precedence for civil-time conversion. */
+  timezoneId?: string;
   locationName: string;
   targetDate?: Date; // For real-time Gochar/Transit evaluation
 }
@@ -239,22 +242,23 @@ export function calculateNavamshaRashi(longitude: number): { rashiId: number; ra
  * Authoritative Master Pipeline Function
  */
 export function getCanonicalJyotishSnapshot(context: NormalizedBirthContext): CanonicalJyotishSnapshot {
-  const { birthDate, birthTime, latitude, longitude, timezone, locationName, targetDate = new Date() } = context;
+  const { birthDate, birthTime, latitude, longitude, timezone, timezoneId, locationName, targetDate = new Date() } = context;
+  const zone = timezoneId ?? timezone;
 
   // 1. Calculate Base Natal Chart
-  const kundli = calculateKundali(birthDate, birthTime, latitude, longitude, timezone, locationName);
+  const kundli = calculateKundali({
+    birthDate, birthTime, latitude, longitude, timezone, timezoneId, locationName,
+  });
   
-  // 2. Parse birth datetime for Sunrise & Birth Panchang
-  const [year, month, day] = birthDate.split('-').map(Number);
-  const [hour, minute] = (birthTime || '12:00').split(':').map(Number);
-  const utcHours = hour + minute / 60 - timezone;
-  const birthDateTime = new Date(Date.UTC(year, month - 1, day, Math.floor(utcHours), Math.floor(((utcHours % 1 + 1) % 1) * 60)));
+  // 2. Resolve the birth wall time in the declared location zone.
+  const birthDateTime = civilDateTimeToUtc(`${birthDate}T${birthTime || '12:00'}`, zone);
 
   // 3. Calculate Accurate Panchang at Birth (with true Sunrise)
   const panchang = calculatePanchang(birthDateTime, {
     lat: latitude,
     lng: longitude,
     tz: timezone,
+    timezoneId,
     name: locationName
   });
 

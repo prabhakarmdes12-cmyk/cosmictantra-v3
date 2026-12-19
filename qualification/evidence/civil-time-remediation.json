@@ -1,0 +1,340 @@
+{
+  "schema": "cosmictantra-civil-time-remediation-report-v1",
+  "generatedAt": "2026-12-18",
+  "scope": "Independent host-zone/DST/civil-date/Kundli remediation evidence; not chart or festival certification.",
+  "runs": [
+    {
+      "hostTimeZone": "UTC",
+      "probe": {
+        "schema": "cosmictantra-civil-time-remediation-v1",
+        "hostTimeZone": "UTC",
+        "location": {
+          "name": "New York",
+          "timezoneId": "America/New_York",
+          "legacyOffset": -4
+        },
+        "civilDate": {
+          "input": "2026-12-18",
+          "date": "2026-12-18",
+          "weekday": 5,
+          "sampledInstant": "2026-12-18T17:00:00.000Z",
+          "sunrise": "07:15 AM"
+        },
+        "absoluteInstantBoundary": {
+          "input": "2026-12-18T02:00:00.000Z",
+          "date": "2026-12-17",
+          "weekday": 4,
+          "formattedDate": "2026-12-17"
+        },
+        "monthly": {
+          "firstDay": "2026-01-01",
+          "eighthDay": "2026-01-08",
+          "eighthWeekday": 4,
+          "days": 31
+        },
+        "conversational": {
+          "tomorrow": {
+            "date": "2026-03-09",
+            "instant": "2026-03-09T16:00:00.000Z"
+          },
+          "yesterday": {
+            "date": "2026-03-07",
+            "instant": "2026-03-07T17:00:00.000Z"
+          }
+        },
+        "birthTimezone": {
+          "timezoneId": "America/New_York",
+          "utcOffsetAtBirth": -4,
+          "offsetProvenance": "IANA_HISTORICAL",
+          "localDateTime": "2026-07-01T06:30",
+          "utcDateTime": "2026-07-01T10:30:00.000Z"
+        },
+        "kundli": {
+          "birthInstant": "2026-07-01T10:30:00.000Z",
+          "moonLongitude": 271.24211675049514,
+          "dashaStartDate": "2026-07-01",
+          "dashaStartFormatted": "Jul 2026"
+        },
+        "deltaTSeconds": 75.64551065219563,
+        "conventionNotice": "Host-zone remediation only; no ayanamsha, lunar-month, or festival convention was adopted or certified."
+      },
+      "independentTestExit": 0,
+      "independentTestSummary": "8 passed"
+    },
+    {
+      "hostTimeZone": "Asia/Kolkata",
+      "probe": {
+        "schema": "cosmictantra-civil-time-remediation-v1",
+        "hostTimeZone": "Asia/Kolkata",
+        "location": {
+          "name": "New York",
+          "timezoneId": "America/New_York",
+          "legacyOffset": -4
+        },
+        "civilDate": {
+          "input": "2026-12-18",
+          "date": "2026-12-18",
+          "weekday": 5,
+          "sampledInstant": "2026-12-18T17:00:00.000Z",
+          "sunrise": "07:15 AM"
+        },
+        "absoluteInstantBoundary": {
+          "input": "2026-12-18T02:00:00.000Z",
+          "date": "2026-12-17",
+          "weekday": 4,
+          "formattedDate": "2026-12-17"
+        },
+        "monthly": {
+          "firstDay": "2026-01-01",
+          "eighthDay": "2026-01-08",
+          "eighthWeekday": 4,
+          "days": 31
+        },
+        "conversational": {
+          "tomorrow": {
+            "date": "2026-03-09",
+            "instant": "2026-03-09T16:00:00.000Z"
+          },
+          "yesterday": {
+            "date": "2026-03-07",
+            "instant": "2026-03-07T17:00:00.000Z"
+          }
+        },
+        "birthTimezone": {
+          "timezoneId": "America/New_York",
+          "utcOffsetAtBirth": -4,
+          "offsetProvenance": "IANA_HISTORICAL",
+          "localDateTime": "2026-07-01T06:30",
+          "utcDateTime": "2026-07-01T10:30:00.000Z"
+        },
+        "kundli": {
+          "birthInstant": "2026-07-01T10:30:00.000Z",
+          "moonLongitude": 271.24211675049514,
+          "dashaStartDate": "2026-07-01",
+          "dashaStartFormatted": "Jul 2026"
+        },
+        "deltaTSeconds": 75.64551065219563,
+        "conventionNotice": "Host-zone remediation only; no ayanamsha, lunar-month, or festival convention was adopted or certified."
+      },
+      "independentTestExit": 0,
+      "independentTestSummary": "8 passed"
+    },
+    {
+      "hostTimeZone": "America/New_York",
+      "probe": {
+        "schema": "cosmictantra-civil-time-remediation-v1",
+        "hostTimeZone": "America/New_York",
+        "location": {
+          "name": "New York",
+          "timezoneId": "America/New_York",
+          "legacyOffset": -4
+        },
+        "civilDate": {
+          "input": "2026-12-18",
+          "date": "2026-12-18",
+          "weekday": 5,
+          "sampledInstant": "2026-12-18T17:00:00.000Z",
+          "sunrise": "07:15 AM"
+        },
+        "absoluteInstantBoundary": {
+          "input": "2026-12-18T02:00:00.000Z",
+          "date": "2026-12-17",
+          "weekday": 4,
+          "formattedDate": "2026-12-17"
+        },
+        "monthly": {
+          "firstDay": "2026-01-01",
+          "eighthDay": "2026-01-08",
+          "eighthWeekday": 4,
+          "days": 31
+        },
+        "conversational": {
+          "tomorrow": {
+            "date": "2026-03-09",
+            "instant": "2026-03-09T16:00:00.000Z"
+          },
+          "yesterday": {
+            "date": "2026-03-07",
+            "instant": "2026-03-07T17:00:00.000Z"
+          }
+        },
+        "birthTimezone": {
+          "timezoneId": "America/New_York",
+          "utcOffsetAtBirth": -4,
+          "offsetProvenance": "IANA_HISTORICAL",
+          "localDateTime": "2026-07-01T06:30",
+          "utcDateTime": "2026-07-01T10:30:00.000Z"
+        },
+        "kundli": {
+          "birthInstant": "2026-07-01T10:30:00.000Z",
+          "moonLongitude": 271.24211675049514,
+          "dashaStartDate": "2026-07-01",
+          "dashaStartFormatted": "Jul 2026"
+        },
+        "deltaTSeconds": 75.64551065219563,
+        "conventionNotice": "Host-zone remediation only; no ayanamsha, lunar-month, or festival convention was adopted or certified."
+      },
+      "independentTestExit": 0,
+      "independentTestSummary": "8 passed"
+    },
+    {
+      "hostTimeZone": "Europe/London",
+      "probe": {
+        "schema": "cosmictantra-civil-time-remediation-v1",
+        "hostTimeZone": "Europe/London",
+        "location": {
+          "name": "New York",
+          "timezoneId": "America/New_York",
+          "legacyOffset": -4
+        },
+        "civilDate": {
+          "input": "2026-12-18",
+          "date": "2026-12-18",
+          "weekday": 5,
+          "sampledInstant": "2026-12-18T17:00:00.000Z",
+          "sunrise": "07:15 AM"
+        },
+        "absoluteInstantBoundary": {
+          "input": "2026-12-18T02:00:00.000Z",
+          "date": "2026-12-17",
+          "weekday": 4,
+          "formattedDate": "2026-12-17"
+        },
+        "monthly": {
+          "firstDay": "2026-01-01",
+          "eighthDay": "2026-01-08",
+          "eighthWeekday": 4,
+          "days": 31
+        },
+        "conversational": {
+          "tomorrow": {
+            "date": "2026-03-09",
+            "instant": "2026-03-09T16:00:00.000Z"
+          },
+          "yesterday": {
+            "date": "2026-03-07",
+            "instant": "2026-03-07T17:00:00.000Z"
+          }
+        },
+        "birthTimezone": {
+          "timezoneId": "America/New_York",
+          "utcOffsetAtBirth": -4,
+          "offsetProvenance": "IANA_HISTORICAL",
+          "localDateTime": "2026-07-01T06:30",
+          "utcDateTime": "2026-07-01T10:30:00.000Z"
+        },
+        "kundli": {
+          "birthInstant": "2026-07-01T10:30:00.000Z",
+          "moonLongitude": 271.24211675049514,
+          "dashaStartDate": "2026-07-01",
+          "dashaStartFormatted": "Jul 2026"
+        },
+        "deltaTSeconds": 75.64551065219563,
+        "conventionNotice": "Host-zone remediation only; no ayanamsha, lunar-month, or festival convention was adopted or certified."
+      },
+      "independentTestExit": 0,
+      "independentTestSummary": "8 passed"
+    },
+    {
+      "hostTimeZone": "Pacific/Honolulu",
+      "probe": {
+        "schema": "cosmictantra-civil-time-remediation-v1",
+        "hostTimeZone": "Pacific/Honolulu",
+        "location": {
+          "name": "New York",
+          "timezoneId": "America/New_York",
+          "legacyOffset": -4
+        },
+        "civilDate": {
+          "input": "2026-12-18",
+          "date": "2026-12-18",
+          "weekday": 5,
+          "sampledInstant": "2026-12-18T17:00:00.000Z",
+          "sunrise": "07:15 AM"
+        },
+        "absoluteInstantBoundary": {
+          "input": "2026-12-18T02:00:00.000Z",
+          "date": "2026-12-17",
+          "weekday": 4,
+          "formattedDate": "2026-12-17"
+        },
+        "monthly": {
+          "firstDay": "2026-01-01",
+          "eighthDay": "2026-01-08",
+          "eighthWeekday": 4,
+          "days": 31
+        },
+        "conversational": {
+          "tomorrow": {
+            "date": "2026-03-09",
+            "instant": "2026-03-09T16:00:00.000Z"
+          },
+          "yesterday": {
+            "date": "2026-03-07",
+            "instant": "2026-03-07T17:00:00.000Z"
+          }
+        },
+        "birthTimezone": {
+          "timezoneId": "America/New_York",
+          "utcOffsetAtBirth": -4,
+          "offsetProvenance": "IANA_HISTORICAL",
+          "localDateTime": "2026-07-01T06:30",
+          "utcDateTime": "2026-07-01T10:30:00.000Z"
+        },
+        "kundli": {
+          "birthInstant": "2026-07-01T10:30:00.000Z",
+          "moonLongitude": 271.24211675049514,
+          "dashaStartDate": "2026-07-01",
+          "dashaStartFormatted": "Jul 2026"
+        },
+        "deltaTSeconds": 75.64551065219563,
+        "conventionNotice": "Host-zone remediation only; no ayanamsha, lunar-month, or festival convention was adopted or certified."
+      },
+      "independentTestExit": 0,
+      "independentTestSummary": "8 passed"
+    }
+  ],
+  "invariant": "All runs have identical civil dates, weekdays, sampled instants, conversational dates, birth UTC conversions, Kundli instants, and dasha labels.",
+  "allSemanticOutputsIdentical": true,
+  "finalValidation": {
+    "focusedSpecs": {
+      "files": 7,
+      "passed": 50,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "finalHostZoneRun": {
+      "zones": [
+        "UTC",
+        "Asia/Kolkata",
+        "America/New_York",
+        "Europe/London",
+        "Pacific/Honolulu"
+      ],
+      "testsPerZone": 8,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "coreSuite": {
+      "passed": 62,
+      "blockedByMissingChromium": 12,
+      "nonBrowserFailures": 0,
+      "exitCode": 1,
+      "note": "The 12 remaining tests could not launch because the Playwright Chromium executable is not installed."
+    },
+    "typecheck": {
+      "exitCode": 0
+    },
+    "productionBuild": {
+      "exitCode": 0
+    },
+    "panchangReferenceFixture": {
+      "status": "PASS",
+      "failures": 0
+    },
+    "previewSmoke": {
+      "path": "qualification/evidence/preview-smoke.json",
+      "exitCode": 0
+    }
+  }
+}

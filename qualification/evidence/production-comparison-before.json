@@ -1,0 +1,138 @@
+{
+  "mode": "production-comparison",
+  "fixture": "/home/user/cosmictantra-v3/qualification/fixtures/panchang-swiss-reference-2026-12-18.json",
+  "instant": "2026-12-18T05:44:00.000Z",
+  "findings": [
+    {
+      "id": "masa",
+      "severity": "blocking",
+      "actual": "Pausha",
+      "expected": "Margashirsha",
+      "note": "Solar-sign month shortcut is not the lunar month."
+    },
+    {
+      "id": "monthly_masa",
+      "severity": "blocking",
+      "actual": "Pausha",
+      "expected": "Margashirsha",
+      "note": "Homepage/monthly path uses the same shortcut."
+    },
+    {
+      "id": "monthly_nakshatra",
+      "severity": "blocking",
+      "actual": "Revati",
+      "expected": "Uttara Bhadrapada",
+      "note": "Noon sampling and approximate ephemeris diverge from the civil-day limbs."
+    },
+    {
+      "id": "monthly_yoga",
+      "severity": "blocking",
+      "actual": "Variyana",
+      "expected": "Vyatipata",
+      "note": "Monthly yoga sample is not the sunrise-based day view."
+    },
+    {
+      "id": "monthly_karana",
+      "severity": "blocking",
+      "actual": "Kaulava",
+      "expected": "Balava",
+      "note": "Monthly karana sample is not the civil-day limb view."
+    },
+    {
+      "id": "monthly_tithi_end",
+      "severity": "blocking",
+      "actual": "10:00 PM",
+      "expected": "2026-12-18T23:14:42.509+05:30",
+      "note": "Monthly end time is not the independent civil-day transition root."
+    },
+    {
+      "id": "monthly_solar_times",
+      "severity": "blocking",
+      "actual": {
+        "sunrise": "05:47 AM",
+        "sunset": "06:12 PM"
+      },
+      "expected": {
+        "almanac": [
+          {
+            "event": "rise",
+            "convention": "ALMANAC_UPPER_LIMB_WITH_REFRACTION",
+            "search_start_utc": "2026-12-17T18:30:00.000Z",
+            "utc": "2026-12-18T00:50:19.730Z",
+            "ist": "2026-12-18T06:20:19.730+05:30",
+            "julian_day_ut": 2461392.5349505837,
+            "swiss_return_code": 0
+          },
+          {
+            "event": "set",
+            "convention": "ALMANAC_UPPER_LIMB_WITH_REFRACTION",
+            "search_start_utc": "2026-12-17T18:30:00.000Z",
+            "utc": "2026-12-18T11:31:07.873Z",
+            "ist": "2026-12-18T17:01:07.873+05:30",
+            "julian_day_ut": 2461392.9799522352,
+            "swiss_return_code": 0
+          },
+          {
+            "event": "transit",
+            "convention": "ALMANAC_UPPER_LIMB_WITH_REFRACTION",
+            "search_start_utc": "2026-12-17T18:30:00.000Z",
+            "utc": "2026-12-18T06:10:44.608Z",
+            "ist": "2026-12-18T11:40:44.608+05:30",
+            "julian_day_ut": 2461392.757460745,
+            "swiss_return_code": 0
+          }
+        ],
+        "hindu": [
+          {
+            "event": "rise",
+            "convention": "HINDU_CENTER_NO_REFRACTION_GEOCENTRIC",
+            "search_start_utc": "2026-12-17T18:30:00.000Z",
+            "utc": "2026-12-18T00:54:35.774Z",
+            "ist": "2026-12-18T06:24:35.774+05:30",
+            "julian_day_ut": 2461392.5379140535,
+            "swiss_return_code": 0
+          },
+          {
+            "event": "set",
+            "convention": "HINDU_CENTER_NO_REFRACTION_GEOCENTRIC",
+            "search_start_utc": "2026-12-17T18:30:00.000Z",
+            "utc": "2026-12-18T11:26:51.815Z",
+            "ist": "2026-12-18T16:56:51.815+05:30",
+            "julian_day_ut": 2461392.9769886015,
+            "swiss_return_code": 0
+          }
+        ]
+      },
+      "note": "The monthly coordinate-only sunrise/sunset model matches neither declared solar convention."
+    },
+    {
+      "id": "instant_sunrise_absolute",
+      "severity": "blocking",
+      "actual": "2026-12-18T06:21:00.000Z",
+      "expected": "2026-12-18T00:50:19.730Z",
+      "note": "The instant engine constructs a host-local wall time and then treats its absolute Date differently by host zone."
+    },
+    {
+      "id": "delta_t",
+      "severity": "blocking",
+      "actual": 6535772.120349702,
+      "expected": 69.29942009126181,
+      "note": "Astronomy Engine Delta-T is seconds; the adapter multiplies it by 86400."
+    },
+    {
+      "id": "solar_noon",
+      "severity": "blocking",
+      "actual": "2026-12-18T05:44:00.000Z",
+      "expected": "a computed meridian transit",
+      "note": "HourAngle is not a transit event search; the input instant was returned as noon."
+    },
+    {
+      "id": "solar_rise_anchor",
+      "severity": "blocking",
+      "actual": "2026-12-19T00:51:06.562Z",
+      "expected": "2026-12-18T00:50:19.730Z",
+      "note": "SearchRiseSet starts at the supplied instant and returns the next rising, not necessarily the civil-day rising."
+    }
+  ],
+  "note": "This is an audit result, not a certification. A non-zero exit is expected while the documented defects remain."
+}

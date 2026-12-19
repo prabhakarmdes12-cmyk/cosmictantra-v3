@@ -22,6 +22,7 @@ interface PartnerBirth {
   latitude: number;
   longitude: number;
   timezone: number;
+  timezoneId?: string;
 }
 
 const PDF_MODES = [
@@ -45,6 +46,7 @@ export default function MilanPage() {
     latitude: 26.8467,
     longitude: 80.9462,
     timezone: 5.5,
+    timezoneId: 'Asia/Kolkata',
   });
 
   const [groom, setGroom] = useState<PartnerBirth>({
@@ -55,6 +57,7 @@ export default function MilanPage() {
     latitude: 18.5204,
     longitude: 73.8567,
     timezone: 5.5,
+    timezoneId: 'Asia/Kolkata',
   });
 
   const [pdfMode, setPdfMode] = useState('CLIENT');
@@ -75,6 +78,7 @@ export default function MilanPage() {
         latitude: stored.latitude,
         longitude: stored.longitude,
         timezone: stored.timezone,
+        timezoneId: stored.timezoneId,
       });
     }
   }, []);
@@ -151,6 +155,7 @@ export default function MilanPage() {
       latitude: city.lat,
       longitude: city.lng,
       timezone: city.tz ?? 5.5,
+      timezoneId: city.timezoneId,
     }));
   };
 

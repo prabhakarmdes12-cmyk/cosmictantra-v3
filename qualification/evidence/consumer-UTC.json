@@ -1,0 +1,644 @@
+{
+  "probe": "consumer-calendar-location-audit",
+  "hostTZ": "UTC",
+  "localNoon": {
+    "iso": "2026-12-18T12:00:00.000Z",
+    "string": "Fri Dec 18 2026 12:00:00 GMT+0000 (Coordinated Universal Time)"
+  },
+  "month": {
+    "year": 2026,
+    "month": 11,
+    "daysInMonth": 31,
+    "firstDayOfWeek": 2,
+    "day18": {
+      "dayNumber": 18,
+      "dateString": "2026-12-18",
+      "dayOfWeek": 5,
+      "dayName": "Friday",
+      "dayNameHi": "शुक्रवार",
+      "varaPlanet": "Venus (Shukra)",
+      "varaColor": "Pastel / Silk White",
+      "lunarMonth": "Pausha",
+      "lunarMonthHi": "पौष",
+      "isSunday": false,
+      "tithiEndTime": "10:00 PM",
+      "tithiEndFormattedHi": "रा. १०:०० तक",
+      "nakshatraEndTime": "02:31 PM",
+      "nakshatraEndFormattedHi": "दि. ०२:३१ तक",
+      "chandraRasi": {
+        "index": 11,
+        "name": "Pisces",
+        "nameHi": "मीन",
+        "symbol": "♓"
+      },
+      "shubhYogas": [
+        {
+          "type": "AMRIT_SIDDHI",
+          "name": "Amrit Siddhi Yoga",
+          "nameHi": "अमृतसिद्धि योग",
+          "descriptionHi": "अमृततुल्य कार्यसिद्धि योग — अनुबंध, यात्रा व प्रतिष्ठा हेतु प्रशस्त।"
+        },
+        {
+          "type": "SARVARTHA_SIDDHI",
+          "name": "Sarvartha Siddhi Yoga",
+          "nameHi": "सर्वार्थसिद्धि योग",
+          "descriptionHi": "समस्त मनोरथ सिद्ध करने वाला शास्त्रीय योग — शुभ संकल्पों की निर्विघ्न सिद्धि।"
+        }
+      ],
+      "isPanchak": true,
+      "panchakNameHi": "पंचक",
+      "isBhadra": false,
+      "tithi": {
+        "index": 9,
+        "name": "Navami",
+        "nameHi": "नवमी",
+        "paksha": "Shukla Paksha",
+        "meaning": "Completion & Righteousness (Rama)",
+        "isPurnima": false,
+        "isAmavasya": false,
+        "endTime": "10:00 PM",
+        "endFormattedHi": "रा. १०:०० तक"
+      },
+      "nakshatra": {
+        "index": 26,
+        "name": "Revati",
+        "nameHi": "रेवती",
+        "pada": 1,
+        "lord": "Mercury",
+        "deity": "Pushan",
+        "symbol": "Pair of Fish",
+        "endTime": "02:31 PM",
+        "endFormattedHi": "दि. ०२:३१ तक"
+      },
+      "yoga": {
+        "index": 17,
+        "name": "Variyana",
+        "nameHi": "वरीयान्",
+        "quality": "Auspicious",
+        "qualityHi": "शुभ"
+      },
+      "karana": {
+        "name": "Kaulava",
+        "nameHi": "कौलव",
+        "type": "Movable",
+        "typeHi": "चर"
+      },
+      "timings": {
+        "sunrise": "05:47 AM",
+        "sunset": "06:12 PM",
+        "moonrise": "06:11 PM",
+        "moonset": "06:36 AM",
+        "rahuKaal": {
+          "start": "08:53 AM",
+          "end": "10:26 AM"
+        },
+        "yamaganda": {
+          "start": "01:33 PM",
+          "end": "03:06 PM"
+        },
+        "gulikaKaal": {
+          "start": "07:20 AM",
+          "end": "08:53 AM"
+        },
+        "abhijitMuhurat": {
+          "start": "11:36 AM",
+          "end": "12:23 PM"
+        },
+        "brahmaMuhurat": {
+          "start": "04:11 AM",
+          "end": "04:59 AM"
+        },
+        "amritKaal": {
+          "start": "08:17 AM",
+          "end": "09:53 AM"
+        },
+        "vijayMuhurat": {
+          "start": "01:12 PM",
+          "end": "02:00 PM"
+        }
+      },
+      "moonPhase": {
+        "fraction": 0.29343860268443994,
+        "phaseName": "Waxing Gibbous",
+        "icon": "🌔"
+      },
+      "festivals": []
+    }
+  },
+  "scholar": {
+    "input": "2026-12-18T12:00:00.000Z",
+    "bundleDate": "2026-12-18",
+    "bundleWeekday": 5,
+    "tithiWindows": [
+      {
+        "name": "Navami",
+        "nameHi": "नवमी",
+        "pakshaHi": "शुक्ल पक्ष",
+        "startLabel": "पिछले दिन",
+        "endLabel": "05:45 PM"
+      }
+    ],
+    "nakshatraWindows": [
+      {
+        "name": "Uttara Bhadrapada",
+        "nameHi": "उत्तराभाद्रपद",
+        "pakshaHi": "",
+        "startLabel": "पिछले दिन",
+        "endLabel": "10:40 AM"
+      },
+      {
+        "name": "Revati",
+        "nameHi": "रेवती",
+        "pakshaHi": "",
+        "startLabel": "10:40 AM",
+        "endLabel": "11:45 PM"
+      }
+    ],
+    "choghadiya": [
+      {
+        "name": "Rahu",
+        "start": "06:21 AM",
+        "end": "07:41 AM"
+      },
+      {
+        "name": "Yamagand",
+        "start": "07:41 AM",
+        "end": "09:01 AM"
+      },
+      {
+        "name": "Shubh",
+        "start": "09:01 AM",
+        "end": "10:21 AM"
+      },
+      {
+        "name": "Gulik",
+        "start": "10:21 AM",
+        "end": "11:41 AM"
+      },
+      {
+        "name": "Rahu",
+        "start": "11:41 AM",
+        "end": "01:01 PM"
+      },
+      {
+        "name": "Yamagand",
+        "start": "01:01 PM",
+        "end": "02:21 PM"
+      },
+      {
+        "name": "Shubh",
+        "start": "02:21 PM",
+        "end": "03:41 PM"
+      },
+      {
+        "name": "Gulik",
+        "start": "03:41 PM",
+        "end": "05:01 PM"
+      }
+    ],
+    "hora": [
+      {
+        "planet": "Venus (Shukra)",
+        "planetHi": "शुक्र",
+        "start": "06:21 AM",
+        "end": "07:14 AM"
+      },
+      {
+        "planet": "Saturn (Shani)",
+        "planetHi": "शनि",
+        "start": "07:14 AM",
+        "end": "08:07 AM"
+      }
+    ],
+    "ayanamsha": {
+      "value": 24.2297,
+      "dms": "24°13'47\"",
+      "system": "Chitra Paksha (Lahiri Standard)"
+    }
+  },
+  "festivals": [],
+  "upcomingFourMonths": [
+    {
+      "dateString": "2027-01-15",
+      "names": [
+        "Makar Sankranti"
+      ],
+      "daysAway": 28
+    },
+    {
+      "dateString": "2027-02-11",
+      "names": [
+        "Vasant Panchami / Saraswati Puja"
+      ],
+      "daysAway": 55
+    },
+    {
+      "dateString": "2027-03-06",
+      "names": [
+        "Maha Shivaratri"
+      ],
+      "daysAway": 78
+    },
+    {
+      "dateString": "2027-03-21",
+      "names": [
+        "Holika Dahan / Holi"
+      ],
+      "daysAway": 93
+    }
+  ],
+  "monthFestivalDays": [
+    {
+      "dateString": "2026-12-04",
+      "festivals": [
+        "Krishna Ekadashi Vrat"
+      ]
+    },
+    {
+      "dateString": "2026-12-06",
+      "festivals": [
+        "Pradosha Vrat"
+      ]
+    },
+    {
+      "dateString": "2026-12-08",
+      "festivals": [
+        "Amavasya / Pitru Tarpana"
+      ]
+    },
+    {
+      "dateString": "2026-12-12",
+      "festivals": [
+        "Vinayaka Chaturthi"
+      ]
+    },
+    {
+      "dateString": "2026-12-20",
+      "festivals": [
+        "Shukla Ekadashi Vrat"
+      ]
+    },
+    {
+      "dateString": "2026-12-21",
+      "festivals": [
+        "Pradosha Vrat"
+      ]
+    },
+    {
+      "dateString": "2026-12-23",
+      "festivals": [
+        "Purnima Vrat / Satyanarayan Puja"
+      ]
+    },
+    {
+      "dateString": "2026-12-27",
+      "festivals": [
+        "Sankashti Chaturthi"
+      ]
+    }
+  ],
+  "calendar": [
+    {
+      "systemId": "drik",
+      "eraYearLabel": "संवत् 2083",
+      "monthName": "पौष",
+      "day": 9,
+      "summaryHi": "दृक् वैदिक (Lahiri) • विक्रम संवत् 2083 • पौष मास • शुक्ल नवमी",
+      "compactHi": "पौष • शुक्ल नवमी"
+    },
+    {
+      "systemId": "surya_siddhanta",
+      "eraYearLabel": "संवत् 2083",
+      "monthName": "पौष",
+      "day": 9,
+      "summaryHi": "सूर्य सिद्धान्त • पौष मास • शुक्ल नवमी • रेवती नक्षत्र",
+      "compactHi": "शुक्ल नवमी • रेवती"
+    },
+    {
+      "systemId": "bikram_sambat",
+      "eraYearLabel": "विक्रम संवत् 2082",
+      "monthName": "पौष",
+      "day": 9,
+      "summaryHi": "बिक्रम संवत् 2082 • पौष मास • शुक्ल नवमी",
+      "compactHi": "BS 2082 • पौष"
+    },
+    {
+      "systemId": "saka_samvat",
+      "eraYearLabel": "शक 1947",
+      "monthName": "मार्गशीर्ष",
+      "day": 27,
+      "summaryHi": "राष्ट्रीय शक संवत् 1947 • मार्गशीर्ष मास • 27 दिन",
+      "compactHi": "शक 1947 • मार्गशीर्ष 27"
+    },
+    {
+      "systemId": "tamil_solar",
+      "eraYearLabel": "2026 CE",
+      "monthName": "Panguni (पंगुनी)",
+      "day": 27,
+      "summaryHi": "தமிழ் சோலார் • Panguni (पंगुनी) • 27 நாளம் • 2026 CE",
+      "compactHi": "Panguni 27"
+    },
+    {
+      "systemId": "bengali_san",
+      "eraYearLabel": "বাংলা 1434",
+      "monthName": "Agrahayan (अगहन)",
+      "day": 17,
+      "summaryHi": "বাংলা 1434 • Agrahayan (अगहन) • 17 বার",
+      "compactHi": "Agrahayan 17 • 1434"
+    },
+    {
+      "systemId": "malayalam",
+      "eraYearLabel": "Kollam 1202",
+      "monthName": "Tulam (तुलम)",
+      "day": 27,
+      "summaryHi": "കൊല്ലവർഷം 1202 • Tulam (तुलम) • 27 തിയതി",
+      "compactHi": "Tulam 27 • KV 1202"
+    },
+    {
+      "systemId": "hijri",
+      "eraYearLabel": "1448 AH",
+      "monthName": "शव्वाल",
+      "day": 10,
+      "summaryHi": "हिजरी 1448 AH • शव्वाल • 10 (कक्षा-दर्शन आधारित)",
+      "compactHi": "शव्वाल 10 • 1448 AH"
+    },
+    {
+      "systemId": "gregorian",
+      "eraYearLabel": "2026 AD",
+      "monthName": "दिसंबर",
+      "day": 18,
+      "summaryHi": "ग्रेगोरियन • 18 दिसंबर 2026 AD",
+      "compactHi": "18 दिसंबर 2026"
+    }
+  ],
+  "locations": [
+    {
+      "name": "London",
+      "tableOffset": 1,
+      "resolution": {
+        "timezoneId": null,
+        "numericOffset": 1,
+        "offsetProvenance": "ESTIMATED"
+      },
+      "winter": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": 1,
+        "utc": "2026-01-15T11:00:00.000Z",
+        "provenance": "ESTIMATED"
+      },
+      "summer": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": 1,
+        "utc": "2026-07-15T11:00:00.000Z",
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "name": "New York",
+      "tableOffset": -4,
+      "resolution": {
+        "timezoneId": null,
+        "numericOffset": -4,
+        "offsetProvenance": "ESTIMATED"
+      },
+      "winter": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": -4,
+        "utc": "2026-01-15T16:00:00.000Z",
+        "provenance": "ESTIMATED"
+      },
+      "summer": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": -4,
+        "utc": "2026-07-15T16:00:00.000Z",
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "name": "San Francisco",
+      "tableOffset": -7,
+      "resolution": {
+        "timezoneId": null,
+        "numericOffset": -7,
+        "offsetProvenance": "ESTIMATED"
+      },
+      "winter": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": -7,
+        "utc": "2026-01-15T19:00:00.000Z",
+        "provenance": "ESTIMATED"
+      },
+      "summer": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": -7,
+        "utc": "2026-07-15T19:00:00.000Z",
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "name": "Dubai",
+      "tableOffset": 4,
+      "resolution": {
+        "timezoneId": null,
+        "numericOffset": 4,
+        "offsetProvenance": "ESTIMATED"
+      },
+      "winter": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": 4,
+        "utc": "2026-01-15T08:00:00.000Z",
+        "provenance": "ESTIMATED"
+      },
+      "summer": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": 4,
+        "utc": "2026-07-15T08:00:00.000Z",
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "name": "Singapore",
+      "tableOffset": 8,
+      "resolution": {
+        "timezoneId": null,
+        "numericOffset": 8,
+        "offsetProvenance": "ESTIMATED"
+      },
+      "winter": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": 8,
+        "utc": "2026-01-15T04:00:00.000Z",
+        "provenance": "ESTIMATED"
+      },
+      "summer": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": 8,
+        "utc": "2026-07-15T04:00:00.000Z",
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "name": "Toronto",
+      "tableOffset": -4,
+      "resolution": {
+        "timezoneId": null,
+        "numericOffset": -4,
+        "offsetProvenance": "ESTIMATED"
+      },
+      "winter": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": -4,
+        "utc": "2026-01-15T16:00:00.000Z",
+        "provenance": "ESTIMATED"
+      },
+      "summer": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": -4,
+        "utc": "2026-07-15T16:00:00.000Z",
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "name": "Sydney",
+      "tableOffset": 10,
+      "resolution": {
+        "timezoneId": null,
+        "numericOffset": 10,
+        "offsetProvenance": "ESTIMATED"
+      },
+      "winter": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": 10,
+        "utc": "2026-01-15T02:00:00.000Z",
+        "provenance": "ESTIMATED"
+      },
+      "summer": {
+        "timezoneId": "LEGACY_NUMERIC_OFFSET",
+        "offset": 10,
+        "utc": "2026-07-15T02:00:00.000Z",
+        "provenance": "ESTIMATED"
+      }
+    }
+  ],
+  "historicalOffsets": [
+    {
+      "timezoneId": "America/New_York",
+      "localDateTime": "2026-03-08T06:30:00",
+      "result": -5
+    },
+    {
+      "timezoneId": "America/New_York",
+      "localDateTime": "2026-11-01T01:30:00",
+      "result": -4
+    },
+    {
+      "timezoneId": "Europe/London",
+      "localDateTime": "2026-03-29T01:30:00",
+      "result": 1
+    },
+    {
+      "timezoneId": "Europe/London",
+      "localDateTime": "2026-10-25T01:30:00",
+      "result": 0
+    }
+  ],
+  "dst": [
+    {
+      "timezoneId": "America/New_York",
+      "utc": "2026-07-01T16:00:00Z",
+      "offset": -4,
+      "result": {
+        "status": "YES",
+        "offsetAtBirthHours": -4,
+        "standardOffsetHours": -5,
+        "method": "DST_IANA_TRANSITION_V2",
+        "transitionsInYear": 2,
+        "note": "IANA data shows America/New_York running UTC-5 outside the seasonal period and UTC-4 within it; the birth instant falls inside that advanced period, so daylight saving was in effect."
+      }
+    },
+    {
+      "timezoneId": "America/New_York",
+      "utc": "2026-01-01T17:00:00Z",
+      "offset": -5,
+      "result": {
+        "status": "NO",
+        "offsetAtBirthHours": -5,
+        "standardOffsetHours": -5,
+        "method": "DST_IANA_TRANSITION_V2",
+        "transitionsInYear": 2,
+        "note": "IANA data shows America/New_York running UTC-5 outside the seasonal period and UTC-4 within it; the birth instant falls outside that period, so daylight saving was not in effect."
+      }
+    },
+    {
+      "timezoneId": "Europe/London",
+      "utc": "2026-07-01T11:00:00Z",
+      "offset": 1,
+      "result": {
+        "status": "YES",
+        "offsetAtBirthHours": 1,
+        "standardOffsetHours": 0,
+        "method": "DST_IANA_TRANSITION_V2",
+        "transitionsInYear": 2,
+        "note": "IANA data shows Europe/London running UTC+0 outside the seasonal period and UTC+1 within it; the birth instant falls inside that advanced period, so daylight saving was in effect."
+      }
+    },
+    {
+      "timezoneId": "Europe/London",
+      "utc": "2026-01-01T12:00:00Z",
+      "offset": 0,
+      "result": {
+        "status": "NO",
+        "offsetAtBirthHours": 0,
+        "standardOffsetHours": 0,
+        "method": "DST_IANA_TRANSITION_V2",
+        "transitionsInYear": 2,
+        "note": "IANA data shows Europe/London running UTC+0 outside the seasonal period and UTC+1 within it; the birth instant falls outside that period, so daylight saving was not in effect."
+      }
+    },
+    {
+      "timezoneId": "Australia/Sydney",
+      "utc": "2026-01-01T01:00:00Z",
+      "offset": 11,
+      "result": {
+        "status": "YES",
+        "offsetAtBirthHours": 11,
+        "standardOffsetHours": 10,
+        "method": "DST_IANA_TRANSITION_V2",
+        "transitionsInYear": 2,
+        "note": "IANA data shows Australia/Sydney running UTC+10 outside the seasonal period and UTC+11 within it; the birth instant falls inside that advanced period, so daylight saving was in effect."
+      }
+    },
+    {
+      "timezoneId": "Australia/Sydney",
+      "utc": "2026-07-01T02:00:00Z",
+      "offset": 10,
+      "result": {
+        "status": "NO",
+        "offsetAtBirthHours": 10,
+        "standardOffsetHours": 10,
+        "method": "DST_IANA_TRANSITION_V2",
+        "transitionsInYear": 2,
+        "note": "IANA data shows Australia/Sydney running UTC+10 outside the seasonal period and UTC+11 within it; the birth instant falls outside that period, so daylight saving was not in effect."
+      }
+    }
+  ],
+  "hardcodedMuhuratTool": {
+    "type": "विवाह व मांगलिक शुभ मुहूर्त",
+    "windows": [
+      {
+        "date": "२७ नवम्बर २०२६",
+        "tithi": "मार्गशीर्ष शुक्ल द्वितीया",
+        "nakshatra": "रोहिणी",
+        "auspiciousTime": "सायं ०६:२० – रात्रि १०:४५",
+        "rating": "⭐⭐⭐⭐⭐ सर्वोत्तम"
+      },
+      {
+        "date": "०२ दिसम्बर २०२६",
+        "tithi": "मार्गशीर्ष शुक्ल सप्तमी",
+        "nakshatra": "उत्तराफाल्गुनी",
+        "auspiciousTime": "रात्रि ०८:१५ – १२:३०",
+        "rating": "⭐⭐⭐⭐ अति शुभ"
+      }
+    ]
+  }
+}

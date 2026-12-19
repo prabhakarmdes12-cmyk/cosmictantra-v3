@@ -1,5 +1,11 @@
 import { calculateCelestialEphemeris } from './jyotish/celestialEngine';
 import { getLahiriAyanamsha } from './jyotish/ayanamsha';
+import {
+  civilHourToUtc,
+  formatCivilDate,
+  getCivilDateParts,
+  getCivilTimeZoneOffsetHours,
+} from './time/civilTime';
 /**
  * PROTECTED DOMAIN LOGIC: Panchang Deterministic Astronomical Engine
  * Calculates Tithi, Nakshatra, Yoga, Karana, Sunrise, Sunset, Rahu Kaal,
@@ -108,18 +114,19 @@ function getMoonLongitude(jd) {
 }
 
 // Solar declination & Equation of Time for accurate Sunrise/Sunset
-function getSunTimes(date, lat, lng, tz) {
-  const startOfDay = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-  const dayOfYear = Math.floor((date - new Date(date.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+function getSunTimes(date, lat, lng, zone) {
+  const local = getCivilDateParts(date, zone);
+  const localYearStart = Date.UTC(local.year, 0, 0);
+  const localDate = Date.UTC(local.year, local.month - 1, local.day);
+  const dayOfYear = Math.floor((localDate - localYearStart) / (1000 * 60 * 60 * 24));
+  const localNoon = civilHourToUtc(local.year, local.month - 1, local.day, 12, zone);
+  const offsetHours = getCivilTimeZoneOffsetHours(localNoon, zone);
   
-  // Declination (approx)
+  // Declination (approx; the astronomical model is intentionally unchanged)
   const declination = -23.44 * Math.cos((360 / 365) * (dayOfYear + 10) * (Math.PI / 180));
   const latRad = lat * (Math.PI / 180);
   const decRad = declination * (Math.PI / 180);
-  
-  // Zenith angle for sunrise/sunset (90.83 degrees for atmospheric refraction + sun disc)
   const zenith = 90.833 * (Math.PI / 180);
-  
   const cosH = (Math.cos(zenith) - Math.sin(latRad) * Math.sin(decRad)) / (Math.cos(latRad) * Math.cos(decRad));
   
   let hourAngle = 90;
@@ -130,19 +137,13 @@ function getSunTimes(date, lat, lng, tz) {
   // Equation of time in minutes
   const b = (360 / 365) * (dayOfYear - 81) * (Math.PI / 180);
   const eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
-  
-  // Solar noon in hours (UTC + tz)
-  const solarNoon = (720 - 4 * lng - eot + tz * 60) / 60;
-  
+  const solarNoon = (720 - 4 * lng - eot + offsetHours * 60) / 60;
   const riseHours = solarNoon - (hourAngle * 4 / 60);
   const setHours = solarNoon + (hourAngle * 4 / 60);
   
-  const sunrise = new Date(date);
-  sunrise.setHours(Math.floor(riseHours), Math.floor((riseHours % 1) * 60), 0, 0);
-  
-  const sunset = new Date(date);
-  sunset.setHours(Math.floor(setHours), Math.floor((setHours % 1) * 60), 0, 0);
-  
+  // Convert wall-clock hours in the location's zone, never in the host zone.
+  const sunrise = civilHourToUtc(local.year, local.month - 1, local.day, riseHours, zone);
+  const sunset = civilHourToUtc(local.year, local.month - 1, local.day, setHours, zone);
   return { sunrise, sunset, solarNoonHours: solarNoon };
 }
 
@@ -157,6 +158,12 @@ const RAHU_FACTORS = [
   { rahu: 3, yama: 6, gulika: 1 }, // Sat
 ];
 
+/**
+ * @param {Date} [date]
+ * @param {{lat?: number, lng?: number, lon?: number, tz?: number, timezoneId?: string, timeZone?: string, name?: string} | number} [cityOrLat]
+ * @param {number} [maybeLng]
+ * @param {number} [maybeTz]
+ */
 export function calculatePanchang(date = new Date(), cityOrLat = { lat: 23.7957, lng: 86.4304, tz: 5.5, name: 'Dhanbad' }, maybeLng, maybeTz) {
   let city;
   if (typeof cityOrLat === 'number') {
@@ -171,11 +178,14 @@ export function calculatePanchang(date = new Date(), cityOrLat = { lat: 23.7957,
       lat: cityOrLat.lat ?? 23.7957,
       lng: cityOrLat.lng ?? cityOrLat.lon ?? 86.4304,
       tz: cityOrLat.tz ?? 5.5,
+      timezoneId: cityOrLat.timezoneId ?? cityOrLat.timeZone,
       name: cityOrLat.name ?? 'Location'
     };
   } else {
     city = { lat: 23.7957, lng: 86.4304, tz: 5.5, name: 'Dhanbad' };
   }
+  const zone = city.timezoneId ?? city.tz;
+
   // High-Precision Ephemeris Subsystem
   const ephem = calculateCelestialEphemeris({
     dateUtc: date,
@@ -240,15 +250,16 @@ export function calculatePanchang(date = new Date(), cityOrLat = { lat: 23.7957,
   const ayanaHi = isUttarayana ? 'उत्तरायण' : 'दक्षिणायन';
   const ayanaSk = isUttarayana ? 'उत्तरायणे' : 'दक्षिणायने';
 
-  const calYear = date.getFullYear();
+  const localDateParts = getCivilDateParts(date, zone);
+  const calYear = localDateParts.year;
   const vikramSamvat = calYear + 57;
   const shakaSamvat = calYear - 78;
   
   // 5. Sun times & planetary windows
-  const { sunrise, sunset, solarNoonHours } = getSunTimes(date, city.lat, city.lng, city.tz);
+  const { sunrise, sunset, solarNoonHours } = getSunTimes(date, city.lat, city.lng, zone);
   const dayDurationMs = sunset.getTime() - sunrise.getTime();
   const segmentDurationMs = dayDurationMs / 8;
-  const weekday = date.getDay(); // 0 is Sunday
+  const weekday = localDateParts.weekday; // 0 is Sunday
   
   const factors = RAHU_FACTORS[weekday];
   
@@ -280,7 +291,10 @@ export function calculatePanchang(date = new Date(), cityOrLat = { lat: 23.7957,
 
   // Format time helpers
   const formatTime = (d) => {
-    return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+    const local = getCivilDateParts(d, zone);
+    const hour12 = local.hour % 12 === 0 ? 12 : local.hour % 12;
+    const suffix = local.hour >= 12 ? 'PM' : 'AM';
+    return `${String(hour12).padStart(2, '0')}:${String(local.minute).padStart(2, '0')} ${suffix}`;
   };
   
   // Active Vedic Period determination
@@ -319,7 +333,7 @@ export function calculatePanchang(date = new Date(), cityOrLat = { lat: 23.7957,
   }
 
   return {
-    date: date.toISOString().split('T')[0],
+    date: formatCivilDate(date, zone),
     city: city.name,
     state: city.state,
     country: city.country,

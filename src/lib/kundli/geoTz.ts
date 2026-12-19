@@ -11,8 +11,9 @@
 import { KundliError } from './errors';
 import { KUNDLI_PIPELINE_CONFIG } from './config';
 import type { BirthCoordinates, RawBirthInput, ResolvedTimezone, NormalizedBirthProfile } from './types';
-import { CITIES, type CityCoordinate } from '../cities';
+import { CITIES, searchCities, type CityCoordinate } from '../cities';
 import { validateResolvedTimezone } from './validation';
+import { civilDateTimeToUtc, getCivilTimeZoneOffsetHours, CivilTimeError } from '../time/civilTime';
 
 export interface PlaceResolution {
   locationName: string;
@@ -23,13 +24,14 @@ export interface PlaceResolution {
 export function lookupCity(name: string): CityCoordinate | null {
   const q = name.trim().toLowerCase();
   if (!q) return null;
-  const exact = CITIES.find((c) => c.name.toLowerCase() === q);
+  const exact = CITIES.find((c) => c.id.toLowerCase() === q || c.name.toLowerCase() === q);
   if (exact) return exact;
-  const prefix = CITIES.find(
-    (c) => c.name.toLowerCase().startsWith(q) || q.startsWith(c.name.toLowerCase()),
-  );
+  const prefix = CITIES.find((c) => {
+    const name = c.name.toLowerCase();
+    return name.startsWith(q) || q.startsWith(`${name},`) || q.startsWith(`${name} `);
+  });
   if (prefix) return prefix;
-  return CITIES.find((c) => c.name.toLowerCase().includes(q) || q.includes(c.name.toLowerCase())) ?? null;
+  return searchCities(name)[0] ?? null;
 }
 
 /**
@@ -66,16 +68,14 @@ export function offsetFromGmtString(gmt: string): number {
  * to an ISO-8601 UTC instant. Throws KUNDLI_TIMEZONE_INVALID on garbage.
  */
 export function localToUtcIso(localDateTime: string, offsetHours: number): string {
-  const withSeconds = /:\d{2}:\d{2}$/.test(localDateTime) ? localDateTime : `${localDateTime}:00`;
-  const sign = offsetHours >= 0 ? '+' : '-';
-  const abs = Math.abs(offsetHours);
-  const hh = String(Math.floor(abs)).padStart(2, '0');
-  const mm = String(Math.round((abs % 1) * 60)).padStart(2, '0');
-  const dt = new Date(`${withSeconds}${sign}${hh}:${mm}`);
-  if (Number.isNaN(dt.getTime())) {
-    throw new KundliError('KUNDLI_TIMEZONE_INVALID', 'cannot convert local time to UTC', { localDateTime });
+  try {
+    return civilDateTimeToUtc(localDateTime, offsetHours).toISOString();
+  } catch (error) {
+    if (error instanceof CivilTimeError) {
+      throw new KundliError('KUNDLI_TIMEZONE_INVALID', error.message, { localDateTime, offsetHours, cause: error.code });
+    }
+    throw error;
   }
-  return dt.toISOString();
 }
 
 export interface TimezoneResolution {
@@ -103,11 +103,14 @@ export function resolveTimezoneId(raw: RawBirthInput, coords: BirthCoordinates, 
   }
   const city = lookupCity(locationName);
   if (city) {
+    if (city.timezoneId) {
+      return { timezoneId: city.timezoneId, numericOffset: null, offsetProvenance: 'IANA_HISTORICAL' };
+    }
+    // Preserve the legacy Indian-city inference for records without an
+    // explicit zone. Unknown foreign offsets remain honestly estimated.
     if (city.tz === 5.5) {
       return { timezoneId: 'Asia/Kolkata', numericOffset: null, offsetProvenance: 'IANA_HISTORICAL' };
     }
-    // Non-standard offset in the table (Port Blair, foreign cities): use the
-    // table's numeric offset, honestly marked as ESTIMATED, not IANA-resolved.
     return { timezoneId: null, numericOffset: city.tz, offsetProvenance: 'ESTIMATED' };
   }
   if (isInsideIndiaBox(coords.latitude, coords.longitude)) {
@@ -123,14 +126,18 @@ export function resolveTimezoneId(raw: RawBirthInput, coords: BirthCoordinates, 
  */
 export function historicalOffsetHours(timezoneId: string, localDateTime: string): number {
   try {
-    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: timezoneId, timeZoneName: 'longOffset' });
-    const parts = fmt.formatToParts(new Date(localDateTime));
-    const tzPart = parts.find((p) => p.type === 'timeZoneName');
-    if (tzPart) return offsetFromGmtString(tzPart.value);
-  } catch {
-    // fall through to the typed error
+    // Resolve the wall time in the requested zone first.  Parsing the
+    // local string with `new Date()` would incorrectly use the host zone.
+    const utc = civilDateTimeToUtc(localDateTime, timezoneId);
+    return getCivilTimeZoneOffsetHours(utc, timezoneId);
+  } catch (error) {
+    if (error instanceof CivilTimeError) {
+      throw new KundliError('KUNDLI_TIMEZONE_INVALID', error.message, {
+        timezoneId, localDateTime, cause: error.code,
+      });
+    }
+    throw new KundliError('KUNDLI_TIMEZONE_INVALID', 'timezone id could not be resolved', { timezoneId, localDateTime });
   }
-  throw new KundliError('KUNDLI_TIMEZONE_INVALID', 'timezone id could not be resolved', { timezoneId, localDateTime });
 }
 
 export interface GeoTimezoneResolution {
@@ -167,21 +174,42 @@ export function resolveGeoTimezone(
   const tzRes = resolveTimezoneId(raw, input.coordinates, input.locationName);
 
   let timezone: ResolvedTimezone;
+  let utcInstant: Date;
   if (tzRes.timezoneId && tzRes.offsetProvenance === 'IANA_HISTORICAL') {
-    timezone = {
-      timezoneId: tzRes.timezoneId,
-      utcOffsetAtBirth: historicalOffsetHours(tzRes.timezoneId, localDateTime),
-      offsetProvenance: 'IANA_HISTORICAL',
-      localDateTime,
-      utcDateTime: '',
-    };
+    try {
+      utcInstant = civilDateTimeToUtc(localDateTime, tzRes.timezoneId);
+      timezone = {
+        timezoneId: tzRes.timezoneId,
+        utcOffsetAtBirth: getCivilTimeZoneOffsetHours(utcInstant, tzRes.timezoneId),
+        offsetProvenance: 'IANA_HISTORICAL',
+        localDateTime,
+        utcDateTime: utcInstant.toISOString(),
+      };
+    } catch (error) {
+      if (error instanceof CivilTimeError) {
+        throw new KundliError('KUNDLI_TIMEZONE_INVALID', error.message, {
+          timezoneId: tzRes.timezoneId, localDateTime, cause: error.code,
+        });
+      }
+      throw error;
+    }
   } else if (tzRes.numericOffset !== null) {
+    try {
+      utcInstant = civilDateTimeToUtc(localDateTime, tzRes.numericOffset);
+    } catch (error) {
+      if (error instanceof CivilTimeError) {
+        throw new KundliError('KUNDLI_TIMEZONE_INVALID', error.message, {
+          offsetHours: tzRes.numericOffset, localDateTime, cause: error.code,
+        });
+      }
+      throw error;
+    }
     timezone = {
       timezoneId: 'LEGACY_NUMERIC_OFFSET',
       utcOffsetAtBirth: tzRes.numericOffset,
       offsetProvenance: tzRes.offsetProvenance,
       localDateTime,
-      utcDateTime: '',
+      utcDateTime: utcInstant.toISOString(),
     };
   } else {
     throw new KundliError('KUNDLI_TIMEZONE_INVALID', 'no timezone could be established for the birth place', {
@@ -189,7 +217,6 @@ export function resolveGeoTimezone(
     });
   }
 
-  timezone.utcDateTime = localToUtcIso(localDateTime, timezone.utcOffsetAtBirth);
   validateResolvedTimezone(timezone);
 
   return {
